@@ -655,6 +655,7 @@ public partial class Food : global::Zomboid.Java.Inventory.InventoryItem
     public void SetbDangerousUncooked(bool bDangerousUncooked) => JavaCallVoid(this, "setbDangerousUncooked", bDangerousUncooked);
     public void UpdateAge(bool flag) => JavaCallVoid(this, "updateAge", flag);
     public void UpdateClientCookingSounds() => JavaCallVoid(this, "updateClientCookingSounds");
+    public void UpdateInHutch(global::Zomboid.Java.Iso.Objects.IsoHutch isoHutch) => JavaCallVoid(this, "updateInHutch", isoHutch);
 }
 
 /// <summary>Java <c>zombie.inventory.types.HandWeapon</c>.</summary>
@@ -1106,6 +1107,7 @@ public partial class HandWeapon : global::Zomboid.Java.Inventory.InventoryItem
     public bool CanAttackPierceTransparentWall(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter, global::Zomboid.Java.Inventory.Types.HandWeapon handWeapon) => JavaCall<bool>(this, "canAttackPierceTransparentWall", isoGameCharacter, handWeapon);
     public bool CanBePlaced() => JavaCall<bool>(this, "canBePlaced");
     public bool CanBeReused() => JavaCall<bool>(this, "canBeReused");
+    public bool CanChamberRound() => JavaCall<bool>(this, "canChamberRound");
     public bool CheckJam(global::Zomboid.Java.Characters.IsoPlayer isoPlayer, bool flag) => JavaCall<bool>(this, "checkJam", isoPlayer, flag);
     public bool CheckUnJam(global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaCall<bool>(this, "checkUnJam", isoPlayer);
     public void ClearAllWeaponParts() => JavaCallVoid(this, "clearAllWeaponParts");
@@ -1123,6 +1125,7 @@ public partial class HandWeapon : global::Zomboid.Java.Inventory.InventoryItem
     public global::Zomboid.Java.Iso.IsoGridSquare GetAttackTargetSquare(global::Zomboid.Java.Iso.Vector3 vector3) => JavaCall<global::Zomboid.Java.Iso.IsoGridSquare>(this, "getAttackTargetSquare", vector3);
     /// <summary>Get the magazine with the most bullets in it</summary>
     public global::Zomboid.Java.Inventory.InventoryItem GetBestMagazine(global::Zomboid.Java.Characters.IsoGameCharacter owner) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getBestMagazine", owner);
+    public global::Wrench.GameObject GetChamberRoundType() => JavaCall<global::Wrench.GameObject>(this, "getChamberRoundType");
     public float GetDamageMod(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCall<float>(this, "getDamageMod", chr);
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Inventory.Types.WeaponPart> GetDetachableWeaponParts(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Inventory.Types.WeaponPart>>(this, "getDetachableWeaponParts", isoGameCharacter);
     public float GetEffectiveWeight() => JavaCall<float>(this, "getEffectiveWeight");
@@ -1269,11 +1272,14 @@ public partial class InventoryContainer : global::Zomboid.Java.Inventory.Invento
         get => JavaCall<int>(this, "getWeightReduction");
         set => JavaCallVoid(this, "setWeightReduction", value);
     }
+    public void GenerateLoot() => JavaCallVoid(this, "generateLoot");
     public string GetClothingExtraSubmenu() => JavaCall<string>(this, "getClothingExtraSubmenu");
     public float GetDirtiness() => JavaCall<float>(this, "getDirtiness");
     public int GetEffectiveCapacity(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCall<int>(this, "getEffectiveCapacity", chr);
     public global::Zomboid.Java.Inventory.ItemContainer GetInventory() => JavaCall<global::Zomboid.Java.Inventory.ItemContainer>(this, "getInventory");
     public float GetInventoryWeight() => JavaCall<float>(this, "getInventoryWeight");
+    public global::Zomboid.Java.Inventory.InventoryItem GetItem(int value) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getItem", value);
+    public int GetItemCount() => JavaCall<int>(this, "getItemCount");
     public float GetMaxItemSize() => JavaCall<float>(this, "getMaxItemSize");
     public bool IsEmpty() => JavaCall<bool>(this, "isEmpty");
     public void SetCanBeEquipped(global::Zomboid.Java.Scripting.Objects.ItemBodyLocation itemBodyLocation) => JavaCallVoid(this, "setCanBeEquipped", itemBodyLocation);

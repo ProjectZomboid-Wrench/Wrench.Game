@@ -162,6 +162,7 @@ public partial class CraftRecipe : global::Zomboid.Java.Scripting.Objects.BaseSc
     public bool IsSmithing() => JavaCall<bool>(this, "isSmithing");
     public bool IsUsesTools() => JavaCall<bool>(this, "isUsesTools");
     public bool IsVanilla() => JavaCall<bool>(this, "isVanilla");
+    public bool IsWallLike() => JavaCall<bool>(this, "isWallLike");
     public bool NeedToBeLearn() => JavaCall<bool>(this, "needToBeLearn");
     public int NormalizeSkillLevel(int value) => JavaCall<int>(this, "normalizeSkillLevel", value);
     public void OverrideIconTexture(global::Zomboid.Java.Core.Textures.Texture texture) => JavaCallVoid(this, "overrideIconTexture", texture);

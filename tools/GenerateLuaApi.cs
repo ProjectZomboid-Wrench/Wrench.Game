@@ -316,6 +316,9 @@ sealed class Generator
         _uniqueSimpleNames = model.Classes.GroupBy(c => c.SimpleName).Where(g => g.Count() == 1).Select(g => g.Key).ToHashSet();
         foreach (var name in _classes.Keys)
             _csNames[name] = CsFullName(name);
+        // Handwritten Java stream views also need factories in the wrapper registry.
+        _csNames["java.io.InputStream"] = "Zomboid.Java.JavaInputStream";
+        _csNames["java.io.DataInputStream"] = "Zomboid.Java.JavaDataInputStream";
     }
 
     private List<JGlobal> Globals { get; }
@@ -594,7 +597,7 @@ sealed class Generator
             return "array";
         if (csType.StartsWith("global::Zomboid.Java.JavaList", StringComparison.Ordinal))
             return "list";
-        if (_classes.ContainsKey(type.Name))
+        if (_csNames.ContainsKey(type.Name))
             return Camel(CsSimpleName(type.Name));
         return csType switch
         {

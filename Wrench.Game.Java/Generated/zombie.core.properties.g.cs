@@ -324,6 +324,7 @@ public partial class IsoPropertyType : global::Zomboid.Java.JavaObject
     public static global::Zomboid.Java.Core.Properties.IsoPropertyType COUNTERTOP_ATTACH => JavaField<global::Zomboid.Java.Core.Properties.IsoPropertyType>("IsoPropertyType", "COUNTERTOP_ATTACH");
     public static global::Zomboid.Java.Core.Properties.IsoPropertyType FITS_BENEATH_COUNTERTOP => JavaField<global::Zomboid.Java.Core.Properties.IsoPropertyType>("IsoPropertyType", "FITS_BENEATH_COUNTERTOP");
     public static global::Zomboid.Java.Core.Properties.IsoPropertyType CAR_SLOW_FACTOR => JavaField<global::Zomboid.Java.Core.Properties.IsoPropertyType>("IsoPropertyType", "CAR_SLOW_FACTOR");
+    public static global::Zomboid.Java.Core.Properties.IsoPropertyType WINDOW_SHAPE => JavaField<global::Zomboid.Java.Core.Properties.IsoPropertyType>("IsoPropertyType", "WINDOW_SHAPE");
 }
 
 /// <summary>Java <c>zombie.core.properties.PropertyContainer</c>.</summary>

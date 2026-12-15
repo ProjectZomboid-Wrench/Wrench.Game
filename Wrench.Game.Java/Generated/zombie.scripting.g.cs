@@ -14,7 +14,7 @@ public partial class ScriptManager : global::Zomboid.Java.JavaObject
     public global::Zomboid.Java.Scripting.Objects.Item FindItem(string name) => JavaCall<global::Zomboid.Java.Scripting.Objects.Item>(this, "FindItem", name);
     public global::Zomboid.Java.Scripting.Objects.Item FindItem(string name, bool moduleDefaultsToBase) => JavaCall<global::Zomboid.Java.Scripting.Objects.Item>(this, "FindItem", name, moduleDefaultsToBase);
     public void Load() => JavaCallVoid(this, "Load");
-    public void LoadFile(global::Wrench.GameObject obj, string text, bool flag) => JavaCallVoid(this, "LoadFile", obj, text, flag);
+    public void LoadFile(global::Wrench.GameObject obj, string text) => JavaCallVoid(this, "LoadFile", obj, text);
     public void LoadedAfterLua() => JavaCallVoid(this, "LoadedAfterLua");
     public void ParseScript(global::Wrench.GameObject obj, string text) => JavaCallVoid(this, "ParseScript", obj, text);
     public void PostTileDefinitions() => JavaCallVoid(this, "PostTileDefinitions");
@@ -127,12 +127,10 @@ public partial class ScriptManager : global::Zomboid.Java.JavaObject
     public ScriptManager() : this(JavaNew("ScriptManager"))
     {
     }
-    public static void EnableDebug(global::Zomboid.Java.Scripting.ScriptType scriptType, bool flag) => JavaStaticVoid("ScriptManager", "EnableDebug", scriptType, flag);
     public static string GetCurrentLoadFileAbsPath() => JavaStatic<string>("ScriptManager", "getCurrentLoadFileAbsPath");
     public static string GetCurrentLoadFileMod() => JavaStatic<string>("ScriptManager", "getCurrentLoadFileMod");
     public static string GetCurrentLoadFileName() => JavaStatic<string>("ScriptManager", "getCurrentLoadFileName");
     public static string GetItemName(string name) => JavaStatic<string>("ScriptManager", "getItemName", name);
-    public static bool IsDebugEnabled(global::Zomboid.Java.Scripting.ScriptType scriptType) => JavaStatic<bool>("ScriptManager", "isDebugEnabled", scriptType);
     public static void Println(global::Zomboid.Java.Scripting.Objects.BaseScriptObject baseScriptObject, string text) => JavaStaticVoid("ScriptManager", "println", baseScriptObject, text);
     public static void Println(global::Zomboid.Java.Scripting.ScriptType scriptType, string text) => JavaStaticVoid("ScriptManager", "println", scriptType, text);
     public static void ResolveGetItemTypes(global::Zomboid.Java.JavaList<string> list, global::Zomboid.Java.JavaList<global::Zomboid.Java.Scripting.Objects.Item> list2) => JavaStaticVoid("ScriptManager", "resolveGetItemTypes", list, list2);
@@ -148,19 +146,33 @@ public partial class ScriptType : global::Zomboid.Java.JavaObject
     protected internal ScriptType(global::Wrench.GameObject handle) : base(handle)
     {
     }
+    public void Debugln(object value) => JavaCallVoid(this, "debugln", value);
+    public void Debugln(string text, params object[] array) => JavaCallVoid(this, "debugln", [text, .. array]);
+    public void Error(object value) => JavaCallVoid(this, "error", value);
+    public void Error(string text, params object[] array) => JavaCallVoid(this, "error", [text, .. array]);
     public string GetScriptTag() => JavaCall<string>(this, "getScriptTag");
     public bool HasFlag(global::Wrench.GameObject obj) => JavaCall<bool>(this, "hasFlag", obj);
     public bool HasFlags(global::Wrench.GameObject obj) => JavaCall<bool>(this, "hasFlags", obj);
     public bool IsCritical() => JavaCall<bool>(this, "isCritical");
+    public bool IsLogEnabled() => JavaCall<bool>(this, "isLogEnabled");
     public bool IsTemplate() => JavaCall<bool>(this, "isTemplate");
     public bool IsVerbose() => JavaCall<bool>(this, "isVerbose");
     /// <summary>Returns the name of this enum constant, exactly as declared in its enum declaration. Most programmers should use the toString() method in preference to this one, as the toString method may return a more user-friendly name. This method is designed primarily for use in specialized situations where correctness depends on getting the exact name, which will not vary from release to release.</summary>
     /// <returns>the name of this enum constant</returns>
     public string Name() => JavaCall<string>(this, "name");
+    public void Noise(object value) => JavaCallVoid(this, "noise", value);
+    public void Noise(string text, params object[] array) => JavaCallVoid(this, "noise", [text, .. array]);
     /// <summary>Returns the ordinal of this enumeration constant (its position in its enum declaration, where the initial constant is assigned an ordinal of zero). Most programmers will have no use for this method. It is designed for use by sophisticated enum-based data structures, such as EnumSet and EnumMap.</summary>
     /// <returns>the ordinal of this enumeration constant</returns>
     public int Ordinal() => JavaCall<int>(this, "ordinal");
+    public void Println(object value) => JavaCallVoid(this, "println", value);
+    public void Println(string text, params object[] array) => JavaCallVoid(this, "println", [text, .. array]);
+    public void SetLogEnabled(bool flag) => JavaCallVoid(this, "setLogEnabled", flag);
     public void SetVerbose(bool flag) => JavaCallVoid(this, "setVerbose", flag);
+    public void Trace(object value) => JavaCallVoid(this, "trace", value);
+    public void Trace(string text, params object[] array) => JavaCallVoid(this, "trace", [text, .. array]);
+    public void Warn(object value) => JavaCallVoid(this, "warn", value);
+    public void Warn(string text, params object[] array) => JavaCallVoid(this, "warn", [text, .. array]);
     public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Scripting.ScriptType> GetEnumListLua() => JavaStatic<global::Zomboid.Java.JavaList<global::Zomboid.Java.Scripting.ScriptType>>("ScriptType", "GetEnumListLua");
     public static global::Zomboid.Java.Scripting.ScriptType ValueOf(string text) => JavaStatic<global::Zomboid.Java.Scripting.ScriptType>("ScriptType", "valueOf", text);
     public static global::Wrench.GameObject Values() => JavaStatic<global::Wrench.GameObject>("ScriptType", "values");

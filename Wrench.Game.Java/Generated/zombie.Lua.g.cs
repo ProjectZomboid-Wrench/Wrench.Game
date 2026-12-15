@@ -4,6 +4,40 @@
 
 namespace Zomboid.Java.LuaBindings;
 
+/// <summary>Java <c>zombie.Lua.GameFile</c>.</summary>
+public partial class GameFile : global::Zomboid.Java.JavaObject
+{
+    protected internal GameFile(global::Wrench.GameObject handle) : base(handle)
+    {
+    }
+    public bool Exists() => JavaCall<bool>(this, "exists");
+    public global::Zomboid.Java.JavaList<string> Lines() => JavaCall<global::Zomboid.Java.JavaList<string>>(this, "lines");
+    /// <summary>Returns the name of this enum constant, exactly as declared in its enum declaration. Most programmers should use the toString() method in preference to this one, as the toString method may return a more user-friendly name. This method is designed primarily for use in specialized situations where correctness depends on getting the exact name, which will not vary from release to release.</summary>
+    /// <returns>the name of this enum constant</returns>
+    public string Name() => JavaCall<string>(this, "name");
+    /// <summary>Returns the ordinal of this enumeration constant (its position in its enum declaration, where the initial constant is assigned an ordinal of zero). Most programmers will have no use for this method. It is designed for use by sophisticated enum-based data structures, such as EnumSet and EnumMap.</summary>
+    /// <returns>the ordinal of this enumeration constant</returns>
+    public int Ordinal() => JavaCall<int>(this, "ordinal");
+    public global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter Writer() => JavaCall<global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter>(this, "writer");
+    public static global::Zomboid.Java.LuaBindings.GameFile ValueOf(string text) => JavaStatic<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "valueOf", text);
+    public static global::Wrench.GameObject Values() => JavaStatic<global::Wrench.GameObject>("GameFile", "values");
+    public static global::Zomboid.Java.LuaBindings.GameFile CHEAT_PANEL => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "CHEAT_PANEL");
+    public static global::Zomboid.Java.LuaBindings.GameFile EMOTES => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "EMOTES");
+    public static global::Zomboid.Java.LuaBindings.GameFile ENTITY_LAYOUT => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "ENTITY_LAYOUT");
+    public static global::Zomboid.Java.LuaBindings.GameFile FORAGE_MISSING_ITEMS_LOG => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "FORAGE_MISSING_ITEMS_LOG");
+    public static global::Zomboid.Java.LuaBindings.GameFile HOST => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "HOST");
+    public static global::Zomboid.Java.LuaBindings.GameFile INVITED => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "INVITED");
+    public static global::Zomboid.Java.LuaBindings.GameFile KEYS => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "KEYS");
+    public static global::Zomboid.Java.LuaBindings.GameFile KEYS_B42 => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "KEYS_B42");
+    public static global::Zomboid.Java.LuaBindings.GameFile LAYOUT => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "LAYOUT");
+    public static global::Zomboid.Java.LuaBindings.GameFile LUA_GLOBALS_LOG => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "LUA_GLOBALS_LOG");
+    public static global::Zomboid.Java.LuaBindings.GameFile MOD_LIST_SETTINGS => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "MOD_LIST_SETTINGS");
+    public static global::Zomboid.Java.LuaBindings.GameFile MOD_OPTIONS => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "MOD_OPTIONS");
+    public static global::Zomboid.Java.LuaBindings.GameFile SAVED_BUILDS => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "SAVED_BUILDS");
+    public static global::Zomboid.Java.LuaBindings.GameFile SAVED_OUTFITS => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "SAVED_OUTFITS");
+    public static global::Zomboid.Java.LuaBindings.GameFile STATISTICS_DEBUG_LOG => JavaField<global::Zomboid.Java.LuaBindings.GameFile>("GameFile", "STATISTICS_DEBUG_LOG");
+}
+
 /// <summary>Java <c>zombie.Lua.LuaEventManager</c>.</summary>
 public partial class LuaEventManager : global::Zomboid.Java.JavaObject
 {
@@ -76,5 +110,21 @@ public partial class MapObjects : global::Zomboid.Java.JavaObject
     public static void LoadGridSquare(global::Zomboid.Java.Iso.IsoGridSquare square) => JavaStaticVoid("MapObjects", "loadGridSquare", square);
     public static void NewGridSquare(global::Zomboid.Java.Iso.IsoGridSquare square) => JavaStaticVoid("MapObjects", "newGridSquare", square);
     public static void Reroute(global::Wrench.GameObject prototype, global::Wrench.GameObject luaClosure) => JavaStaticVoid("MapObjects", "reroute", prototype, luaClosure);
+}
+
+/// <summary>Java <c>zombie.Lua.ModStorage</c>.</summary>
+public partial class ModStorage : global::Zomboid.Java.JavaObject
+{
+    protected internal ModStorage(global::Wrench.GameObject handle) : base(handle)
+    {
+    }
+    public global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter Appender(string text) => JavaCall<global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter>(this, "appender", text);
+    public global::Zomboid.Java.JavaDataInputStream DataInput(string text) => JavaCall<global::Zomboid.Java.JavaDataInputStream>(this, "dataInput", text);
+    public global::Wrench.GameObject DataOutput(string text) => JavaCall<global::Wrench.GameObject>(this, "dataOutput", text);
+    public bool Delete(string text) => JavaCall<bool>(this, "delete", text);
+    public bool Exists(string text) => JavaCall<bool>(this, "exists", text);
+    public global::Zomboid.Java.JavaList<string> List(string text) => JavaCall<global::Zomboid.Java.JavaList<string>>(this, "list", text);
+    public global::Wrench.GameObject Reader(string text) => JavaCall<global::Wrench.GameObject>(this, "reader", text);
+    public global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter Writer(string text) => JavaCall<global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter>(this, "writer", text);
 }
 

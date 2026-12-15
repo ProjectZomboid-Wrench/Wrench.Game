@@ -663,11 +663,6 @@ public partial class Core : global::Zomboid.Java.JavaObject
         get => JavaCall<bool>(this, "getOptionDoDoorSpriteEffects");
         set => JavaCallVoid(this, "setOptionDoDoorSpriteEffects", value);
     }
-    public bool OptionDoVideoEffects
-    {
-        get => JavaCall<bool>(this, "getOptionDoVideoEffects");
-        set => JavaCallVoid(this, "setOptionDoVideoEffects", value);
-    }
     public bool OptionDoWindSpriteEffects
     {
         get => JavaCall<bool>(this, "getOptionDoWindSpriteEffects");
@@ -1187,7 +1182,6 @@ public partial class Core : global::Zomboid.Java.JavaObject
     public float GetCurrentPlayerZoom() => JavaCall<float>(this, "getCurrentPlayerZoom");
     public bool GetDebug() => JavaCall<bool>(this, "getDebug");
     public global::Zomboid.Java.JavaList<int?> GetDefaultZoomLevels() => JavaCall<global::Zomboid.Java.JavaList<int?>>(this, "getDefaultZoomLevels");
-    public string GetGameAndBuildVersion() => JavaCall<string>(this, "getGameAndBuildVersion");
     public global::Zomboid.Java.Core.GameVersion GetGameVersion() => JavaCall<global::Zomboid.Java.Core.GameVersion>(this, "getGameVersion");
     public string GetGitRevision() => JavaCall<string>(this, "getGitRevision");
     public string GetGitSha() => JavaCall<string>(this, "getGitSha");
@@ -1246,6 +1240,7 @@ public partial class Core : global::Zomboid.Java.JavaObject
     public void InitPoisonousMushroom() => JavaCallVoid(this, "initPoisonousMushroom");
     public void InitShaders() => JavaCallVoid(this, "initShaders");
     public bool InvalidBindingShiftCtrl(global::Wrench.GameObject obj) => JavaCall<bool>(this, "invalidBindingShiftCtrl", obj);
+    public bool InvalidBindingShiftCtrl(global::Wrench.GameObject obj, int value) => JavaCall<bool>(this, "invalidBindingShiftCtrl", obj, value);
     public bool IsAnimPopupDone() => JavaCall<bool>(this, "isAnimPopupDone");
     public bool IsAzerty() => JavaCall<bool>(this, "isAzerty");
     public bool IsCelsius() => JavaCall<bool>(this, "isCelsius");
@@ -1274,7 +1269,6 @@ public partial class Core : global::Zomboid.Java.JavaObject
     public bool IsOptionShowServerInfo() => JavaCall<bool>(this, "isOptionShowServerInfo");
     public bool IsOptionSimpleClothingTextures(bool bZombie) => JavaCall<bool>(this, "isOptionSimpleClothingTextures", bZombie);
     public bool IsOptiondblTapJogToSprint() => JavaCall<bool>(this, "isOptiondblTapJogToSprint");
-    public bool IsPopulateServerListOnStart() => JavaCall<bool>(this, "isPopulateServerListOnStart");
     public bool IsRenderPrecipIndoors() => JavaCall<bool>(this, "isRenderPrecipIndoors");
     public bool IsRiversideDone() => JavaCall<bool>(this, "isRiversideDone");
     public bool IsSelectingAll() => JavaCall<bool>(this, "isSelectingAll");
@@ -1333,7 +1327,6 @@ public partial class Core : global::Zomboid.Java.JavaObject
     public void SetOptionSingleContextMenu(int playerIndex, bool b) => JavaCallVoid(this, "setOptionSingleContextMenu", playerIndex, b);
     public void SetOptionVoiceEnable(bool flag, bool flag2) => JavaCallVoid(this, "setOptionVoiceEnable", flag, flag2);
     public void SetOptiondblTapJogToSprint(bool dbltap) => JavaCallVoid(this, "setOptiondblTapJogToSprint", dbltap);
-    public void SetPopulateServerListOnStart(bool flag) => JavaCallVoid(this, "setPopulateServerListOnStart", flag);
     public void SetRenderPrecipIndoors(bool optionRenderPrecipIndoors) => JavaCallVoid(this, "setRenderPrecipIndoors", optionRenderPrecipIndoors);
     public void SetResolution(string res) => JavaCallVoid(this, "setResolution", res);
     public void SetResolutionAndFullScreen(int w, int h, bool fullScreen) => JavaCallVoid(this, "setResolutionAndFullScreen", w, h, fullScreen);
@@ -1366,6 +1359,10 @@ public partial class Core : global::Zomboid.Java.JavaObject
     }
     public static void UnfocusActiveTextEntryBox() => JavaStaticVoid("Core", "UnfocusActiveTextEntryBox");
     public static global::Wrench.GameObject FlipPixels(global::Wrench.GameObject imgPixels, int imgw, int imgh) => JavaStatic<global::Wrench.GameObject>("Core", "flipPixels", imgPixels, imgw, imgh);
+    public static string GameMap() => JavaStatic<string>("Core", "gameMap");
+    public static void GameMap(string text) => JavaStaticVoid("Core", "gameMap", text);
+    public static string GameSaveWorld() => JavaStatic<string>("Core", "gameSaveWorld");
+    public static void GameSaveWorld(string text) => JavaStaticVoid("Core", "gameSaveWorld", text);
     public static int GetGLMajorVersion() => JavaStatic<int>("Core", "getGLMajorVersion");
     public static string GetGLVersion() => JavaStatic<string>("Core", "getGLVersion");
     public static string GetGitRevisionString() => JavaStatic<string>("Core", "getGitRevisionString");
@@ -1420,8 +1417,6 @@ public partial class Core : global::Zomboid.Java.JavaObject
     public static int iPerfPuddles_GroundOnly => JavaField<int>("Core", "iPerfPuddles_GroundOnly");
     public static int iPerfPuddles_GroundWithRuts => JavaField<int>("Core", "iPerfPuddles_GroundWithRuts");
     public static int iPerfPuddles_All => JavaField<int>("Core", "iPerfPuddles_All");
-    public static string gameMap => JavaField<string>("Core", "gameMap");
-    public static string gameSaveWorld => JavaField<string>("Core", "gameSaveWorld");
     public static bool safeMode => JavaField<bool>("Core", "safeMode");
     public static bool safeModeForced => JavaField<bool>("Core", "safeModeForced");
     public static bool soundDisabled => JavaField<bool>("Core", "soundDisabled");
@@ -1879,9 +1874,12 @@ public partial class GameMode : global::Zomboid.Java.JavaObject
     public static global::Zomboid.Java.Core.GameMode CHALLENGES => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "CHALLENGES");
     public static global::Zomboid.Java.Core.GameMode TUTORIAL => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "TUTORIAL");
     public static global::Zomboid.Java.Core.GameMode MULTIPLAYER => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "MULTIPLAYER");
+    public static global::Zomboid.Java.Core.GameMode A_REALLY_CDDA => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "A_REALLY_CDDA");
     public static global::Zomboid.Java.Core.GameMode WINTER_IS_COMING => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "WINTER_IS_COMING");
     public static global::Zomboid.Java.Core.GameMode TWENTY_HEIGHT_MINUTES_LATER => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "TWENTY_HEIGHT_MINUTES_LATER");
     public static global::Zomboid.Java.Core.GameMode TOP_OF_THE_WORLD => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "TOP_OF_THE_WORLD");
+    public static global::Zomboid.Java.Core.GameMode IN_THE_WOODS => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "IN_THE_WOODS");
+    public static global::Zomboid.Java.Core.GameMode THE_BUNKER => JavaField<global::Zomboid.Java.Core.GameMode>("GameMode", "THE_BUNKER");
 }
 
 /// <summary>Java <c>zombie.core.GameVersion</c>.</summary>
@@ -1893,16 +1891,18 @@ public partial class GameVersion : global::Zomboid.Java.JavaObject
     public int GetInt() => JavaCall<int>(this, "getInt");
     public int GetMajor() => JavaCall<int>(this, "getMajor");
     public int GetMinor() => JavaCall<int>(this, "getMinor");
+    public int GetPatch() => JavaCall<int>(this, "getPatch");
     public string GetSuffix() => JavaCall<string>(this, "getSuffix");
     public bool IsGreaterThan(global::Zomboid.Java.Core.GameVersion rhs) => JavaCall<bool>(this, "isGreaterThan", rhs);
     public bool IsGreaterThanOrEqualTo(global::Zomboid.Java.Core.GameVersion rhs) => JavaCall<bool>(this, "isGreaterThanOrEqualTo", rhs);
     public bool IsLessThan(global::Zomboid.Java.Core.GameVersion rhs) => JavaCall<bool>(this, "isLessThan", rhs);
     public bool IsLessThanOrEqualTo(global::Zomboid.Java.Core.GameVersion rhs) => JavaCall<bool>(this, "isLessThanOrEqualTo", rhs);
-    public static GameVersion New(int major, int minor, string suffix) => JavaStatic<GameVersion>("GameVersion", "new", major, minor, suffix);
-    public GameVersion(int major, int minor, string suffix) : this(JavaNew("GameVersion", major, minor, suffix))
+    public static GameVersion New(int value, int value2, int value3, string text) => JavaStatic<GameVersion>("GameVersion", "new", value, value2, value3, text);
+    public GameVersion(int value, int value2, int value3, string text) : this(JavaNew("GameVersion", value, value2, value3, text))
     {
     }
     public static global::Zomboid.Java.Core.GameVersion Parse(string str) => JavaStatic<global::Zomboid.Java.Core.GameVersion>("GameVersion", "parse", str);
+    public static global::Zomboid.Java.Core.GameVersion Parse(string text, int value) => JavaStatic<global::Zomboid.Java.Core.GameVersion>("GameVersion", "parse", text, value);
 }
 
 /// <summary>Java <c>zombie.core.ImmutableColor</c>.</summary>
@@ -2047,11 +2047,6 @@ public partial class PerformanceSettings : global::Zomboid.Java.JavaObject
         get => JavaCall<int>(this, "getLightingQuality");
         set => JavaCallVoid(this, "setLightingQuality", value);
     }
-    public bool NewRoofHiding
-    {
-        get => JavaCall<bool>(this, "getNewRoofHiding");
-        set => JavaCallVoid(this, "setNewRoofHiding", value);
-    }
     public int PuddlesQuality
     {
         get => JavaCall<int>(this, "getPuddlesQuality");
@@ -2079,7 +2074,6 @@ public partial class PerformanceSettings : global::Zomboid.Java.JavaObject
     public static int manualFrameSkips => JavaField<int>("PerformanceSettings", "manualFrameSkips");
     public static int waterQuality => JavaField<int>("PerformanceSettings", "waterQuality");
     public static int puddlesQuality => JavaField<int>("PerformanceSettings", "puddlesQuality");
-    public static bool newRoofHiding => JavaField<bool>("PerformanceSettings", "newRoofHiding");
     public static bool lightingThread => JavaField<bool>("PerformanceSettings", "lightingThread");
     public static int lightingFps => JavaField<int>("PerformanceSettings", "lightingFps");
     public static bool auto3DZombies => JavaField<bool>("PerformanceSettings", "auto3DZombies");
@@ -2092,7 +2086,6 @@ public partial class PerformanceSettings : global::Zomboid.Java.JavaObject
     public static int baseStaticAnimFramerate => JavaField<int>("PerformanceSettings", "baseStaticAnimFramerate");
     public static bool useFbos => JavaField<bool>("PerformanceSettings", "useFbos");
     public static int numberZombiesBlended => JavaField<int>("PerformanceSettings", "numberZombiesBlended");
-    public static bool fboRenderChunk => JavaField<bool>("PerformanceSettings", "fboRenderChunk");
     public static int fogQuality => JavaField<int>("PerformanceSettings", "fogQuality");
     public static int viewConeOpacity => JavaField<int>("PerformanceSettings", "viewConeOpacity");
 }

@@ -359,6 +359,7 @@ public partial class IsoCurtain : global::Zomboid.Java.Iso.IsoObject
     public void ToggleDoor(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCallVoid(this, "ToggleDoor", chr);
     public void ToggleDoorSilent() => JavaCallVoid(this, "ToggleDoorSilent");
     public bool CanInteractWith(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCall<bool>(this, "canInteractWith", chr);
+    public global::Zomboid.Java.Iso.Sprite.IsoSprite GetCurtainSprite() => JavaCall<global::Zomboid.Java.Iso.Sprite.IsoSprite>(this, "getCurtainSprite");
     public global::Zomboid.Java.Iso.Objects.GridSquareEdgeFacingDirection GetGridSquareEdgeFacingDirection() => JavaCall<global::Zomboid.Java.Iso.Objects.GridSquareEdgeFacingDirection>(this, "getGridSquareEdgeFacingDirection");
     public bool GetNorth() => JavaCall<bool>(this, "getNorth");
     public global::Zomboid.Java.Iso.IsoObject GetObjectAttachedTo() => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getObjectAttachedTo");
@@ -556,6 +557,7 @@ public partial class IsoDeadBody : global::Zomboid.Java.Iso.IsoMovingObject
     public bool IsPrimaryHandItem(global::Zomboid.Java.Inventory.InventoryItem inventoryItem) => JavaCall<bool>(this, "isPrimaryHandItem", inventoryItem);
     public bool IsSecondaryHandItem(global::Zomboid.Java.Inventory.InventoryItem inventoryItem) => JavaCall<bool>(this, "isSecondaryHandItem", inventoryItem);
     public bool IsSkeleton() => JavaCall<bool>(this, "isSkeleton");
+    public bool IsSkinRemoved() => JavaCall<bool>(this, "isSkinRemoved");
     public string ReadInventory(global::Wrench.GameObject b) => JavaCall<string>(this, "readInventory", b);
     public global::Zomboid.Java.Characters.IsoGameCharacter Reanimate() => JavaCall<global::Zomboid.Java.Characters.IsoGameCharacter>(this, "reanimate");
     public void ReanimateLater() => JavaCallVoid(this, "reanimateLater");
@@ -665,6 +667,7 @@ public partial class IsoDoor : global::Zomboid.Java.Iso.IsoObject
     public global::Zomboid.Java.Iso.Objects.IsoBarricade GetBarricadeOppositeCharacter(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCall<global::Zomboid.Java.Iso.Objects.IsoBarricade>(this, "getBarricadeOppositeCharacter", chr);
     public int GetBaseForceOpenChance(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCall<int>(this, "getBaseForceOpenChance", isoGameCharacter);
     public string GetBreakSound() => JavaCall<string>(this, "getBreakSound");
+    public global::Zomboid.Java.Iso.Sprite.IsoSprite GetCurtainSprite() => JavaCall<global::Zomboid.Java.Iso.Sprite.IsoSprite>(this, "getCurtainSprite");
     public global::Zomboid.Java.Iso.Objects.GridSquareEdgeFacingDirection GetGridSquareEdgeFacingDirection() => JavaCall<global::Zomboid.Java.Iso.Objects.GridSquareEdgeFacingDirection>(this, "getGridSquareEdgeFacingDirection");
     public int GetMaxHealth() => JavaCall<int>(this, "getMaxHealth");
     public bool GetNorth() => JavaCall<bool>(this, "getNorth");
@@ -894,7 +897,6 @@ public partial class IsoFireManager : global::Zomboid.Java.JavaObject
     public static void AddBurningCharacter(global::Zomboid.Java.Characters.IsoGameCharacter BurningCharacter) => JavaStaticVoid("IsoFireManager", "AddBurningCharacter", BurningCharacter);
     public static void Fire_LightCalc(global::Zomboid.Java.Iso.IsoGridSquare FireSquare, global::Zomboid.Java.Iso.IsoGridSquare TestSquare, int playerIndex) => JavaStaticVoid("IsoFireManager", "Fire_LightCalc", FireSquare, TestSquare, playerIndex);
     public static void LightTileWithFire(global::Zomboid.Java.Iso.IsoGridSquare TestSquare) => JavaStaticVoid("IsoFireManager", "LightTileWithFire", TestSquare);
-    public static void MolotovSmash(global::Zomboid.Java.Iso.IsoCell cell, global::Zomboid.Java.Iso.IsoGridSquare gridSquare) => JavaStaticVoid("IsoFireManager", "MolotovSmash", cell, gridSquare);
     public static void Remove(global::Zomboid.Java.Iso.Objects.IsoFire DyingFire) => JavaStaticVoid("IsoFireManager", "Remove", DyingFire);
     public static void RemoveAllOn(global::Zomboid.Java.Iso.IsoGridSquare sq) => JavaStaticVoid("IsoFireManager", "RemoveAllOn", sq);
     public static void RemoveBurningCharacter(global::Zomboid.Java.Characters.IsoGameCharacter BurningCharacter) => JavaStaticVoid("IsoFireManager", "RemoveBurningCharacter", BurningCharacter);
@@ -1075,8 +1077,9 @@ public partial class IsoHutch : global::Zomboid.Java.Iso.IsoObject
     public void ReforceUpdate() => JavaCallVoid(this, "reforceUpdate");
     public void ReleaseAllAnimals() => JavaCallVoid(this, "releaseAllAnimals");
     public void RemoveAnimal(global::Zomboid.Java.Characters.Animals.IsoAnimal isoAnimal) => JavaCallVoid(this, "removeAnimal", isoAnimal);
+    public void RemoveEgg(global::Zomboid.Java.Inventory.Types.Food food) => JavaCallVoid(this, "removeEgg", food);
     public void RemoveHutch() => JavaCallVoid(this, "removeHutch");
-    public void RemoveHutchObject(global::Zomboid.Java.Iso.Objects.IsoHutch isoHutch) => JavaCallVoid(this, "removeHutchObject", isoHutch);
+    public void ReplaceEgg(global::Zomboid.Java.Inventory.Types.Food food, global::Zomboid.Java.Inventory.Types.Food food2) => JavaCallVoid(this, "replaceEgg", food, food2);
     public void ToggleDoor() => JavaCallVoid(this, "toggleDoor");
     public void ToggleEggHatchDoor() => JavaCallVoid(this, "toggleEggHatchDoor");
     public void TryFindAndRemoveAnimalFromNestBox(global::Zomboid.Java.Characters.Animals.IsoAnimal isoAnimal) => JavaCallVoid(this, "tryFindAndRemoveAnimalFromNestBox", isoAnimal);
@@ -1101,9 +1104,11 @@ public partial class IsoHutch : global::Zomboid.Java.Iso.IsoObject
         public global::Zomboid.Java.Inventory.Types.Food GetEgg(int value) => JavaCall<global::Zomboid.Java.Inventory.Types.Food>(this, "getEgg", value);
         public int GetEggsNb() => JavaCall<int>(this, "getEggsNb");
         public int GetIndex() => JavaCall<int>(this, "getIndex");
+        public bool RemoveEgg(global::Zomboid.Java.Inventory.Types.Food food) => JavaCall<bool>(this, "removeEgg", food);
         public global::Zomboid.Java.Inventory.Types.Food RemoveEgg(int value) => JavaCall<global::Zomboid.Java.Inventory.Types.Food>(this, "removeEgg", value);
-        public static NestBox New(global::Zomboid.Java.Iso.Objects.IsoHutch isoHutch, int value) => JavaStatic<NestBox>("NestBox", "new", isoHutch, value);
-        public NestBox(global::Zomboid.Java.Iso.Objects.IsoHutch isoHutch, int value) : this(JavaNew("NestBox", isoHutch, value))
+        public bool ReplaceEgg(global::Zomboid.Java.Inventory.Types.Food food, global::Zomboid.Java.Inventory.Types.Food food2) => JavaCall<bool>(this, "replaceEgg", food, food2);
+        public static NestBox New(int value) => JavaStatic<NestBox>("NestBox", "new", value);
+        public NestBox(int value) : this(JavaNew("NestBox", value))
         {
         }
         public static int maxEggs => JavaField<int>("NestBox", "maxEggs");
@@ -2058,17 +2063,14 @@ public partial class RainManager : global::Zomboid.Java.JavaObject
     public static void RemoveRainSplash(global::Wrench.GameObject DyingRainSplash) => JavaStaticVoid("RainManager", "RemoveRainSplash", DyingRainSplash);
     public static void RemoveRaindrop(global::Wrench.GameObject DyingRaindrop) => JavaStaticVoid("RainManager", "RemoveRaindrop", DyingRaindrop);
     public static void SetPlayerLocation(int playerIndex, global::Zomboid.Java.Iso.IsoGridSquare PlayerCurrentSquare) => JavaStaticVoid("RainManager", "SetPlayerLocation", playerIndex, PlayerCurrentSquare);
-    public static void StartRainSplash(global::Zomboid.Java.Iso.IsoCell cell, global::Zomboid.Java.Iso.IsoGridSquare gridSquare, bool CanSee) => JavaStaticVoid("RainManager", "StartRainSplash", cell, gridSquare, CanSee);
     public static void StartRaindrop(global::Zomboid.Java.Iso.IsoCell cell, global::Zomboid.Java.Iso.IsoGridSquare gridSquare, bool CanSee) => JavaStaticVoid("RainManager", "StartRaindrop", cell, gridSquare, CanSee);
     public static void Update() => JavaStaticVoid("RainManager", "Update");
-    public static void UpdateServer() => JavaStaticVoid("RainManager", "UpdateServer");
     public static float GetRainIntensity() => JavaStatic<float>("RainManager", "getRainIntensity");
     public static bool InBounds(global::Zomboid.Java.Iso.IsoGridSquare sq) => JavaStatic<bool>("RainManager", "inBounds", sq);
     public static bool? IsRaining() => JavaStatic<bool?>("RainManager", "isRaining");
     public static void Reset() => JavaStaticVoid("RainManager", "reset");
     public static void SetRandRainMax(int pRandRainMax) => JavaStaticVoid("RainManager", "setRandRainMax", pRandRainMax);
     public static void SetRandRainMin(int pRandRainMin) => JavaStaticVoid("RainManager", "setRandRainMin", pRandRainMin);
-    public static void StartRaining() => JavaStaticVoid("RainManager", "startRaining");
     public static void StopRaining() => JavaStaticVoid("RainManager", "stopRaining");
     public static int numActiveRainSplashes => JavaField<int>("RainManager", "numActiveRainSplashes");
     public static int numActiveRaindrops => JavaField<int>("RainManager", "numActiveRaindrops");

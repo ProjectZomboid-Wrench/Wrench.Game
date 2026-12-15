@@ -21,7 +21,7 @@ public partial class ClimateColorInfo : global::Zomboid.Java.JavaObject
         set => JavaCallVoid(this, "setInterior", value);
     }
     public global::Zomboid.Java.Iso.Weather.ClimateColorInfo Interp(global::Zomboid.Java.Iso.Weather.ClimateColorInfo to, float t, global::Zomboid.Java.Iso.Weather.ClimateColorInfo result) => JavaCall<global::Zomboid.Java.Iso.Weather.ClimateColorInfo>(this, "interp", to, t, result);
-    public void Load(global::Wrench.GameObject input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
+    public void Load(global::Zomboid.Java.JavaDataInputStream input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
     public void Read(global::Wrench.GameObject obj) => JavaCallVoid(this, "read", obj);
     public void Save(global::Wrench.GameObject output) => JavaCallVoid(this, "save", output);
     public void Scale(float val) => JavaCallVoid(this, "scale", val);
@@ -271,7 +271,7 @@ public partial class ClimateManager : global::Zomboid.Java.JavaObject
     public bool IsSnowing() => JavaCall<bool>(this, "isSnowing");
     public bool IsUpdated() => JavaCall<bool>(this, "isUpdated");
     public void LaunchFlare() => JavaCallVoid(this, "launchFlare");
-    public void Load(global::Wrench.GameObject input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
+    public void Load(global::Zomboid.Java.JavaDataInputStream input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
     public void PostCellLoadSetSnow() => JavaCallVoid(this, "postCellLoadSetSnow");
     public void ReceiveClimatePacket(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "receiveClimatePacket", obj, obj2);
     public void ResetAdmin() => JavaCallVoid(this, "resetAdmin");
@@ -377,7 +377,7 @@ public partial class ClimateManager : global::Zomboid.Java.JavaObject
         public float GetMaxNoise() => JavaCall<float>(this, "getMaxNoise");
         public float GetTotalNoise() => JavaCall<float>(this, "getTotalNoise");
         public int GetType_() => JavaCall<int>(this, "getType");
-        public void Load(global::Wrench.GameObject input) => JavaCallVoid(this, "load", input);
+        public void Load(global::Zomboid.Java.JavaDataInputStream input) => JavaCallVoid(this, "load", input);
         public void Save(global::Wrench.GameObject output) => JavaCallVoid(this, "save", output);
         public void SetFrontType(int type) => JavaCallVoid(this, "setFrontType", type);
         public static AirFront New() => JavaStatic<AirFront>("AirFront", "new");
@@ -668,7 +668,7 @@ public partial class ThunderStorm : global::Zomboid.Java.JavaObject
     public void EnqueueThunderEvent(int x, int y, bool doStrike, bool doLightning, bool doRumble) => JavaCallVoid(this, "enqueueThunderEvent", x, y, doStrike, doLightning, doRumble);
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Weather.ThunderStorm.ThunderCloud> GetClouds() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Weather.ThunderStorm.ThunderCloud>>(this, "getClouds");
     public bool IsModifyingNight() => JavaCall<bool>(this, "isModifyingNight");
-    public void Load(global::Wrench.GameObject input) => JavaCallVoid(this, "load", input);
+    public void Load(global::Zomboid.Java.JavaDataInputStream input) => JavaCallVoid(this, "load", input);
     public void Noise(string s) => JavaCallVoid(this, "noise", s);
     public void ReadNetThunderEvent(global::Wrench.GameObject obj) => JavaCallVoid(this, "readNetThunderEvent", obj);
     /// <summary>IO</summary>
@@ -761,7 +761,7 @@ public partial class WeatherPeriod : global::Zomboid.Java.JavaObject
     public bool IsRunning() => JavaCall<bool>(this, "isRunning");
     public bool IsThunderStorm() => JavaCall<bool>(this, "isThunderStorm");
     public bool IsTropicalStorm() => JavaCall<bool>(this, "isTropicalStorm");
-    public void Load(global::Wrench.GameObject input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
+    public void Load(global::Zomboid.Java.JavaDataInputStream input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
     public void ReadNetWeatherData(global::Wrench.GameObject obj) => JavaCallVoid(this, "readNetWeatherData", obj);
     /// <summary>IO</summary>
     public void Save(global::Wrench.GameObject output) => JavaCallVoid(this, "save", output);
@@ -841,7 +841,7 @@ public partial class WeatherPeriod : global::Zomboid.Java.JavaObject
         public double GetStageEnd() => JavaCall<double>(this, "getStageEnd");
         public double GetStageStart() => JavaCall<double>(this, "getStageStart");
         public void LerpEntryTo(int mid, int end) => JavaCallVoid(this, "lerpEntryTo", mid, end);
-        public void Load(global::Wrench.GameObject input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
+        public void Load(global::Zomboid.Java.JavaDataInputStream input, int worldVersion) => JavaCallVoid(this, "load", input, worldVersion);
         public void Save(global::Wrench.GameObject output) => JavaCallVoid(this, "save", output);
         public void SetTargetStrength(float t) => JavaCallVoid(this, "setTargetStrength", t);
         public static WeatherStage New() => JavaStatic<WeatherStage>("WeatherStage", "new");

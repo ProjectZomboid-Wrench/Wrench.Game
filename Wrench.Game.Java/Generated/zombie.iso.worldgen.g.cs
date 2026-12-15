@@ -61,12 +61,8 @@ public partial class WorldGenUtils : global::Zomboid.Java.JavaObject
     public string GetFile(int value) => JavaCall<string>(this, "getFile", value);
     public void GetFiles(string text) => JavaCallVoid(this, "getFiles", text);
     public int GetFilesNum() => JavaCall<int>(this, "getFilesNum");
-    public void GetTimerKept(string text, string text2) => JavaCallVoid(this, "getTimerKept", text, text2);
     public string MethodName(global::Wrench.GameObject obj) => JavaCall<string>(this, "methodName", obj);
     public string MethodsCall(string text, int value, params string[] array) => JavaCall<string>(this, "methodsCall", [text, value, .. array]);
-    public void ResetTimers(string text) => JavaCallVoid(this, "resetTimers", text);
-    public void ShowTimers(string text) => JavaCallVoid(this, "showTimers", text);
-    public void ShowTimersTotal(string text) => JavaCallVoid(this, "showTimersTotal", text);
     public static global::Zomboid.Java.Iso.Worldgen.WorldGenUtils INSTANCE => JavaField<global::Zomboid.Java.Iso.Worldgen.WorldGenUtils>("WorldGenUtils", "INSTANCE");
 }
 

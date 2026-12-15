@@ -19,6 +19,10 @@ internal static partial class JavaTypes
         byType[typeof(global::Zomboid.Java.Fmod.Fmod.FMODSoundBank)] = h => new global::Zomboid.Java.Fmod.Fmod.FMODSoundBank(h);
         byJavaName["fmod.fmod.FMODSoundEmitter"] = h => new global::Zomboid.Java.Fmod.Fmod.FMODSoundEmitter(h);
         byType[typeof(global::Zomboid.Java.Fmod.Fmod.FMODSoundEmitter)] = h => new global::Zomboid.Java.Fmod.Fmod.FMODSoundEmitter(h);
+        byJavaName["java.io.DataInputStream"] = h => new global::Zomboid.Java.JavaDataInputStream(h);
+        byType[typeof(global::Zomboid.Java.JavaDataInputStream)] = h => new global::Zomboid.Java.JavaDataInputStream(h);
+        byJavaName["java.io.InputStream"] = h => new global::Zomboid.Java.JavaInputStream(h);
+        byType[typeof(global::Zomboid.Java.JavaInputStream)] = h => new global::Zomboid.Java.JavaInputStream(h);
         byJavaName["org.joml.Vector2f"] = h => new global::Zomboid.Java.Org.Joml.Vector2f(h);
         byType[typeof(global::Zomboid.Java.Org.Joml.Vector2f)] = h => new global::Zomboid.Java.Org.Joml.Vector2f(h);
         byJavaName["org.joml.Vector3f"] = h => new global::Zomboid.Java.Org.Joml.Vector3f(h);
@@ -41,12 +45,16 @@ internal static partial class JavaTypes
         byType[typeof(global::Zomboid.Java.GameTime)] = h => new global::Zomboid.Java.GameTime(h);
         byJavaName["zombie.GameWindow"] = h => new global::Zomboid.Java.GameWindow(h);
         byType[typeof(global::Zomboid.Java.GameWindow)] = h => new global::Zomboid.Java.GameWindow(h);
+        byJavaName["zombie.Lua.GameFile"] = h => new global::Zomboid.Java.LuaBindings.GameFile(h);
+        byType[typeof(global::Zomboid.Java.LuaBindings.GameFile)] = h => new global::Zomboid.Java.LuaBindings.GameFile(h);
         byJavaName["zombie.Lua.LuaEventManager"] = h => new global::Zomboid.Java.LuaBindings.LuaEventManager(h);
         byType[typeof(global::Zomboid.Java.LuaBindings.LuaEventManager)] = h => new global::Zomboid.Java.LuaBindings.LuaEventManager(h);
         byJavaName["zombie.Lua.LuaManager$GlobalObject$LuaFileWriter"] = h => new global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter(h);
         byType[typeof(global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter)] = h => new global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter(h);
         byJavaName["zombie.Lua.MapObjects"] = h => new global::Zomboid.Java.LuaBindings.MapObjects(h);
         byType[typeof(global::Zomboid.Java.LuaBindings.MapObjects)] = h => new global::Zomboid.Java.LuaBindings.MapObjects(h);
+        byJavaName["zombie.Lua.ModStorage"] = h => new global::Zomboid.Java.LuaBindings.ModStorage(h);
+        byType[typeof(global::Zomboid.Java.LuaBindings.ModStorage)] = h => new global::Zomboid.Java.LuaBindings.ModStorage(h);
         byJavaName["zombie.MapGroups"] = h => new global::Zomboid.Java.MapGroups(h);
         byType[typeof(global::Zomboid.Java.MapGroups)] = h => new global::Zomboid.Java.MapGroups(h);
         byJavaName["zombie.SandboxOptions"] = h => new global::Zomboid.Java.SandboxOptions(h);

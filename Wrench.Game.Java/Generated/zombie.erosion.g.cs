@@ -94,7 +94,6 @@ public partial class ErosionMain : global::Zomboid.Java.JavaObject
     public void MainTimer() => JavaCallVoid(this, "mainTimer");
     public void ReceiveState(global::Wrench.GameObject obj) => JavaCallVoid(this, "receiveState", obj);
     public void SendState(global::Wrench.GameObject obj) => JavaCallVoid(this, "sendState", obj);
-    public void SnowCheck() => JavaCallVoid(this, "snowCheck");
     public void Start() => JavaCallVoid(this, "start");
     public static ErosionMain New(global::Zomboid.Java.Iso.Sprite.IsoSpriteManager _sprMngr, bool _debug) => JavaStatic<ErosionMain>("ErosionMain", "new", _sprMngr, _debug);
     public ErosionMain(global::Zomboid.Java.Iso.Sprite.IsoSpriteManager _sprMngr, bool _debug) : this(JavaNew("ErosionMain", _sprMngr, _debug))

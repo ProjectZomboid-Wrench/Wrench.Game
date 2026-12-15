@@ -161,7 +161,6 @@ public static class Globals
     public static void FocusOnTab(short? id) => JavaObject.CallGlobalVoid("focusOnTab", [id]);
     public static void ForceChangeState(global::Wrench.GameObject state) => JavaObject.CallGlobalVoid("forceChangeState", [state]);
     public static void ForceDisconnect() => JavaObject.CallGlobalVoid("forceDisconnect", []);
-    public static void ForceSnowCheck() => JavaObject.CallGlobalVoid("forceSnowCheck", []);
     public static string GenerateSecretKey() => JavaObject.CallGlobal<string>("generateSecretKey", []);
     public static string GetAbsoluteSaveFolderName(string f) => JavaObject.CallGlobal<string>("getAbsoluteSaveFolderName", [f]);
     public static string GetAccessLevel() => JavaObject.CallGlobal<string>("getAccessLevel", []);
@@ -195,6 +194,7 @@ public static class Globals
     public static long GetCPUTime() => JavaObject.CallGlobal<long>("getCPUTime", []);
     public static long GetCPUWait() => JavaObject.CallGlobal<long>("getCPUWait", []);
     public static int GetCallframeTop(global::Zomboid.Java.Se.Krka.Kahlua.Vm.Coroutine c) => JavaObject.CallGlobal<int>("getCallframeTop", [c]);
+    public static string GetCallingModId() => JavaObject.CallGlobal<string>("getCallingModId", []);
     public static float GetCameraOffX() => JavaObject.CallGlobal<float>("getCameraOffX", []);
     public static float GetCameraOffY() => JavaObject.CallGlobal<float>("getCameraOffY", []);
     public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.Capability> GetCapabilities() => JavaObject.CallGlobal<global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.Capability>>("getCapabilities", []);
@@ -246,7 +246,7 @@ public static class Globals
     /// <summary>Gets an input stream for a file in the Lua cache.</summary>
     /// <param name="filename">Path, relative to the Lua cache root, to write to. '..' is not allowed.</param>
     /// <returns>Input stream, or null if the path was not valid.</returns>
-    public static global::Wrench.GameObject GetFileInput(string filename) => JavaObject.CallGlobal<global::Wrench.GameObject>("getFileInput", [filename]);
+    public static global::Zomboid.Java.JavaDataInputStream GetFileInput(string filename) => JavaObject.CallGlobal<global::Zomboid.Java.JavaDataInputStream>("getFileInput", [filename]);
     /// <summary>Gets an output stream for a file in the Lua cache.</summary>
     /// <param name="filename">Path, relative to the Lua cache root, to write to. '..' is not allowed.</param>
     /// <returns>Output stream, or null if the path was not valid.</returns>
@@ -274,7 +274,7 @@ public static class Globals
     public static long GetGPUTime() => JavaObject.CallGlobal<long>("getGPUTime", []);
     public static long GetGPUWait() => JavaObject.CallGlobal<long>("getGPUWait", []);
     public static global::Wrench.GameObject GetGameClient() => JavaObject.CallGlobal<global::Wrench.GameObject>("getGameClient", []);
-    public static global::Wrench.GameObject GetGameFilesInput(string filename) => JavaObject.CallGlobal<global::Wrench.GameObject>("getGameFilesInput", [filename]);
+    public static global::Zomboid.Java.JavaDataInputStream GetGameFilesInput(string filename) => JavaObject.CallGlobal<global::Zomboid.Java.JavaDataInputStream>("getGameFilesInput", [filename]);
     public static global::Wrench.GameObject GetGameFilesTextInput(string filename) => JavaObject.CallGlobal<global::Wrench.GameObject>("getGameFilesTextInput", [filename]);
     public static global::Wrench.GameObject GetGameLocal() => JavaObject.CallGlobal<global::Wrench.GameObject>("getGameLocal", []);
     public static global::Wrench.GameObject GetGameRemote() => JavaObject.CallGlobal<global::Wrench.GameObject>("getGameRemote", []);
@@ -340,21 +340,17 @@ public static class Globals
     public static int GetMinUsernameLength() => JavaObject.CallGlobal<int>("getMinUsernameLength", []);
     public static double? GetMinimumWorldLevel() => JavaObject.CallGlobal<double?>("getMinimumWorldLevel", []);
     public static global::Wrench.GameObject GetModDirectoryTable() => JavaObject.CallGlobal<global::Wrench.GameObject>("getModDirectoryTable", []);
+    public static global::Wrench.GameObject GetModFileReader(string text, string text2) => JavaObject.CallGlobal<global::Wrench.GameObject>("getModFileReader", [text, text2]);
     /// <summary>Gets a file reader for a file in a mod's directory.</summary>
     /// <param name="modId">ID of the target mod. If null, the path will be relative to the local mods directory.</param>
     /// <param name="filename">Path, relative to the mod's common folder, to read from. '..' is not allowed.</param>
     /// <param name="createIfNull">Whether to create the file if it does not exist. The created file will be empty.</param>
     /// <returns>File reader, or null if the path or mod was not valid.</returns>
     public static global::Wrench.GameObject GetModFileReader(string modId, string filename, bool createIfNull) => JavaObject.CallGlobal<global::Wrench.GameObject>("getModFileReader", [modId, filename, createIfNull]);
-    /// <summary>Gets a file writer for a file in a mod's directory. Note: it is generally unwise to write to a mod's lua or scripts directories, as this will change the checksum.</summary>
-    /// <param name="modId">ID of the target mod. If null, the path will be relative to the local mods directory.</param>
-    /// <param name="filename">Path, relative to the mod's common folder, to write to. '..' is not allowed and only the following extensions are allowed: 'ini', 'cfg', 'txt', 'log', 'json'.</param>
-    /// <param name="createIfNull">Whether to create the file if it does not exist. The created file will be empty.</param>
-    /// <param name="append">Whether to open the file in append mode. If true, the writer will write after the file's current contents. If false, the current contents of the file will be erased.</param>
-    /// <returns>The file writer, or null if the path or mod was not valid.</returns>
-    public static global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter GetModFileWriter(string modId, string filename, bool createIfNull, bool append) => JavaObject.CallGlobal<global::Zomboid.Java.LuaBindings.LuaManager_GlobalObject_LuaFileWriter>("getModFileWriter", [modId, filename, createIfNull, append]);
     public static global::Zomboid.Java.GameStates.ChooseGameInfo_Mod GetModInfo(string modDir) => JavaObject.CallGlobal<global::Zomboid.Java.GameStates.ChooseGameInfo_Mod>("getModInfo", [modDir]);
     public static global::Zomboid.Java.GameStates.ChooseGameInfo_Mod GetModInfoByID(string modID) => JavaObject.CallGlobal<global::Zomboid.Java.GameStates.ChooseGameInfo_Mod>("getModInfoByID", [modID]);
+    public static global::Zomboid.Java.LuaBindings.ModStorage GetModStorage() => JavaObject.CallGlobal<global::Zomboid.Java.LuaBindings.ModStorage>("getModStorage", []);
+    public static global::Zomboid.Java.LuaBindings.ModStorage GetModStorage(string text) => JavaObject.CallGlobal<global::Zomboid.Java.LuaBindings.ModStorage>("getModStorage", [text]);
     public static int GetMouseX() => JavaObject.CallGlobal<int>("getMouseX", []);
     public static int GetMouseXScaled() => JavaObject.CallGlobal<int>("getMouseXScaled", []);
     public static int GetMouseY() => JavaObject.CallGlobal<int>("getMouseY", []);
@@ -382,6 +378,7 @@ public static class Globals
     public static int GetPlayerScreenTop(int player) => JavaObject.CallGlobal<int>("getPlayerScreenTop", [player]);
     public static int GetPlayerScreenWidth(int player) => JavaObject.CallGlobal<int>("getPlayerScreenWidth", [player]);
     public static global::Wrench.GameObject GetPublicServersList() => JavaObject.CallGlobal<global::Wrench.GameObject>("getPublicServersList", []);
+    public static int GetPublicServersListUpdates() => JavaObject.CallGlobal<int>("getPublicServersListUpdates", []);
     public static global::Zomboid.Java.Iso.IsoPuddles GetPuddlesManager() => JavaObject.CallGlobal<global::Zomboid.Java.Iso.IsoPuddles>("getPuddlesManager", []);
     public static global::Zomboid.Java.Radio.RadioAPI GetRadioAPI() => JavaObject.CallGlobal<global::Zomboid.Java.Radio.RadioAPI>("getRadioAPI", []);
     public static string GetRandomUUID() => JavaObject.CallGlobal<string>("getRandomUUID", []);
@@ -408,6 +405,7 @@ public static class Globals
     public static string GetServerName() => JavaObject.CallGlobal<string>("getServerName", []);
     public static global::Zomboid.Java.Network.ServerOptions GetServerOptions() => JavaObject.CallGlobal<global::Zomboid.Java.Network.ServerOptions>("getServerOptions", []);
     public static string GetServerPasswordFromArgs() => JavaObject.CallGlobal<string>("getServerPasswordFromArgs", []);
+    public static int GetServerPingUpdates() => JavaObject.CallGlobal<int>("getServerPingUpdates", []);
     public static string GetServerPort() => JavaObject.CallGlobal<string>("getServerPort", []);
     public static int GetServerSavedWorldVersion(string saveFolder) => JavaObject.CallGlobal<int>("getServerSavedWorldVersion", [saveFolder]);
     public static global::Zomboid.Java.Network.ServerSettingsManager GetServerSettingsManager() => JavaObject.CallGlobal<global::Zomboid.Java.Network.ServerSettingsManager>("getServerSettingsManager", []);
@@ -489,6 +487,7 @@ public static class Globals
     public static bool IsDesktopOpenSupported() => JavaObject.CallGlobal<bool>("isDesktopOpenSupported", []);
     public static bool IsFloatingGamepadTextInputVisible() => JavaObject.CallGlobal<bool>("isFloatingGamepadTextInputVisible", []);
     public static bool IsGamePaused() => JavaObject.CallGlobal<bool>("isGamePaused", []);
+    public static bool IsHelicopterActive() => JavaObject.CallGlobal<bool>("isHelicopterActive", []);
     public static bool IsIngameState() => JavaObject.CallGlobal<bool>("isIngameState", []);
     public static bool IsItemFood(string text) => JavaObject.CallGlobal<bool>("isItemFood", [text]);
     public static bool IsItemFresh(string text, float value) => JavaObject.CallGlobal<bool>("isItemFresh", [text, value]);
@@ -604,12 +603,12 @@ public static class Globals
     public static string ReplaceWith(string toReplace, string regex, string by) => JavaObject.CallGlobal<string>("replaceWith", [toReplace, regex, by]);
     public static void RequestMedicalCheck(global::Zomboid.Java.Characters.IsoPlayer isoPlayer, global::Zomboid.Java.Characters.IsoPlayer isoPlayer2) => JavaObject.CallGlobalVoid("requestMedicalCheck", [isoPlayer, isoPlayer2]);
     public static void RequestPVPEvents() => JavaObject.CallGlobalVoid("requestPVPEvents", []);
+    public static void RequestPublicServersList() => JavaObject.CallGlobalVoid("requestPublicServersList", []);
     public static void RequestRoles() => JavaObject.CallGlobalVoid("requestRoles", []);
     public static void RequestTrading(global::Zomboid.Java.Characters.IsoPlayer you, global::Zomboid.Java.Characters.IsoPlayer other) => JavaObject.CallGlobalVoid("requestTrading", [you, other]);
     public static void RequestUserlog(string user) => JavaObject.CallGlobalVoid("requestUserlog", [user]);
     public static void RequestUsers() => JavaObject.CallGlobalVoid("requestUsers", []);
     public static object Require(string f) => JavaObject.CallGlobal<object>("require", [f]);
-    public static void ResetRegionFile() => JavaObject.CallGlobalVoid("resetRegionFile", []);
     public static void ResumeSoundAndMusic() => JavaObject.CallGlobalVoid("resumeSoundAndMusic", []);
     public static void RevertToKeyboardAndMouse() => JavaObject.CallGlobalVoid("revertToKeyboardAndMouse", []);
     public static void RevertToKeyboardAndMouseFromMainMenu() => JavaObject.CallGlobalVoid("revertToKeyboardAndMouseFromMainMenu", []);
@@ -618,6 +617,7 @@ public static class Globals
     public static void SaveControllerSettings(int c) => JavaObject.CallGlobalVoid("saveControllerSettings", [c]);
     public static void SaveGame() => JavaObject.CallGlobalVoid("saveGame", []);
     public static void SaveModsFile() => JavaObject.CallGlobalVoid("saveModsFile", []);
+    public static void SavePublicServerPings() => JavaObject.CallGlobalVoid("savePublicServerPings", []);
     public static void ScoreboardUpdate() => JavaObject.CallGlobalVoid("scoreboardUpdate", []);
     public static float ScreenToIsoX(int player, float x, float y, float z) => JavaObject.CallGlobal<float>("screenToIsoX", [player, x, y, z]);
     public static float ScreenToIsoY(int player, float x, float y, float z) => JavaObject.CallGlobal<float>("screenToIsoY", [player, x, y, z]);
@@ -648,6 +648,7 @@ public static class Globals
     public static void SendClothing(global::Zomboid.Java.Characters.IsoPlayer isoPlayer, global::Zomboid.Java.Scripting.Objects.ItemBodyLocation itemBodyLocation, global::Zomboid.Java.Inventory.InventoryItem inventoryItem) => JavaObject.CallGlobalVoid("sendClothing", [isoPlayer, itemBodyLocation, inventoryItem]);
     public static void SendCorpse(global::Zomboid.Java.Iso.Objects.IsoDeadBody isoDeadBody) => JavaObject.CallGlobalVoid("sendCorpse", [isoDeadBody]);
     public static void SendDamage(global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaObject.CallGlobalVoid("sendDamage", [isoPlayer]);
+    public static void SendDebugRemoveItemFromContainer(global::Zomboid.Java.Inventory.ItemContainer itemContainer, global::Zomboid.Java.Inventory.InventoryItem inventoryItem) => JavaObject.CallGlobalVoid("sendDebugRemoveItemFromContainer", [itemContainer, inventoryItem]);
     public static void SendDebugStory(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, int value, string text) => JavaObject.CallGlobalVoid("sendDebugStory", [isoGridSquare, value, text]);
     public static void SendEquip(global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaObject.CallGlobalVoid("sendEquip", [isoPlayer]);
     public static void SendFactionChangeOwner(global::Zomboid.Java.Characters.Faction faction, string text) => JavaObject.CallGlobalVoid("sendFactionChangeOwner", [faction, text]);
@@ -793,10 +794,6 @@ public static class Globals
     public static void TestHelicopter() => JavaObject.CallGlobalVoid("testHelicopter", []);
     public static void TestSound() => JavaObject.CallGlobalVoid("testSound", []);
     public static void TimSort(global::Wrench.GameObject table, object functionObject) => JavaObject.CallGlobalVoid("timSort", [table, functionObject]);
-    public static void TimerGetKept(string text, string text2) => JavaObject.CallGlobalVoid("timerGetKept", [text, text2]);
-    public static void TimersReset(string text) => JavaObject.CallGlobalVoid("timersReset", [text]);
-    public static void TimersShowMean(string text) => JavaObject.CallGlobalVoid("timersShowMean", [text]);
-    public static void TimersShowTotal(string text) => JavaObject.CallGlobalVoid("timersShowTotal", [text]);
     public static int ToInt(double val) => JavaObject.CallGlobal<int>("toInt", [val]);
     public static void ToggleBreakOnChange(global::Wrench.GameObject table, object key) => JavaObject.CallGlobalVoid("toggleBreakOnChange", [table, key]);
     public static void ToggleBreakOnRead(global::Wrench.GameObject table, object key) => JavaObject.CallGlobalVoid("toggleBreakOnRead", [table, key]);
@@ -823,7 +820,9 @@ public static class Globals
     public static void UpdateAccountToAccountList(global::Zomboid.Java.Network.Account account) => JavaObject.CallGlobalVoid("updateAccountToAccountList", [account]);
     public static void UpdateChatSettings(string fontSize, bool showTimestamp, bool showTitle) => JavaObject.CallGlobalVoid("updateChatSettings", [fontSize, showTimestamp, showTitle]);
     public static void UpdateFire() => JavaObject.CallGlobalVoid("updateFire", []);
+    public static void UpdatePingToServer(global::Zomboid.Java.Network.Server server) => JavaObject.CallGlobalVoid("updatePingToServer", [server]);
     public static void UpdateServerToAccountList(global::Zomboid.Java.Network.Server server) => JavaObject.CallGlobalVoid("updateServerToAccountList", [server]);
+    public static void UpdateVisiblePingToServer(global::Zomboid.Java.Network.Server server) => JavaObject.CallGlobalVoid("updateVisiblePingToServer", [server]);
     public static void UseStaticErosionRand(bool use) => JavaObject.CallGlobalVoid("useStaticErosionRand", [use]);
     public static void UseTextureFiltering(bool bUse) => JavaObject.CallGlobalVoid("useTextureFiltering", [bUse]);
     public static void ViewedTicket(string text, int value) => JavaObject.CallGlobalVoid("viewedTicket", [text, value]);

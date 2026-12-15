@@ -719,6 +719,7 @@ public partial class InventoryItem : global::Zomboid.Java.Entity.GameEntity
     public void UseItem() => JavaCallVoid(this, "UseItem");
     public void AddExtraItem(global::Zomboid.Java.Scripting.Objects.ItemKey itemKey) => JavaCallVoid(this, "addExtraItem", itemKey);
     public void AddExtraItem(string type) => JavaCallVoid(this, "addExtraItem", type);
+    public void AddToProcessItems() => JavaCallVoid(this, "addToProcessItems");
     public bool AllowRandomTint() => JavaCall<bool>(this, "allowRandomTint");
     public void ApplyMaxSharpness() => JavaCallVoid(this, "applyMaxSharpness");
     public void AwardMaintenanceXP(int value, global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCallVoid(this, "awardMaintenanceXP", value, isoGameCharacter);
@@ -756,6 +757,7 @@ public partial class InventoryItem : global::Zomboid.Java.Entity.GameEntity
     public string GetAimReleaseSound() => JavaCall<string>(this, "getAimReleaseSound");
     public string GetAlternateModelName() => JavaCall<string>(this, "getAlternateModelName");
     public string GetAnimalFeedType() => JavaCall<string>(this, "getAnimalFeedType");
+    public string GetAttachSound() => JavaCall<string>(this, "getAttachSound");
     public float GetB() => JavaCall<float>(this, "getB");
     public float GetBlood(global::Zomboid.Java.CharacterTextures.BloodBodyPartType bodyPartType) => JavaCall<float>(this, "getBlood", bodyPartType);
     public float GetBloodLevelAdjustedHigh() => JavaCall<float>(this, "getBloodLevelAdjustedHigh");
@@ -781,6 +783,7 @@ public partial class InventoryItem : global::Zomboid.Java.Entity.GameEntity
     public float GetCurrentCondition() => JavaCall<float>(this, "getCurrentCondition");
     public string GetDamagedSound() => JavaCall<string>(this, "getDamagedSound");
     public global::Zomboid.Java.Iso.Objects.IsoDeadBody GetDeadBodyObject() => JavaCall<global::Zomboid.Java.Iso.Objects.IsoDeadBody>(this, "getDeadBodyObject");
+    public string GetDetachSound() => JavaCall<string>(this, "getDetachSound");
     public string GetDigType() => JavaCall<string>(this, "getDigType");
     public float GetDirt(global::Zomboid.Java.CharacterTextures.BloodBodyPartType bodyPartType) => JavaCall<float>(this, "getDirt", bodyPartType);
     public float GetDiscomfortModifier() => JavaCall<float>(this, "getDiscomfortModifier");
@@ -790,6 +793,7 @@ public partial class InventoryItem : global::Zomboid.Java.Entity.GameEntity
     public int GetEatTime() => JavaCall<int>(this, "getEatTime");
     public string GetEatType() => JavaCall<string>(this, "getEatType");
     public string GetEquipSound() => JavaCall<string>(this, "getEquipSound");
+    public global::Zomboid.Java.Characters.IsoGameCharacter GetEquipWornOrHotbarParent() => JavaCall<global::Zomboid.Java.Characters.IsoGameCharacter>(this, "getEquipWornOrHotbarParent");
     public float GetEquippedWeight() => JavaCall<float>(this, "getEquippedWeight");
     public global::Zomboid.Java.Inventory.InventoryItem GetExtinguishedItem() => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getExtinguishedItem");
     public global::Zomboid.Java.JavaList<string> GetExtraItems() => JavaCall<global::Zomboid.Java.JavaList<string>>(this, "getExtraItems");
@@ -964,6 +968,7 @@ public partial class InventoryItem : global::Zomboid.Java.Entity.GameEntity
     public bool IsMemento() => JavaCall<bool>(this, "isMemento");
     public bool IsNoRecipes(global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaCall<bool>(this, "isNoRecipes", isoPlayer);
     public bool IsOnGroundOnSquare(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare) => JavaCall<bool>(this, "isOnGroundOnSquare", isoGridSquare);
+    public bool IsOnGroundOrInAContainer() => JavaCall<bool>(this, "isOnGroundOrInAContainer");
     public bool IsOnGroundOrInsideBagOnSquare(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare) => JavaCall<bool>(this, "isOnGroundOrInsideBagOnSquare", isoGridSquare);
     public bool IsProtectFromRainWhileEquipped() => JavaCall<bool>(this, "isProtectFromRainWhileEquipped");
     public bool IsPureWater(bool flag) => JavaCall<bool>(this, "isPureWater", flag);
@@ -1001,6 +1006,7 @@ public partial class InventoryItem : global::Zomboid.Java.Entity.GameEntity
     public void ReduceCondition() => JavaCallVoid(this, "reduceCondition");
     public void ReduceHeadCondition() => JavaCallVoid(this, "reduceHeadCondition");
     public void RegisterWithSoundLimiter(global::Wrench.GameObject obj) => JavaCallVoid(this, "registerWithSoundLimiter", obj);
+    public void RemoveFromProcessItems() => JavaCallVoid(this, "removeFromProcessItems");
     public void ResearchRecipes(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCallVoid(this, "researchRecipes", isoGameCharacter);
     public void Save(global::Wrench.GameObject output, bool net) => JavaCallVoid(this, "save", output, net);
     public void SaveWithSize(global::Wrench.GameObject output, bool net) => JavaCallVoid(this, "saveWithSize", output, net);
@@ -1363,6 +1369,7 @@ public partial class ItemContainer : global::Zomboid.Java.JavaObject
     public string GetDisplayType() => JavaCall<string>(this, "getDisplayType");
     public int GetEffectiveCapacity(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCall<int>(this, "getEffectiveCapacity", chr);
     public global::Zomboid.Java.Inventory.InventoryItem GetFirst(global::Wrench.GameObject predicate) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirst", predicate);
+    public global::Zomboid.Java.Inventory.InventoryItem GetFirstActiveHotbarRadio() => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirstActiveHotbarRadio");
     public global::Zomboid.Java.Inventory.InventoryItem GetFirstAvailableFluidContainer(string text) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirstAvailableFluidContainer", text);
     public global::Zomboid.Java.Inventory.InventoryItem GetFirstCategory(string category) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirstCategory", category);
     public global::Zomboid.Java.Inventory.InventoryItem GetFirstCategoryRecurse(string category) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirstCategoryRecurse", category);
@@ -1388,7 +1395,9 @@ public partial class ItemContainer : global::Zomboid.Java.JavaObject
     public global::Zomboid.Java.Inventory.InventoryItem GetFirstWaterFluidSources(bool flag) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirstWaterFluidSources", flag);
     public global::Zomboid.Java.Inventory.InventoryItem GetFirstWaterFluidSources(bool flag, bool flag2) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirstWaterFluidSources", flag, flag2);
     public float GetFreeCapacity(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCall<float>(this, "getFreeCapacity", isoGameCharacter);
+    public global::Zomboid.Java.Inventory.InventoryItem GetItem(int value) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getItem", value);
     public global::Zomboid.Java.Inventory.InventoryItem GetItemById(long id) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getItemById", id);
+    public int GetItemCount() => JavaCall<int>(this, "getItemCount");
     public int GetItemCount(global::Zomboid.Java.Scripting.Objects.ItemKey itemKey) => JavaCall<int>(this, "getItemCount", itemKey);
     public int GetItemCount(string type) => JavaCall<int>(this, "getItemCount", type);
     public int GetItemCount(string type, bool doBags) => JavaCall<int>(this, "getItemCount", type, doBags);
@@ -1460,6 +1469,7 @@ public partial class ItemContainer : global::Zomboid.Java.JavaObject
     public float GetTotalWeaponScore(global::Zomboid.Java.Characters.SurvivorDesc desc) => JavaCall<float>(this, "getTotalWeaponScore", desc);
     public int GetUsesRecurse(global::Wrench.GameObject predicate) => JavaCall<int>(this, "getUsesRecurse", predicate);
     public int GetUsesType(string type) => JavaCall<int>(this, "getUsesType", type);
+    public int GetUsesTypeRecurse(global::Zomboid.Java.Scripting.Objects.ItemKey itemKey) => JavaCall<int>(this, "getUsesTypeRecurse", itemKey);
     public int GetUsesTypeRecurse(string type) => JavaCall<int>(this, "getUsesTypeRecurse", type);
     public global::Zomboid.Java.Vehicles.BaseVehicle GetVehicle() => JavaCall<global::Zomboid.Java.Vehicles.BaseVehicle>(this, "getVehicle");
     public global::Zomboid.Java.Vehicles.VehicleDoor GetVehicleDoor() => JavaCall<global::Zomboid.Java.Vehicles.VehicleDoor>(this, "getVehicleDoor");

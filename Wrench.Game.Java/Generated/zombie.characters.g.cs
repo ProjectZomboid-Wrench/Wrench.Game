@@ -341,6 +341,7 @@ public partial class CharacterSoundEmitter : global::Zomboid.Java.JavaObject
     public void Tick() => JavaCallVoid(this, "tick");
     public void TriggerCue(long handle) => JavaCallVoid(this, "triggerCue", handle);
     public void Unregister() => JavaCallVoid(this, "unregister");
+    public void UpdatePositionsOnly() => JavaCallVoid(this, "updatePositionsOnly");
     public static CharacterSoundEmitter New(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaStatic<CharacterSoundEmitter>("CharacterSoundEmitter", "new", chr);
     public CharacterSoundEmitter(global::Zomboid.Java.Characters.IsoGameCharacter chr) : this(JavaNew("CharacterSoundEmitter", chr))
     {
@@ -396,7 +397,9 @@ public partial class CheatType : global::Zomboid.Java.JavaObject
     protected internal CheatType(global::Wrench.GameObject handle) : base(handle)
     {
     }
+    public global::Zomboid.Java.Characters.Capability GetRequiredSelfCapability() => JavaCall<global::Zomboid.Java.Characters.Capability>(this, "getRequiredSelfCapability");
     public string GetTooltip() => JavaCall<string>(this, "getTooltip");
+    public bool IsSetOnGrant() => JavaCall<bool>(this, "isSetOnGrant");
     /// <summary>Returns the name of this enum constant, exactly as declared in its enum declaration. Most programmers should use the toString() method in preference to this one, as the toString method may return a more user-friendly name. This method is designed primarily for use in specialized situations where correctness depends on getting the exact name, which will not vary from release to release.</summary>
     /// <returns>the name of this enum constant</returns>
     public string Name() => JavaCall<string>(this, "name");
@@ -467,6 +470,7 @@ public partial class DummyCharacterSoundEmitter : global::Zomboid.Java.JavaObjec
     public void StopSoundLocal(long handle) => JavaCallVoid(this, "stopSoundLocal", handle);
     public void Tick() => JavaCallVoid(this, "tick");
     public void Unregister() => JavaCallVoid(this, "unregister");
+    public void UpdatePositionsOnly() => JavaCallVoid(this, "updatePositionsOnly");
     public static DummyCharacterSoundEmitter New(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaStatic<DummyCharacterSoundEmitter>("DummyCharacterSoundEmitter", "new", chr);
     public DummyCharacterSoundEmitter(global::Zomboid.Java.Characters.IsoGameCharacter chr) : this(JavaNew("DummyCharacterSoundEmitter", chr))
     {
@@ -1667,6 +1671,7 @@ public partial class IsoGameCharacter : global::Zomboid.Java.Iso.IsoMovingObject
     public double GetFatiqueMultiplier() => JavaCall<double>(this, "getFatiqueMultiplier");
     /// <returns>the finder</returns>
     public global::Wrench.GameObject GetFinder() => JavaCall<global::Wrench.GameObject>(this, "getFinder");
+    public global::Zomboid.Java.Inventory.InventoryItem GetFirstActiveHotbarRadio() => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getFirstActiveHotbarRadio");
     public global::Zomboid.Java.Iso.Vector2 GetForwardDirection(global::Zomboid.Java.Iso.Vector2 vector2) => JavaCall<global::Zomboid.Java.Iso.Vector2>(this, "getForwardDirection", vector2);
     public float GetForwardDirectionX() => JavaCall<float>(this, "getForwardDirectionX");
     public float GetForwardDirectionY() => JavaCall<float>(this, "getForwardDirectionY");
@@ -2208,6 +2213,7 @@ public partial class IsoGameCharacter : global::Zomboid.Java.Iso.IsoMovingObject
     public void SetCanUseDebugContextMenu(bool flag) => JavaCallVoid(this, "setCanUseDebugContextMenu", flag);
     public void SetCanUseLootLog(bool flag) => JavaCallVoid(this, "setCanUseLootLog", flag);
     public void SetCanUseLootZed(bool flag) => JavaCallVoid(this, "setCanUseLootZed", flag);
+    public void SetCheat(global::Zomboid.Java.Characters.CheatType cheatType, bool flag) => JavaCallVoid(this, "setCheat", cheatType, flag);
     public void SetCriticalHit(bool isCrit) => JavaCallVoid(this, "setCriticalHit", isCrit);
     public void SetDeathDragDown(bool dragDown) => JavaCallVoid(this, "setDeathDragDown", dragDown);
     public void SetDefaultState() => JavaCallVoid(this, "setDefaultState");
@@ -2217,6 +2223,7 @@ public partial class IsoGameCharacter : global::Zomboid.Java.Iso.IsoMovingObject
     public void SetDoDeathSound(bool doDeathSound) => JavaCallVoid(this, "setDoDeathSound", doDeathSound);
     public void SetDoGrapple(bool flag) => JavaCallVoid(this, "setDoGrapple", flag);
     public void SetDoGrappleLetGo() => JavaCallVoid(this, "setDoGrappleLetGo");
+    public void SetDraggingCorpse(bool flag) => JavaCallVoid(this, "setDraggingCorpse", flag);
     public void SetEditingRagdoll(bool flag) => JavaCallVoid(this, "setEditingRagdoll", flag);
     public void SetFallOnFront(bool fallOnFront) => JavaCallVoid(this, "setFallOnFront", fallOnFront);
     public void SetFarmingCheat(bool b) => JavaCallVoid(this, "setFarmingCheat", b);
@@ -2230,7 +2237,6 @@ public partial class IsoGameCharacter : global::Zomboid.Java.Iso.IsoMovingObject
     public void SetForwardDirectionFromAnimAngle() => JavaCallVoid(this, "setForwardDirectionFromAnimAngle");
     public void SetForwardDirectionFromIsoDirection() => JavaCallVoid(this, "setForwardDirectionFromIsoDirection");
     public void SetGodMod(bool b) => JavaCallVoid(this, "setGodMod", b);
-    public void SetGodMod(bool flag, bool flag2) => JavaCallVoid(this, "setGodMod", flag, flag2);
     public void SetGrappleDeferredOffset(float value, float value2, float value3) => JavaCallVoid(this, "setGrappleDeferredOffset", value, value2, value3);
     public void SetGrappleDeferredOffset(global::Zomboid.Java.Iso.Vector3 vector3) => JavaCallVoid(this, "setGrappleDeferredOffset", vector3);
     public void SetGrappleDeferredOffset(global::Zomboid.Java.Org.Joml.Vector3f vector3f) => JavaCallVoid(this, "setGrappleDeferredOffset", vector3f);
@@ -2255,7 +2261,6 @@ public partial class IsoGameCharacter : global::Zomboid.Java.Iso.IsoMovingObject
     public void SetIgnoreStaggerBack(bool IgnoreStaggerBack) => JavaCallVoid(this, "setIgnoreStaggerBack", IgnoreStaggerBack);
     public void SetInvincible(bool invincible) => JavaCallVoid(this, "setInvincible", invincible);
     public void SetInvisible(bool b) => JavaCallVoid(this, "setInvisible", b);
-    public void SetInvisible(bool flag, bool flag2) => JavaCallVoid(this, "setInvisible", flag, flag2);
     public void SetInvulnerable(bool flag) => JavaCallVoid(this, "setInvulnerable", flag);
     public void SetIsAiming(bool aIsAiming) => JavaCallVoid(this, "setIsAiming", aIsAiming);
     public void SetIsAnimal(bool flag) => JavaCallVoid(this, "setIsAnimal", flag);
@@ -2694,7 +2699,6 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public void AddSelectedZoneForHighlight(double? value) => JavaCallVoid(this, "addSelectedZoneForHighlight", value);
     public void CalculateContext() => JavaCallVoid(this, "calculateContext");
     public int CalculateCritChance(global::Zomboid.Java.Characters.IsoGameCharacter target) => JavaCall<int>(this, "calculateCritChance", target);
-    public bool CalculateShowAdminTag() => JavaCall<bool>(this, "calculateShowAdminTag");
     public bool CanClimbOverWall(global::Zomboid.Java.Iso.IsoDirections dir) => JavaCall<bool>(this, "canClimbOverWall", dir);
     public bool CanHearAll() => JavaCall<bool>(this, "canHearAll");
     public bool CanPlaceCorpseOnSquare(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare) => JavaCall<bool>(this, "canPlaceCorpseOnSquare", isoGridSquare);
@@ -2709,7 +2713,6 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public bool CheckZonesInterception(int value, int value2, int value3, int value4) => JavaCall<bool>(this, "checkZonesInterception", value, value2, value3, value4);
     public void ClearHandToHandAttack() => JavaCallVoid(this, "clearHandToHandAttack");
     public bool ClimbOverWall(global::Zomboid.Java.Iso.IsoDirections dir) => JavaCall<bool>(this, "climbOverWall", dir);
-    public global::Wrench.GameObject CreatePlayerStats(global::Wrench.GameObject b, string adminUsername) => JavaCall<global::Wrench.GameObject>(this, "createPlayerStats", b, adminUsername);
     public bool DoContext() => JavaCall<bool>(this, "doContext");
     public bool DoContextClimbOverWall(global::Zomboid.Java.Iso.IsoDirections isoDirections) => JavaCall<bool>(this, "doContextClimbOverWall", isoDirections);
     public global::Zomboid.Java.Iso.Objects.IsoDeadBody FindClosestCorpseOnGroundToPickup() => JavaCall<global::Zomboid.Java.Iso.Objects.IsoDeadBody>(this, "findClosestCorpseOnGroundToPickup");
@@ -2727,7 +2730,7 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public global::Zomboid.Java.Characters.IsoGameCharacter GetClosestTo(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCall<global::Zomboid.Java.Characters.IsoGameCharacter>(this, "getClosestTo", isoGameCharacter);
     public global::Zomboid.Java.Iso.IsoObject GetContextDoorOrWindowOrWindowFrame(global::Zomboid.Java.Iso.IsoDirections assumedDir) => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getContextDoorOrWindowOrWindowFrame", assumedDir);
     public string GetDisguisedDisplayName() => JavaCall<string>(this, "getDisguisedDisplayName");
-    public sbyte GetExtraInfoFlags() => JavaCall<sbyte>(this, "getExtraInfoFlags");
+    public global::Wrench.GameObject GetExtraInfoFlags() => JavaCall<global::Wrench.GameObject>(this, "getExtraInfoFlags");
     public global::Zomboid.Java.Characters.BodyDamage.Fitness GetFitness() => JavaCall<global::Zomboid.Java.Characters.BodyDamage.Fitness>(this, "getFitness");
     public float GetHeartDelayMax() => JavaCall<float>(this, "getHeartDelayMax");
     public global::Zomboid.Java.Core.Skinnedmodel.Visual.HumanVisual GetHumanVisual() => JavaCall<global::Zomboid.Java.Core.Skinnedmodel.Visual.HumanVisual>(this, "getHumanVisual");
@@ -2762,6 +2765,7 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public string GetUsername(bool? canShowFirstname) => JavaCall<string>(this, "getUsername", canShowFirstname);
     public string GetUsername(bool? flag, bool? flag2) => JavaCall<string>(this, "getUsername", flag, flag2);
     public float GetZombieRelevenceScore(global::Zomboid.Java.Characters.IsoZombie z) => JavaCall<float>(this, "getZombieRelevenceScore", z);
+    public void GrantCheats(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "grantCheats", obj, obj2);
     public bool HasAttachedAnimals() => JavaCall<bool>(this, "hasAttachedAnimals");
     public bool HopFence(global::Zomboid.Java.Iso.IsoDirections dir, bool bTest) => JavaCall<bool>(this, "hopFence", dir, bTest);
     public bool IsAccessLevel(string level) => JavaCall<bool>(this, "isAccessLevel", level);
@@ -2784,6 +2788,7 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public bool IsCollidedWithPushableThisFrame() => JavaCall<bool>(this, "isCollidedWithPushableThisFrame");
     public bool IsDoHandToHandAttack() => JavaCall<bool>(this, "isDoHandToHandAttack");
     public bool IsDoShove() => JavaCall<bool>(this, "isDoShove");
+    public bool IsExtraInfoFlagSet(global::Zomboid.Java.Characters.CheatType cheatType) => JavaCall<bool>(this, "isExtraInfoFlagSet", cheatType);
     public bool IsFactionPvp() => JavaCall<bool>(this, "isFactionPvp");
     public bool IsFarming() => JavaCall<bool>(this, "isFarming");
     public bool IsFavouriteRecipe(global::Zomboid.Java.Scripting.Entity.Components.Crafting.CraftRecipe craftRecipe) => JavaCall<bool>(this, "isFavouriteRecipe", craftRecipe);
@@ -2818,6 +2823,7 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public bool IsShovingWhileAiming() => JavaCall<bool>(this, "isShovingWhileAiming");
     public bool IsShowTag() => JavaCall<bool>(this, "isShowTag");
     public bool IsSkeleton() => JavaCall<bool>(this, "isSkeleton");
+    public bool IsSkinRemoved() => JavaCall<bool>(this, "isSkinRemoved");
     public bool IsTargetedByZombie() => JavaCall<bool>(this, "isTargetedByZombie");
     public bool IsTorchCone() => JavaCall<bool>(this, "isTorchCone");
     public bool IsUnwanted(string text) => JavaCall<bool>(this, "isUnwanted", text);
@@ -2827,7 +2833,7 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public bool IsbChangeCharacterDebounce() => JavaCall<bool>(this, "isbChangeCharacterDebounce");
     public bool IsbCouldBeSeenThisFrame() => JavaCall<bool>(this, "isbCouldBeSeenThisFrame");
     public bool IsbSeenThisFrame() => JavaCall<bool>(this, "isbSeenThisFrame");
-    public void Load(string fileName) => JavaCallVoid(this, "load", fileName);
+    public void Load(global::Zomboid.Java.JavaInputStream inputStream) => JavaCallVoid(this, "load", inputStream);
     public void LureAnimal(global::Zomboid.Java.Inventory.InventoryItem inventoryItem) => JavaCallVoid(this, "lureAnimal", inventoryItem);
     public void NullifyAiming() => JavaCallVoid(this, "nullifyAiming");
     public void PetAnimal() => JavaCallVoid(this, "petAnimal");
@@ -2845,8 +2851,8 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public void ResetDisplayName() => JavaCallVoid(this, "resetDisplayName");
     public void ResetSelectedZonesForHighlight() => JavaCallVoid(this, "resetSelectedZonesForHighlight");
     public void ResetSleepingPillsTaken() => JavaCallVoid(this, "resetSleepingPillsTaken");
+    public void RevokeUnauthorizedCheats() => JavaCallVoid(this, "revokeUnauthorizedCheats");
     public void Save() => JavaCallVoid(this, "save");
-    public void Save(string fileName) => JavaCallVoid(this, "save", fileName);
     public void SetAllChatMuted(bool allChatMuted) => JavaCallVoid(this, "setAllChatMuted", allChatMuted);
     public void SetAngleFromAim() => JavaCallVoid(this, "setAngleFromAim");
     public void SetAttackAnimThrowTimer(long dt) => JavaCallVoid(this, "setAttackAnimThrowTimer", dt);
@@ -2865,13 +2871,12 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public void SetClimbOverWallStruggle(bool climbOverWallStruggle) => JavaCallVoid(this, "setClimbOverWallStruggle", climbOverWallStruggle);
     public void SetClimbOverWallSuccess(bool climbOverWallSuccess) => JavaCallVoid(this, "setClimbOverWallSuccess", climbOverWallSuccess);
     public void SetDoShove(bool bDoShove) => JavaCallVoid(this, "setDoShove", bDoShove);
-    public void SetExtraInfoFlags(sbyte value, bool flag) => JavaCallVoid(this, "setExtraInfoFlags", value, flag);
+    public void SetExtraInfoFlag(global::Zomboid.Java.Characters.CheatType cheatType, bool flag) => JavaCallVoid(this, "setExtraInfoFlag", cheatType, flag);
     public void SetFactionPvp(bool pvp) => JavaCallVoid(this, "setFactionPvp", pvp);
     public void SetFishingStage(string text) => JavaCallVoid(this, "setFishingStage", text);
     public void SetFitnessSpeed() => JavaCallVoid(this, "setFitnessSpeed");
     public void SetForceOverrideAnim(bool forceOverride) => JavaCallVoid(this, "setForceOverrideAnim", forceOverride);
     public void SetGhostMode(bool aGhostMode) => JavaCallVoid(this, "setGhostMode", aGhostMode);
-    public void SetGhostMode(bool flag, bool flag2) => JavaCallVoid(this, "setGhostMode", flag, flag2);
     public void SetHasObstacleOnPath(bool flag) => JavaCallVoid(this, "setHasObstacleOnPath", flag);
     public void SetHeartDelayMax(int heartDelayMax) => JavaCallVoid(this, "setHeartDelayMax", heartDelayMax);
     public void SetHoursSurvived(double hrs) => JavaCallVoid(this, "setHoursSurvived", hrs);
@@ -2883,17 +2888,14 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public void SetIsLuringAnimals(bool flag) => JavaCallVoid(this, "setIsLuringAnimals", flag);
     public void SetJustMoved(bool val) => JavaCallVoid(this, "setJustMoved", val);
     public void SetLastAttackWasHandToHand(bool flag) => JavaCallVoid(this, "setLastAttackWasHandToHand", flag);
-    public void SetLastCheatToggleMillis(long value) => JavaCallVoid(this, "setLastCheatToggleMillis", value);
     public void SetMeleeHitSurface(global::Wrench.GameObject material) => JavaCallVoid(this, "setMeleeHitSurface", material);
     public void SetMeleeHitSurface(string material) => JavaCallVoid(this, "setMeleeHitSurface", material);
     public void SetMoodleCantSprint(bool b) => JavaCallVoid(this, "setMoodleCantSprint", b);
     public void SetNoClip(bool noClip) => JavaCallVoid(this, "setNoClip", noClip);
-    public void SetNoClip(bool flag, bool flag2) => JavaCallVoid(this, "setNoClip", flag, flag2);
     public void SetNpc(bool flag) => JavaCallVoid(this, "setNpc", flag);
     public void SetOnlineID(short value) => JavaCallVoid(this, "setOnlineID", value);
     public void SetPathfindRunning(bool newvalue) => JavaCallVoid(this, "setPathfindRunning", newvalue);
     public void SetPerformingAnAction(bool val) => JavaCallVoid(this, "setPerformingAnAction", val);
-    public string SetPlayerStats(global::Wrench.GameObject obj, string text) => JavaCall<string>(this, "setPlayerStats", obj, text);
     public void SetRole(string text) => JavaCallVoid(this, "setRole", text);
     public void SetSeeDesignationZone(bool flag) => JavaCallVoid(this, "setSeeDesignationZone", flag);
     public void SetSeeNonPvpZone(bool seeNonPvpZone) => JavaCallVoid(this, "setSeeNonPvpZone", seeNonPvpZone);
@@ -2911,9 +2913,13 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public long StopPlayerVoiceSound(string text) => JavaCall<long>(this, "stopPlayerVoiceSound", text);
     public void StopReceivingBodyDamageUpdates(global::Zomboid.Java.Characters.IsoPlayer other) => JavaCallVoid(this, "stopReceivingBodyDamageUpdates", other);
     public void SyncVisuals() => JavaCallVoid(this, "syncVisuals");
+    public bool TeleportToClosestSpawnPoint() => JavaCall<bool>(this, "teleportToClosestSpawnPoint");
+    public bool TeleportToNonCorruptChunk() => JavaCall<bool>(this, "teleportToNonCorruptChunk");
+    public bool TeleportToNonCorruptChunkWithinRange(int value) => JavaCall<bool>(this, "teleportToNonCorruptChunkWithinRange", value);
     public bool TooDarkToRead() => JavaCall<bool>(this, "tooDarkToRead");
     public long TransmitPlayerVoiceSound(string text) => JavaCall<long>(this, "transmitPlayerVoiceSound", text);
     public void TriggerMusicIntensityEvent(string text) => JavaCallVoid(this, "triggerMusicIntensityEvent", text);
+    public void UpdateCheats(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "updateCheats", obj, obj2);
     public void UpdateEnduranceWhileInVehicle() => JavaCallVoid(this, "updateEnduranceWhileInVehicle");
     public void UpdateEnduranceWhileSitting() => JavaCallVoid(this, "updateEnduranceWhileSitting");
     public void UpdateLOS() => JavaCallVoid(this, "updateLOS");
@@ -2953,6 +2959,7 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public static int GetPlayerIndex() => JavaStatic<int>("IsoPlayer", "getPlayerIndex");
     public static int GetPlayerIndex(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaStatic<int>("IsoPlayer", "getPlayerIndex", isoGameCharacter);
     public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.IsoPlayer> GetPlayers() => JavaStatic<global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.IsoPlayer>>("IsoPlayer", "getPlayers");
+    public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.IsoPlayer> GetPlayers(global::Wrench.GameObject obj) => JavaStatic<global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.IsoPlayer>>("IsoPlayer", "getPlayers", obj);
     public static string GetUniqueFileName() => JavaStatic<string>("IsoPlayer", "getUniqueFileName");
     public static string GetUnwantedModDataString(string text) => JavaStatic<string>("IsoPlayer", "getUnwantedModDataString", text);
     public static bool HasInstance() => JavaStatic<bool>("IsoPlayer", "hasInstance");
@@ -2968,6 +2975,8 @@ public partial class IsoPlayer : global::Zomboid.Java.Characters.IsoGameCharacte
     public static void SetLocalPlayer(int index, global::Zomboid.Java.Characters.IsoPlayer newPlayerObj) => JavaStaticVoid("IsoPlayer", "setLocalPlayer", index, newPlayerObj);
     public static void VisitAllPlayers(global::Wrench.GameObject obj) => JavaStaticVoid("IsoPlayer", "visitAllPlayers", obj);
     public static void VisitAllPlayersWithComponent(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaStaticVoid("IsoPlayer", "visitAllPlayersWithComponent", obj, obj2);
+    public static string PLAYER_CORRUPT_CHUNK_TELEPORT_SUCCESS => JavaField<string>("IsoPlayer", "PLAYER_CORRUPT_CHUNK_TELEPORT_SUCCESS");
+    public static string PLAYER_CORRUPT_CHUNK_TELEPORT_FAIL => JavaField<string>("IsoPlayer", "PLAYER_CORRUPT_CHUNK_TELEPORT_FAIL");
     public static string DEATH_MUSIC_NAME => JavaField<string>("IsoPlayer", "DEATH_MUSIC_NAME");
     public static bool isTestAIMode => JavaField<bool>("IsoPlayer", "isTestAIMode");
     public static bool NoSound => JavaField<bool>("IsoPlayer", "NoSound");
@@ -3496,8 +3505,8 @@ public partial class Stats : global::Zomboid.Java.JavaObject
     public bool IsEnduranceRecharging() => JavaCall<bool>(this, "isEnduranceRecharging");
     /// <returns>the Tripping</returns>
     public bool IsTripping() => JavaCall<bool>(this, "isTripping");
-    public void Load(global::Wrench.GameObject input) => JavaCallVoid(this, "load", input);
     public void Load(global::Wrench.GameObject input, int WorldVersion) => JavaCallVoid(this, "load", input, WorldVersion);
+    public void Load(global::Zomboid.Java.JavaDataInputStream input) => JavaCallVoid(this, "load", input);
     public void Parse(global::Wrench.GameObject obj, sbyte value) => JavaCallVoid(this, "parse", obj, value);
     public bool Remove(global::Zomboid.Java.Characters.CharacterStat characterStat, float value) => JavaCall<bool>(this, "remove", characterStat, value);
     public bool Reset(global::Zomboid.Java.Characters.CharacterStat characterStat) => JavaCall<bool>(this, "reset", characterStat);

@@ -77,6 +77,7 @@ public partial class WornItem : global::Zomboid.Java.JavaObject
     }
     public global::Zomboid.Java.Inventory.InventoryItem GetItem() => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "getItem");
     public global::Zomboid.Java.Scripting.Objects.ItemBodyLocation GetLocation() => JavaCall<global::Zomboid.Java.Scripting.Objects.ItemBodyLocation>(this, "getLocation");
+    public bool IsBandageOrWound() => JavaCall<bool>(this, "isBandageOrWound");
     public static WornItem New(global::Zomboid.Java.Scripting.Objects.ItemBodyLocation itemBodyLocation, global::Zomboid.Java.Inventory.InventoryItem inventoryItem) => JavaStatic<WornItem>("WornItem", "new", itemBodyLocation, inventoryItem);
     public WornItem(global::Zomboid.Java.Scripting.Objects.ItemBodyLocation itemBodyLocation, global::Zomboid.Java.Inventory.InventoryItem inventoryItem) : this(JavaNew("WornItem", itemBodyLocation, inventoryItem))
     {

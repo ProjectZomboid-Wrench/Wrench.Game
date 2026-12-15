@@ -130,7 +130,6 @@ public partial class ClimbDownState : global::Zomboid.Java.JavaObject
     public static global::Wrench.GameObject SPEED => JavaField<global::Wrench.GameObject>("ClimbDownState", "SPEED");
     public static global::Wrench.GameObject CLIMB => JavaField<global::Wrench.GameObject>("ClimbDownState", "CLIMB");
     public static global::Wrench.GameObject CLIMBING_LADDER => JavaField<global::Wrench.GameObject>("ClimbDownState", "CLIMBING_LADDER");
-    public static global::Wrench.GameObject DIRECTION => JavaField<global::Wrench.GameObject>("ClimbDownState", "DIRECTION");
     public static float CLIMBING_LADDER_SPEED_START_TOP => JavaField<float>("ClimbDownState", "CLIMBING_LADDER_SPEED_START_TOP");
     public static float MUSCLE_STRAIN_FACTOR => JavaField<float>("ClimbDownState", "MUSCLE_STRAIN_FACTOR");
 }
@@ -298,7 +297,6 @@ public partial class ClimbState : global::Zomboid.Java.JavaObject
     public static global::Wrench.GameObject SPEED => JavaField<global::Wrench.GameObject>("ClimbState", "SPEED");
     public static global::Wrench.GameObject CLIMB => JavaField<global::Wrench.GameObject>("ClimbState", "CLIMB");
     public static global::Wrench.GameObject CLIMBING_LADDER => JavaField<global::Wrench.GameObject>("ClimbState", "CLIMBING_LADDER");
-    public static global::Wrench.GameObject DIRECTION => JavaField<global::Wrench.GameObject>("ClimbState", "DIRECTION");
     public static string LADDER_DIRECTION => JavaField<string>("ClimbState", "LADDER_DIRECTION");
     public static string CLIMB_LADDER_LOOP => JavaField<string>("ClimbState", "CLIMB_LADDER_LOOP");
     public static string CLIMB_LADDER_END => JavaField<string>("ClimbState", "CLIMB_LADDER_END");

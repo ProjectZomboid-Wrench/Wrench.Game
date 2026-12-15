@@ -21,6 +21,7 @@ public partial class AnimalVisual : global::Zomboid.Java.JavaObject
     public global::Wrench.GameObject GetModelTest(global::Zomboid.Java.Characters.Animals.IsoAnimal isoAnimal) => JavaCall<global::Wrench.GameObject>(this, "getModelTest", isoAnimal);
     public string GetSkinTexture() => JavaCall<string>(this, "getSkinTexture");
     public bool IsSkeleton() => JavaCall<bool>(this, "isSkeleton");
+    public bool IsSkinRemoved() => JavaCall<bool>(this, "isSkinRemoved");
     public void Load(global::Wrench.GameObject obj, int value) => JavaCallVoid(this, "load", obj, value);
     public void Save(global::Wrench.GameObject obj) => JavaCallVoid(this, "save", obj);
     public void SetSkinTextureName(string text) => JavaCallVoid(this, "setSkinTextureName", text);

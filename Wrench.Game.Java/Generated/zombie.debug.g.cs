@@ -171,6 +171,11 @@ public partial class DebugType : global::Zomboid.Java.JavaObject
         get => JavaCall<global::Zomboid.Java.Debug.LogSeverity>(this, "getLogSeverity");
         set => JavaCallVoid(this, "setLogSeverity", value);
     }
+    public global::Zomboid.Java.Debug.DebugType OrWith
+    {
+        get => JavaCall<global::Zomboid.Java.Debug.DebugType>(this, "getOrWith");
+        set => JavaCallVoid(this, "setOrWith", value);
+    }
     public void DebugOnceln(object value) => JavaCallVoid(this, "debugOnceln", value);
     public void DebugOnceln(string text, params object[] array) => JavaCallVoid(this, "debugOnceln", [text, .. array]);
     public void Debugln(global::Wrench.GameObject obj) => JavaCallVoid(this, "debugln", obj);
@@ -180,9 +185,13 @@ public partial class DebugType : global::Zomboid.Java.JavaObject
     public void Error(string text, params object[] array) => JavaCallVoid(this, "error", [text, .. array]);
     public global::Wrench.GameObject GetFormatter() => JavaCall<global::Wrench.GameObject>(this, "getFormatter");
     public global::Wrench.GameObject GetLogStream() => JavaCall<global::Wrench.GameObject>(this, "getLogStream");
+    public global::Wrench.GameObject GetSubCategory() => JavaCall<global::Wrench.GameObject>(this, "getSubCategory");
     public bool IsEnabled() => JavaCall<bool>(this, "isEnabled");
     public bool IsEnabled(global::Zomboid.Java.Debug.LogSeverity logSeverity) => JavaCall<bool>(this, "isEnabled", logSeverity);
-    public bool IsName(string text) => JavaCall<bool>(this, "isName", text);
+    public bool IsLogToARFEnabled(global::Zomboid.Java.Debug.LogSeverity logSeverity) => JavaCall<bool>(this, "isLogToARFEnabled", logSeverity);
+    public bool IsLogToLogFilesEnabled(global::Zomboid.Java.Debug.LogSeverity logSeverity) => JavaCall<bool>(this, "isLogToLogFilesEnabled", logSeverity);
+    public bool IsLogToOutEnabled(global::Zomboid.Java.Debug.LogSeverity logSeverity) => JavaCall<bool>(this, "isLogToOutEnabled", logSeverity);
+    public bool IsSubEnabled(global::Wrench.GameObject obj) => JavaCall<bool>(this, "isSubEnabled", obj);
     /// <summary>Returns the name of this enum constant, exactly as declared in its enum declaration. Most programmers should use the toString() method in preference to this one, as the toString method may return a more user-friendly name. This method is designed primarily for use in specialized situations where correctness depends on getting the exact name, which will not vary from release to release.</summary>
     /// <returns>the name of this enum constant</returns>
     public string Name() => JavaCall<string>(this, "name");
@@ -225,6 +234,7 @@ public partial class DebugType : global::Zomboid.Java.JavaObject
     public void WarnOnce(object value) => JavaCallVoid(this, "warnOnce", value);
     public void WarnOnce(string text, params object[] array) => JavaCallVoid(this, "warnOnce", [text, .. array]);
     public void Write(global::Zomboid.Java.Debug.LogSeverity logSeverity, string text) => JavaCallVoid(this, "write", logSeverity, text);
+    public static global::Zomboid.Java.Debug.DebugType GetCategoryEntryParentDebugType(global::Wrench.GameObject obj) => JavaStatic<global::Zomboid.Java.Debug.DebugType>("DebugType", "getCategoryEntryParentDebugType", obj);
     public static global::Zomboid.Java.Debug.DebugType ValueOf(string text) => JavaStatic<global::Zomboid.Java.Debug.DebugType>("DebugType", "valueOf", text);
     /// <summary>Returns an array containing the constants of this enum class, in the order they are declared.</summary>
     /// <returns>an array containing the constants of this enum class, in the order they are declared</returns>
@@ -303,7 +313,7 @@ public partial class DebugType : global::Zomboid.Java.JavaObject
     public static global::Zomboid.Java.Debug.DebugType Context => JavaField<global::Zomboid.Java.Debug.DebugType>("DebugType", "Context");
     public static global::Zomboid.Java.Debug.DebugType ClientCommand => JavaField<global::Zomboid.Java.Debug.DebugType>("DebugType", "ClientCommand");
     public static global::Zomboid.Java.Debug.DebugType VehicleClientCommand => JavaField<global::Zomboid.Java.Debug.DebugType>("DebugType", "VehicleClientCommand");
-    public static global::Zomboid.Java.Debug.DebugType UnitTest => JavaField<global::Zomboid.Java.Debug.DebugType>("DebugType", "UnitTest");
+    public static global::Zomboid.Java.Debug.DebugType Helicopter => JavaField<global::Zomboid.Java.Debug.DebugType>("DebugType", "Helicopter");
     public static global::Zomboid.Java.Debug.DebugType AnimationRecorder => JavaField<global::Zomboid.Java.Debug.DebugType>("DebugType", "AnimationRecorder");
     public static global::Zomboid.Java.Debug.DebugType Default => JavaField<global::Zomboid.Java.Debug.DebugType>("DebugType", "Default");
 }
