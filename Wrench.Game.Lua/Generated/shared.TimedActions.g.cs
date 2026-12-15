@@ -1018,6 +1018,9 @@ public partial class ISAttachItemHotbar : global::Zomboid.Lua.ISBaseTimedAction
     [global::Zomboid.Lua.LuaMethod("perform")]
     public override void Perform() => InvokeVoid("ISAttachItemHotbar", "perform");
 
+    [global::Zomboid.Lua.LuaMethod("playAttachSound")]
+    public virtual dynamic PlayAttachSound() => Invoke<dynamic>("ISAttachItemHotbar", "playAttachSound");
+
     [global::Zomboid.Lua.LuaMethod("serverStart")]
     public virtual void ServerStart() => InvokeVoid("ISAttachItemHotbar", "serverStart");
 
@@ -2051,6 +2054,57 @@ public partial class ISBuryCorpse : global::Zomboid.Lua.ISBaseTimedAction
     public override bool WaitToStart() => Invoke<bool>("ISBuryCorpse", "waitToStart");
 }
 
+/// <summary>Lua class <c>ISChamberRound</c> (<c>shared/TimedActions</c>).</summary>
+[global::Zomboid.Lua.LuaClass("ISChamberRound")]
+public partial class ISChamberRound : global::Zomboid.Lua.ISBaseTimedAction
+{
+    protected internal ISChamberRound(global::Zomboid.Lua.LuaWrap wrap) : base(wrap)
+    {
+    }
+
+    /// <summary>Runs the class's <c>new</c> with these arguments; a C# subclass gets its own Lua class derived from this one.</summary>
+    protected ISChamberRound(global::Zomboid.Lua.LuaNew construct) : base(construct)
+    {
+    }
+
+    /// <summary>A new <c>ISChamberRound</c>, as <c>ISChamberRound:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
+    public ISChamberRound(object? character = default, object? gun = default) : this(new global::Zomboid.Lua.LuaNew(character, gun))
+    {
+    }
+
+    /// <summary>A new <c>ISChamberRound</c>, as <c>ISChamberRound:new(...)</c>.</summary>
+    public static ISChamberRound New(object? character = default, object? gun = default) => global::Zomboid.Lua.LuaStatic.New<ISChamberRound>("ISChamberRound", character, gun);
+
+    [global::Zomboid.Lua.LuaMethod("chamberRound")]
+    public virtual dynamic ChamberRound() => Invoke<dynamic>("ISChamberRound", "chamberRound");
+
+    [global::Zomboid.Lua.LuaMethod("complete")]
+    public override bool Complete() => Invoke<bool>("ISChamberRound", "complete");
+
+    [global::Zomboid.Lua.LuaMethod("getDuration")]
+    public override double GetDuration() => Invoke<double>("ISChamberRound", "getDuration");
+
+    [global::Zomboid.Lua.LuaMethod("isValid")]
+    public override bool IsValid() => Invoke<bool>("ISChamberRound", "isValid");
+
+    [global::Zomboid.Lua.LuaMethod("perform")]
+    public override void Perform() => InvokeVoid("ISChamberRound", "perform");
+
+    [global::Zomboid.Lua.LuaMethod("serverStart")]
+    public virtual dynamic ServerStart() => Invoke<dynamic>("ISChamberRound", "serverStart");
+
+    [global::Zomboid.Lua.LuaMethod("start")]
+    public override void Start() => InvokeVoid("ISChamberRound", "start");
+
+    [global::Zomboid.Lua.LuaMethod("stop")]
+    public override void Stop() => InvokeVoid("ISChamberRound", "stop");
+
+    [global::Zomboid.Lua.LuaMethod("update")]
+    public override void Update() => InvokeVoid("ISChamberRound", "update");
+
+    public static dynamic OnKeyStartPressed(object? key = default) => global::Zomboid.Lua.LuaStatic.Call<dynamic>("ISChamberRound", "onKeyStartPressed", key);
+}
+
 /// <summary>Lua class <c>ISChopTreeAction</c> (<c>shared/TimedActions</c>).</summary>
 [global::Zomboid.Lua.LuaClass("ISChopTreeAction")]
 public partial class ISChopTreeAction : global::Zomboid.Lua.ISBaseTimedAction
@@ -2134,91 +2188,6 @@ public partial class ISChopTreeAction : global::Zomboid.Lua.ISBaseTimedAction
 
     [global::Zomboid.Lua.LuaMethod("waitToStart")]
     public override bool WaitToStart() => Invoke<bool>("ISChopTreeAction", "waitToStart");
-}
-
-/// <summary>Lua class <c>ISCleanBandage</c> (<c>shared/TimedActions</c>).</summary>
-[global::Zomboid.Lua.LuaClass("ISCleanBandage")]
-public partial class ISCleanBandage : global::Zomboid.Lua.ISBaseTimedAction
-{
-    protected internal ISCleanBandage(global::Zomboid.Lua.LuaWrap wrap) : base(wrap)
-    {
-    }
-
-    /// <summary>Runs the class's <c>new</c> with these arguments; a C# subclass gets its own Lua class derived from this one.</summary>
-    protected ISCleanBandage(global::Zomboid.Lua.LuaNew construct) : base(construct)
-    {
-    }
-
-    /// <summary>A new <c>ISCleanBandage</c>, as <c>ISCleanBandage:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
-    public ISCleanBandage(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Inventory.InventoryItem item, global::Zomboid.Java.Iso.IsoObject waterObject, global::Zomboid.Java.Scripting.Objects.Recipe recipe) : this(new global::Zomboid.Lua.LuaNew(character, item, waterObject, recipe))
-    {
-    }
-
-    /// <summary>A new <c>ISCleanBandage</c>, as <c>ISCleanBandage:new(...)</c>.</summary>
-    public static ISCleanBandage New(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Inventory.InventoryItem item, global::Zomboid.Java.Iso.IsoObject waterObject, global::Zomboid.Java.Scripting.Objects.Recipe recipe) => global::Zomboid.Lua.LuaStatic.New<ISCleanBandage>("ISCleanBandage", character, item, waterObject, recipe);
-
-    public global::Zomboid.Java.Inventory.InventoryItem Item
-    {
-        get => Get<global::Zomboid.Java.Inventory.InventoryItem>("item");
-        set => Set("item", value);
-    }
-
-    public global::Zomboid.Java.Scripting.Objects.Recipe Recipe
-    {
-        get => Get<global::Zomboid.Java.Scripting.Objects.Recipe>("recipe");
-        set => Set("recipe", value);
-    }
-
-    public string Result
-    {
-        get => Get<string>("result");
-        set => Set("result", value);
-    }
-
-    public int? Sound
-    {
-        get => Get<int?>("sound");
-        set => Set("sound", value);
-    }
-
-    public global::Zomboid.Java.Iso.IsoObject WaterObject
-    {
-        get => Get<global::Zomboid.Java.Iso.IsoObject>("waterObject");
-        set => Set("waterObject", value);
-    }
-
-    public static new string Type
-    {
-        get => global::Zomboid.Lua.LuaStatic.Get<string>("ISCleanBandage", "Type");
-        set => global::Zomboid.Lua.LuaStatic.Set("ISCleanBandage", "Type", value);
-    }
-
-    [global::Zomboid.Lua.LuaMethod("complete")]
-    public override bool Complete() => Invoke<bool>("ISCleanBandage", "complete");
-
-    [global::Zomboid.Lua.LuaMethod("getDuration")]
-    public override double GetDuration() => Invoke<double>("ISCleanBandage", "getDuration");
-
-    [global::Zomboid.Lua.LuaMethod("isValid")]
-    public override bool IsValid() => Invoke<bool>("ISCleanBandage", "isValid");
-
-    [global::Zomboid.Lua.LuaMethod("perform")]
-    public override void Perform() => InvokeVoid("ISCleanBandage", "perform");
-
-    [global::Zomboid.Lua.LuaMethod("start")]
-    public override void Start() => InvokeVoid("ISCleanBandage", "start");
-
-    [global::Zomboid.Lua.LuaMethod("stop")]
-    public override void Stop() => InvokeVoid("ISCleanBandage", "stop");
-
-    [global::Zomboid.Lua.LuaMethod("stopSound")]
-    public virtual void StopSound() => InvokeVoid("ISCleanBandage", "stopSound");
-
-    [global::Zomboid.Lua.LuaMethod("update")]
-    public override void Update() => InvokeVoid("ISCleanBandage", "update");
-
-    [global::Zomboid.Lua.LuaMethod("waitToStart")]
-    public override bool WaitToStart() => Invoke<bool>("ISCleanBandage", "waitToStart");
 }
 
 /// <summary>Lua class <c>ISCleanBlood</c> (<c>shared/TimedActions</c>).</summary>
@@ -2593,6 +2562,9 @@ public partial class ISClothingExtraAction : global::Zomboid.Lua.ISBaseTimedActi
 
     [global::Zomboid.Lua.LuaMethod("isValid")]
     public override bool IsValid() => Invoke<bool>("ISClothingExtraAction", "isValid");
+
+    [global::Zomboid.Lua.LuaMethod("isValidExtra")]
+    public virtual dynamic IsValidExtra() => Invoke<dynamic>("ISClothingExtraAction", "isValidExtra");
 
     [global::Zomboid.Lua.LuaMethod("perform")]
     public override void Perform() => InvokeVoid("ISClothingExtraAction", "perform");
@@ -5260,6 +5232,9 @@ public partial class ISFixVehiclePartAction : global::Zomboid.Lua.ISBaseTimedAct
 
     [global::Zomboid.Lua.LuaMethod("update")]
     public override void Update() => InvokeVoid("ISFixVehiclePartAction", "update");
+
+    [global::Zomboid.Lua.LuaMethod("waitToStart")]
+    public override bool WaitToStart() => Invoke<bool>("ISFixVehiclePartAction", "waitToStart");
 }
 
 /// <summary>Lua class <c>ISForceOpen</c> (<c>shared/TimedActions</c>).</summary>
@@ -7208,6 +7183,49 @@ public partial class ISPlugGenerator : global::Zomboid.Lua.ISBaseTimedAction
     public override bool WaitToStart() => Invoke<bool>("ISPlugGenerator", "waitToStart");
 }
 
+/// <summary>Lua class <c>ISPlugUnplugAction</c> (<c>shared/TimedActions</c>).</summary>
+[global::Zomboid.Lua.LuaClass("ISPlugUnplugAction")]
+public partial class ISPlugUnplugAction : global::Zomboid.Lua.ISBaseTimedAction
+{
+    protected internal ISPlugUnplugAction(global::Zomboid.Lua.LuaWrap wrap) : base(wrap)
+    {
+    }
+
+    /// <summary>Runs the class's <c>new</c> with these arguments; a C# subclass gets its own Lua class derived from this one.</summary>
+    protected ISPlugUnplugAction(global::Zomboid.Lua.LuaNew construct) : base(construct)
+    {
+    }
+
+    /// <summary>A new <c>ISPlugUnplugAction</c>, as <c>ISPlugUnplugAction:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
+    public ISPlugUnplugAction(object? character = default, object? @object = default) : this(new global::Zomboid.Lua.LuaNew(character, @object))
+    {
+    }
+
+    /// <summary>A new <c>ISPlugUnplugAction</c>, as <c>ISPlugUnplugAction:new(...)</c>.</summary>
+    public static ISPlugUnplugAction New(object? character = default, object? @object = default) => global::Zomboid.Lua.LuaStatic.New<ISPlugUnplugAction>("ISPlugUnplugAction", character, @object);
+
+    [global::Zomboid.Lua.LuaMethod("complete")]
+    public override bool Complete() => Invoke<bool>("ISPlugUnplugAction", "complete");
+
+    [global::Zomboid.Lua.LuaMethod("getDuration")]
+    public override double GetDuration() => Invoke<double>("ISPlugUnplugAction", "getDuration");
+
+    [global::Zomboid.Lua.LuaMethod("isValid")]
+    public override bool IsValid() => Invoke<bool>("ISPlugUnplugAction", "isValid");
+
+    [global::Zomboid.Lua.LuaMethod("perform")]
+    public override void Perform() => InvokeVoid("ISPlugUnplugAction", "perform");
+
+    [global::Zomboid.Lua.LuaMethod("start")]
+    public override void Start() => InvokeVoid("ISPlugUnplugAction", "start");
+
+    [global::Zomboid.Lua.LuaMethod("stop")]
+    public override void Stop() => InvokeVoid("ISPlugUnplugAction", "stop");
+
+    [global::Zomboid.Lua.LuaMethod("update")]
+    public override void Update() => InvokeVoid("ISPlugUnplugAction", "update");
+}
+
 /// <summary>Lua class <c>ISPlumbItem</c> (<c>shared/TimedActions</c>).</summary>
 [global::Zomboid.Lua.LuaClass("ISPlumbItem")]
 public partial class ISPlumbItem : global::Zomboid.Lua.ISBaseTimedAction
@@ -7273,6 +7291,9 @@ public partial class ISPlumbItem : global::Zomboid.Lua.ISBaseTimedAction
 
     [global::Zomboid.Lua.LuaMethod("update")]
     public override void Update() => InvokeVoid("ISPlumbItem", "update");
+
+    [global::Zomboid.Lua.LuaMethod("waitToStart")]
+    public override bool WaitToStart() => Invoke<bool>("ISPlumbItem", "waitToStart");
 }
 
 /// <summary>Lua class <c>ISPutOutFire</c> (<c>shared/TimedActions</c>).</summary>
@@ -9501,12 +9522,12 @@ public partial class ISTakeFuel : global::Zomboid.Lua.ISBaseTimedAction
     }
 
     /// <summary>A new <c>ISTakeFuel</c>, as <c>ISTakeFuel:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
-    public ISTakeFuel(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject fuelStation, global::Zomboid.Java.Inventory.InventoryItem petrolCan) : this(new global::Zomboid.Lua.LuaNew(character, fuelStation, petrolCan))
+    public ISTakeFuel(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject fuelStation, global::Zomboid.Java.Inventory.InventoryItem petrolCan, object? unequip = default) : this(new global::Zomboid.Lua.LuaNew(character, fuelStation, petrolCan, unequip))
     {
     }
 
     /// <summary>A new <c>ISTakeFuel</c>, as <c>ISTakeFuel:new(...)</c>.</summary>
-    public static ISTakeFuel New(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject fuelStation, global::Zomboid.Java.Inventory.InventoryItem petrolCan) => global::Zomboid.Lua.LuaStatic.New<ISTakeFuel>("ISTakeFuel", character, fuelStation, petrolCan);
+    public static ISTakeFuel New(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject fuelStation, global::Zomboid.Java.Inventory.InventoryItem petrolCan, object? unequip = default) => global::Zomboid.Lua.LuaStatic.New<ISTakeFuel>("ISTakeFuel", character, fuelStation, petrolCan, unequip);
 
     public double Amount
     {

@@ -284,6 +284,9 @@ public partial class ISEnterVehicle : global::Zomboid.Lua.ISBaseTimedAction
     [global::Zomboid.Lua.LuaMethod("getExtraLogData")]
     public virtual global::Zomboid.Lua.LuaSequence<string>? GetExtraLogData() => Invoke<global::Zomboid.Lua.LuaSequence<string>?>("ISEnterVehicle", "getExtraLogData");
 
+    [global::Zomboid.Lua.LuaMethod("isPlayerNearPosition")]
+    public virtual dynamic IsPlayerNearPosition(object? positionId = default) => Invoke<dynamic>("ISEnterVehicle", "isPlayerNearPosition", positionId);
+
     [global::Zomboid.Lua.LuaMethod("isValid")]
     public override bool IsValid() => Invoke<bool>("ISEnterVehicle", "isValid");
 

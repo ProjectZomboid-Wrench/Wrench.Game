@@ -511,7 +511,7 @@ public partial class ISMoveableSpriteProps : global::Zomboid.Lua.LuaObject
     public virtual double GetScrapActionTime(global::Zomboid.Java.Characters.IsoPlayer player) => Invoke<double>("ISMoveableSpriteProps", "getScrapActionTime", player);
 
     [global::Zomboid.Lua.LuaMethod("getScrapItemsList")]
-    public virtual global::Zomboid.Lua.Umbrella.ISMoveableSpritePropsScrapItemLists? GetScrapItemsList(global::Zomboid.Java.Characters.IsoPlayer character) => Invoke<global::Zomboid.Lua.Umbrella.ISMoveableSpritePropsScrapItemLists?>("ISMoveableSpriteProps", "getScrapItemsList", character);
+    public virtual global::Zomboid.Lua.Umbrella.ISMoveableSpritePropsScrapItemLists? GetScrapItemsList(global::Zomboid.Java.Characters.IsoPlayer character, object? returnItemsStatic = default) => Invoke<global::Zomboid.Lua.Umbrella.ISMoveableSpritePropsScrapItemLists?>("ISMoveableSpriteProps", "getScrapItemsList", character, returnItemsStatic);
 
     [global::Zomboid.Lua.LuaMethod("getScrapSkillChance")]
     public virtual double GetScrapSkillChance(global::Zomboid.Java.Characters.IsoPlayer player) => Invoke<double>("ISMoveableSpriteProps", "getScrapSkillChance", player);
@@ -587,6 +587,9 @@ public partial class ISMoveableSpriteProps : global::Zomboid.Lua.LuaObject
 
     [global::Zomboid.Lua.LuaMethod("isSquareAtTopOfStairs")]
     public virtual bool IsSquareAtTopOfStairs(global::Zomboid.Java.Iso.IsoGridSquare square) => Invoke<bool>("ISMoveableSpriteProps", "isSquareAtTopOfStairs", square);
+
+    [global::Zomboid.Lua.LuaMethod("isThumpableLightSource")]
+    public virtual dynamic IsThumpableLightSource(object? item = default) => Invoke<dynamic>("ISMoveableSpriteProps", "isThumpableLightSource", item);
 
     [global::Zomboid.Lua.LuaMethod("isWallBetweenParts")]
     public virtual bool IsWallBetweenParts(global::Zomboid.Java.Iso.Sprite.IsoSpriteGrid spriteGrid, double x, double y, double z) => Invoke<bool>("ISMoveableSpriteProps", "isWallBetweenParts", spriteGrid, x, y, z);

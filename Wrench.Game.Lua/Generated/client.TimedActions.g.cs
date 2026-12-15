@@ -455,6 +455,9 @@ public partial class ISDetachItemHotbar : global::Zomboid.Lua.ISBaseTimedAction
     [global::Zomboid.Lua.LuaMethod("perform")]
     public override void Perform() => InvokeVoid("ISDetachItemHotbar", "perform");
 
+    [global::Zomboid.Lua.LuaMethod("playDetachSound")]
+    public virtual dynamic PlayDetachSound() => Invoke<dynamic>("ISDetachItemHotbar", "playDetachSound");
+
     [global::Zomboid.Lua.LuaMethod("start")]
     public override void Start() => InvokeVoid("ISDetachItemHotbar", "start");
 
@@ -972,6 +975,43 @@ public partial class ISInventoryTransferAction : global::Zomboid.Lua.ISBaseTimed
 
     [global::Zomboid.Lua.LuaMethod("waitToStart")]
     public override bool WaitToStart() => Invoke<bool>("ISInventoryTransferAction", "waitToStart");
+}
+
+/// <summary>Lua class <c>ISMakeUpUIAction</c> (<c>client/TimedActions</c>).</summary>
+[global::Zomboid.Lua.LuaClass("ISMakeUpUIAction")]
+public partial class ISMakeUpUIAction : global::Zomboid.Lua.ISBaseTimedAction
+{
+    protected internal ISMakeUpUIAction(global::Zomboid.Lua.LuaWrap wrap) : base(wrap)
+    {
+    }
+
+    /// <summary>Runs the class's <c>new</c> with these arguments; a C# subclass gets its own Lua class derived from this one.</summary>
+    protected ISMakeUpUIAction(global::Zomboid.Lua.LuaNew construct) : base(construct)
+    {
+    }
+
+    /// <summary>A new <c>ISMakeUpUIAction</c>, as <c>ISMakeUpUIAction:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
+    public ISMakeUpUIAction(object? character = default, object? makeup = default) : this(new global::Zomboid.Lua.LuaNew(character, makeup))
+    {
+    }
+
+    /// <summary>A new <c>ISMakeUpUIAction</c>, as <c>ISMakeUpUIAction:new(...)</c>.</summary>
+    public static ISMakeUpUIAction New(object? character = default, object? makeup = default) => global::Zomboid.Lua.LuaStatic.New<ISMakeUpUIAction>("ISMakeUpUIAction", character, makeup);
+
+    [global::Zomboid.Lua.LuaMethod("isValid")]
+    public override bool IsValid() => Invoke<bool>("ISMakeUpUIAction", "isValid");
+
+    [global::Zomboid.Lua.LuaMethod("perform")]
+    public override void Perform() => InvokeVoid("ISMakeUpUIAction", "perform");
+
+    [global::Zomboid.Lua.LuaMethod("start")]
+    public override void Start() => InvokeVoid("ISMakeUpUIAction", "start");
+
+    [global::Zomboid.Lua.LuaMethod("stop")]
+    public override void Stop() => InvokeVoid("ISMakeUpUIAction", "stop");
+
+    [global::Zomboid.Lua.LuaMethod("update")]
+    public override void Update() => InvokeVoid("ISMakeUpUIAction", "update");
 }
 
 /// <summary>Lua class <c>ISMedicalCheckAction</c> (<c>client/TimedActions</c>).</summary>

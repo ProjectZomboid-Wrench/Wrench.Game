@@ -1426,12 +1426,12 @@ public partial class ISTakeGasolineFromVehicle : global::Zomboid.Lua.ISBaseTimed
     }
 
     /// <summary>A new <c>ISTakeGasolineFromVehicle</c>, as <c>ISTakeGasolineFromVehicle:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
-    public ISTakeGasolineFromVehicle(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Vehicles.VehiclePart part, global::Zomboid.Java.Inventory.InventoryItem item, global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Inventory.InventoryItem> otherItems) : this(new global::Zomboid.Lua.LuaNew(character, part, item, otherItems))
+    public ISTakeGasolineFromVehicle(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Vehicles.VehiclePart part, global::Zomboid.Java.Inventory.InventoryItem item, global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Inventory.InventoryItem> otherItems, object? unequipSecondary = default, object? unequipPrimary = default) : this(new global::Zomboid.Lua.LuaNew(character, part, item, otherItems, unequipSecondary, unequipPrimary))
     {
     }
 
     /// <summary>A new <c>ISTakeGasolineFromVehicle</c>, as <c>ISTakeGasolineFromVehicle:new(...)</c>.</summary>
-    public static ISTakeGasolineFromVehicle New(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Vehicles.VehiclePart part, global::Zomboid.Java.Inventory.InventoryItem item, global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Inventory.InventoryItem> otherItems) => global::Zomboid.Lua.LuaStatic.New<ISTakeGasolineFromVehicle>("ISTakeGasolineFromVehicle", character, part, item, otherItems);
+    public static ISTakeGasolineFromVehicle New(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Vehicles.VehiclePart part, global::Zomboid.Java.Inventory.InventoryItem item, global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Inventory.InventoryItem> otherItems, object? unequipSecondary = default, object? unequipPrimary = default) => global::Zomboid.Lua.LuaStatic.New<ISTakeGasolineFromVehicle>("ISTakeGasolineFromVehicle", character, part, item, otherItems, unequipSecondary, unequipPrimary);
 
     public double AmountSent
     {

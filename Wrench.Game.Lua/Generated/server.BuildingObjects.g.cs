@@ -3604,11 +3604,23 @@ public partial class ISWalkToCursor : global::Zomboid.Lua.ISBuildingObject
     [global::Zomboid.Lua.LuaMethod("create")]
     public virtual bool? Create(double x, double y, double z, bool north, string sprite) => Invoke<bool?>("ISWalkToCursor", "create", x, y, z, north, sprite);
 
+    [global::Zomboid.Lua.LuaMethod("getAPrompt")]
+    public override string? GetAPrompt() => Invoke<string?>("ISWalkToCursor", "getAPrompt");
+
+    [global::Zomboid.Lua.LuaMethod("getLBPrompt")]
+    public override string GetLBPrompt() => Invoke<string>("ISWalkToCursor", "getLBPrompt");
+
+    [global::Zomboid.Lua.LuaMethod("getRBPrompt")]
+    public override string GetRBPrompt() => Invoke<string>("ISWalkToCursor", "getRBPrompt");
+
     [global::Zomboid.Lua.LuaMethod("isValid")]
     public override bool IsValid(global::Zomboid.Java.Iso.IsoGridSquare square) => Invoke<bool>("ISWalkToCursor", "isValid", square);
 
     [global::Zomboid.Lua.LuaMethod("locateTargetSquare")]
     public virtual global::Zomboid.Java.Iso.IsoGridSquare? LocateTargetSquare(global::Zomboid.Java.Iso.IsoGridSquare square) => Invoke<global::Zomboid.Java.Iso.IsoGridSquare?>("ISWalkToCursor", "locateTargetSquare", square);
+
+    [global::Zomboid.Lua.LuaMethod("onJoypadPressButton")]
+    public virtual dynamic OnJoypadPressButton(object? joypadIndex = default, object? joypadData = default, object? button = default) => Invoke<dynamic>("ISWalkToCursor", "onJoypadPressButton", joypadIndex, joypadData, button);
 
     [global::Zomboid.Lua.LuaMethod("render")]
     public override void Render(double x, double y, double z, global::Zomboid.Java.Iso.IsoGridSquare square) => InvokeVoid("ISWalkToCursor", "render", x, y, z, square);

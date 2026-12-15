@@ -5,55 +5,6 @@
 
 namespace Zomboid.Lua;
 
-/// <summary>Lua class <c>ISCraftAnimAction</c> (<c>shared/Entity/TimedActions</c>).</summary>
-[global::Zomboid.Lua.LuaClass("ISCraftAnimAction")]
-public partial class ISCraftAnimAction : global::Zomboid.Lua.ISBaseTimedAction
-{
-    protected internal ISCraftAnimAction(global::Zomboid.Lua.LuaWrap wrap) : base(wrap)
-    {
-    }
-
-    /// <summary>Runs the class's <c>new</c> with these arguments; a C# subclass gets its own Lua class derived from this one.</summary>
-    protected ISCraftAnimAction(global::Zomboid.Lua.LuaNew construct) : base(construct)
-    {
-    }
-
-    /// <summary>A new <c>ISCraftAnimAction</c>, as <c>ISCraftAnimAction:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
-    public ISCraftAnimAction(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject entity, global::Zomboid.Java.Entity.Component component, global::Zomboid.Java.Entity.Components.Crafting.CraftLogic craftProcessor, global::Zomboid.Java.Scripting.Entity.Components.Crafting.CraftRecipe recipe) : this(new global::Zomboid.Lua.LuaNew(character, entity, component, craftProcessor, recipe))
-    {
-    }
-
-    /// <summary>A new <c>ISCraftAnimAction</c>, as <c>ISCraftAnimAction:new(...)</c>.</summary>
-    public static ISCraftAnimAction New(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject entity, global::Zomboid.Java.Entity.Component component, global::Zomboid.Java.Entity.Components.Crafting.CraftLogic craftProcessor, global::Zomboid.Java.Scripting.Entity.Components.Crafting.CraftRecipe recipe) => global::Zomboid.Lua.LuaStatic.New<ISCraftAnimAction>("ISCraftAnimAction", character, entity, component, craftProcessor, recipe);
-
-    public static new string Type
-    {
-        get => global::Zomboid.Lua.LuaStatic.Get<string>("ISCraftAnimAction", "Type");
-        set => global::Zomboid.Lua.LuaStatic.Set("ISCraftAnimAction", "Type", value);
-    }
-
-    [global::Zomboid.Lua.LuaMethod("getCustomDelta")]
-    public virtual double GetCustomDelta() => Invoke<double>("ISCraftAnimAction", "getCustomDelta");
-
-    [global::Zomboid.Lua.LuaMethod("getDuration")]
-    public override double GetDuration() => Invoke<double>("ISCraftAnimAction", "getDuration");
-
-    [global::Zomboid.Lua.LuaMethod("isValid")]
-    public override bool IsValid() => Invoke<bool>("ISCraftAnimAction", "isValid");
-
-    [global::Zomboid.Lua.LuaMethod("perform")]
-    public override void Perform() => InvokeVoid("ISCraftAnimAction", "perform");
-
-    [global::Zomboid.Lua.LuaMethod("start")]
-    public override void Start() => InvokeVoid("ISCraftAnimAction", "start");
-
-    [global::Zomboid.Lua.LuaMethod("stop")]
-    public override void Stop() => InvokeVoid("ISCraftAnimAction", "stop");
-
-    [global::Zomboid.Lua.LuaMethod("update")]
-    public override void Update() => InvokeVoid("ISCraftAnimAction", "update");
-}
-
 /// <summary>Lua class <c>ISGenericCraftStart</c> (<c>shared/Entity/TimedActions</c>).</summary>
 [global::Zomboid.Lua.LuaClass("ISGenericCraftStart")]
 public partial class ISGenericCraftStart : global::Zomboid.Lua.ISBaseTimedAction
@@ -534,69 +485,5 @@ public partial class ISItemSlotRemoveAction : global::Zomboid.Lua.ISBaseTimedAct
 
     [global::Zomboid.Lua.LuaMethod("update")]
     public override void Update() => InvokeVoid("ISItemSlotRemoveAction", "update");
-}
-
-/// <summary>Lua class <c>ISStartCraftProcessorAction</c> (<c>shared/Entity/TimedActions</c>).</summary>
-[global::Zomboid.Lua.LuaClass("ISStartCraftProcessorAction")]
-public partial class ISStartCraftProcessorAction : global::Zomboid.Lua.ISBaseTimedAction
-{
-    protected internal ISStartCraftProcessorAction(global::Zomboid.Lua.LuaWrap wrap) : base(wrap)
-    {
-    }
-
-    /// <summary>Runs the class's <c>new</c> with these arguments; a C# subclass gets its own Lua class derived from this one.</summary>
-    protected ISStartCraftProcessorAction(global::Zomboid.Lua.LuaNew construct) : base(construct)
-    {
-    }
-
-    /// <summary>A new <c>ISStartCraftProcessorAction</c>, as <c>ISStartCraftProcessorAction:new(...)</c>; from a C# subclass, an instance of its derived Lua class.</summary>
-    public ISStartCraftProcessorAction(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject entity, global::Zomboid.Java.Entity.Component component, global::Zomboid.Java.Entity.Components.Crafting.CraftLogic craftProcessor) : this(new global::Zomboid.Lua.LuaNew(character, entity, component, craftProcessor))
-    {
-    }
-
-    /// <summary>A new <c>ISStartCraftProcessorAction</c>, as <c>ISStartCraftProcessorAction:new(...)</c>.</summary>
-    public static ISStartCraftProcessorAction New(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.Iso.IsoObject entity, global::Zomboid.Java.Entity.Component component, global::Zomboid.Java.Entity.Components.Crafting.CraftLogic craftProcessor) => global::Zomboid.Lua.LuaStatic.New<ISStartCraftProcessorAction>("ISStartCraftProcessorAction", character, entity, component, craftProcessor);
-
-    public global::Zomboid.Java.Entity.Component Component
-    {
-        get => Get<global::Zomboid.Java.Entity.Component>("component");
-        set => Set("component", value);
-    }
-
-    public global::Zomboid.Java.Entity.Components.Crafting.CraftLogic CraftProcessor
-    {
-        get => Get<global::Zomboid.Java.Entity.Components.Crafting.CraftLogic>("craftProcessor");
-        set => Set("craftProcessor", value);
-    }
-
-    public global::Zomboid.Java.Iso.IsoObject Entity
-    {
-        get => Get<global::Zomboid.Java.Iso.IsoObject>("entity");
-        set => Set("entity", value);
-    }
-
-    public static new string Type
-    {
-        get => global::Zomboid.Lua.LuaStatic.Get<string>("ISStartCraftProcessorAction", "Type");
-        set => global::Zomboid.Lua.LuaStatic.Set("ISStartCraftProcessorAction", "Type", value);
-    }
-
-    [global::Zomboid.Lua.LuaMethod("getDuration")]
-    public override double GetDuration() => Invoke<double>("ISStartCraftProcessorAction", "getDuration");
-
-    [global::Zomboid.Lua.LuaMethod("isValid")]
-    public override bool IsValid() => Invoke<bool>("ISStartCraftProcessorAction", "isValid");
-
-    [global::Zomboid.Lua.LuaMethod("perform")]
-    public override void Perform() => InvokeVoid("ISStartCraftProcessorAction", "perform");
-
-    [global::Zomboid.Lua.LuaMethod("start")]
-    public override void Start() => InvokeVoid("ISStartCraftProcessorAction", "start");
-
-    [global::Zomboid.Lua.LuaMethod("stop")]
-    public override void Stop() => InvokeVoid("ISStartCraftProcessorAction", "stop");
-
-    [global::Zomboid.Lua.LuaMethod("update")]
-    public override void Update() => InvokeVoid("ISStartCraftProcessorAction", "update");
 }
 

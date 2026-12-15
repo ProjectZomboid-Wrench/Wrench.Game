@@ -8253,6 +8253,8 @@ public partial class ISInventoryPaneContextMenu : global::Zomboid.Lua.LuaObject
 
     public static void OnApplyBandage(global::Zomboid.Lua.LuaSequence<dynamic> bandages, global::Zomboid.Java.Characters.BodyDamage.BodyPart bodyPart, int player) => global::Zomboid.Lua.LuaStatic.CallVoid("ISInventoryPaneContextMenu", "onApplyBandage", bandages, bodyPart, player);
 
+    public static dynamic OnChamberRound(object? playerObj = default, object? weapon = default) => global::Zomboid.Lua.LuaStatic.Call<dynamic>("ISInventoryPaneContextMenu", "onChamberRound", playerObj, weapon);
+
     public static void OnChangefiremode(global::Zomboid.Java.Characters.IsoPlayer playerObj, global::Zomboid.Java.Inventory.Types.HandWeapon weapon, string newfiremode) => global::Zomboid.Lua.LuaStatic.CallVoid("ISInventoryPaneContextMenu", "onChangefiremode", playerObj, weapon, newfiremode);
 
     public static void OnCheckMap(global::Zomboid.Java.Inventory.InventoryItem map, int player) => global::Zomboid.Lua.LuaStatic.CallVoid("ISInventoryPaneContextMenu", "onCheckMap", map, player);
@@ -20534,8 +20536,6 @@ public partial class ISWorldObjectContextMenu : global::Zomboid.Lua.LuaObject
 
     public static bool DoLightSwitchOption(bool? test, global::Zomboid.Lua.ISContextMenu context, int player) => global::Zomboid.Lua.LuaStatic.Call<bool>("ISWorldObjectContextMenu", "doLightSwitchOption", test, context, player);
 
-    public static void DoRecipeUsingWaterMenu(global::Zomboid.Java.Iso.IsoObject waterObject, int playerNum, global::Zomboid.Lua.ISContextMenu context) => global::Zomboid.Lua.LuaStatic.CallVoid("ISWorldObjectContextMenu", "doRecipeUsingWaterMenu", waterObject, playerNum, context);
-
     public static void DoRemoveGrass(global::Zomboid.Java.Characters.IsoPlayer playerObj, global::Zomboid.Java.Iso.IsoGridSquare square) => global::Zomboid.Lua.LuaStatic.CallVoid("ISWorldObjectContextMenu", "doRemoveGrass", playerObj, square);
 
     public static void DoRemovePlant(global::Zomboid.Java.Characters.IsoPlayer playerObj, global::Zomboid.Java.Iso.IsoGridSquare square, bool wallVine) => global::Zomboid.Lua.LuaStatic.CallVoid("ISWorldObjectContextMenu", "doRemovePlant", playerObj, square, wallVine);
@@ -20697,6 +20697,8 @@ public partial class ISWorldObjectContextMenu : global::Zomboid.Lua.LuaObject
     public static void OnPickupGroundCoverItem(global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Iso.IsoObject> worldobjects, int player, global::Zomboid.Java.Iso.IsoObject @object) => global::Zomboid.Lua.LuaStatic.CallVoid("ISWorldObjectContextMenu", "onPickupGroundCoverItem", worldobjects, player, @object);
 
     public static void OnPlugGenerator(global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Iso.IsoObject> worldobjects, global::Zomboid.Java.Iso.Objects.IsoGenerator generator, int player, bool plug) => global::Zomboid.Lua.LuaStatic.CallVoid("ISWorldObjectContextMenu", "onPlugGenerator", worldobjects, generator, player, plug);
+
+    public static dynamic OnPlugUnplug(object? worldobjects = default, object? @object = default, object? player = default) => global::Zomboid.Lua.LuaStatic.Call<dynamic>("ISWorldObjectContextMenu", "onPlugUnplug", worldobjects, @object, player);
 
     public static void OnPlumbItem(global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Iso.IsoObject> worldobjects, int player, global::Zomboid.Java.Iso.IsoObject itemToPipe) => global::Zomboid.Lua.LuaStatic.CallVoid("ISWorldObjectContextMenu", "onPlumbItem", worldobjects, player, itemToPipe);
 

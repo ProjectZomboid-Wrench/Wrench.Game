@@ -5928,6 +5928,9 @@ public partial class MultiplayerUI : global::Zomboid.Lua.ISPanelJoypad
         set => global::Zomboid.Lua.LuaStatic.Set("MultiplayerUI", "startRefreshTime", value);
     }
 
+    [global::Zomboid.Lua.LuaMethod("addPublicServers")]
+    public virtual dynamic AddPublicServers(object? servers = default) => Invoke<dynamic>("MultiplayerUI", "addPublicServers", servers);
+
     [global::Zomboid.Lua.LuaMethod("analyzeServerData")]
     public virtual void AnalyzeServerData(global::Zomboid.Java.Network.Server server) => InvokeVoid("MultiplayerUI", "analyzeServerData", server);
 
@@ -5963,6 +5966,9 @@ public partial class MultiplayerUI : global::Zomboid.Lua.ISPanelJoypad
 
     [global::Zomboid.Lua.LuaMethod("instantiate")]
     public override void Instantiate() => InvokeVoid("MultiplayerUI", "instantiate");
+
+    [global::Zomboid.Lua.LuaMethod("isInternetTabActive")]
+    public virtual dynamic IsInternetTabActive() => Invoke<dynamic>("MultiplayerUI", "isInternetTabActive");
 
     [global::Zomboid.Lua.LuaMethod("onChangeFilter")]
     public virtual void OnChangeFilter() => InvokeVoid("MultiplayerUI", "onChangeFilter");
@@ -6038,6 +6044,15 @@ public partial class MultiplayerUI : global::Zomboid.Lua.ISPanelJoypad
 
     [global::Zomboid.Lua.LuaMethod("updateListSort")]
     public virtual void UpdateListSort() => InvokeVoid("MultiplayerUI", "updateListSort");
+
+    [global::Zomboid.Lua.LuaMethod("updatePingSort")]
+    public virtual dynamic UpdatePingSort() => Invoke<dynamic>("MultiplayerUI", "updatePingSort");
+
+    [global::Zomboid.Lua.LuaMethod("updatePublicServers")]
+    public virtual dynamic UpdatePublicServers() => Invoke<dynamic>("MultiplayerUI", "updatePublicServers");
+
+    [global::Zomboid.Lua.LuaMethod("updateVisiblePings")]
+    public virtual dynamic UpdateVisiblePings() => Invoke<dynamic>("MultiplayerUI", "updateVisiblePings");
 
     public static void OnSteamRefreshInternetServers() => global::Zomboid.Lua.LuaStatic.CallVoid("MultiplayerUI", "OnSteamRefreshInternetServers");
 
