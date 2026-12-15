@@ -17,4 +17,15 @@
         <PackageReference Include="Wrench.Game.Java" Version="$(WrenchGameJavaVersion)" />
     </ItemGroup>
 
+    <PropertyGroup>
+        <PackageId>Wrench.Game.Lua</PackageId>
+        <Description>Typed .NET wrappers for Project Zomboid Lua classes, globals and UI controls.</Description>
+        <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Update="Package.md" Pack="true" PackagePath="README.md" />
+    </ItemGroup>
+
 </Project>
