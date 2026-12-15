@@ -18,4 +18,15 @@
         <PackageReference Include="Wrench.Api" Version="$(WrenchApiVersion)" />
     </ItemGroup>
 
+    <PropertyGroup>
+        <PackageId>Wrench.Game.Java</PackageId>
+        <Description>Typed .NET wrappers for Java classes exposed to Lua in Project Zomboid.</Description>
+        <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Update="Package.md" Pack="true" PackagePath="README.md" />
+    </ItemGroup>
+
 </Project>
