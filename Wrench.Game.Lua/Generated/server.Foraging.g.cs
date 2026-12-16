@@ -138,6 +138,8 @@ public partial class forageServer : global::Zomboid.Lua.LuaObject
 
     public static void ScanAffinity(global::Zomboid.Java.Characters.IsoPlayer player, global::Zomboid.Lua.Umbrella.ForagingZoneData zoneData, global::Zomboid.Lua.Umbrella.ForagingPoolEntry entry) => global::Zomboid.Lua.LuaStatic.CallVoid("forageServer", "scanAffinity", player, zoneData, entry);
 
+    public static dynamic ShowForageHalo(object? character = default, object? itemList = default) => global::Zomboid.Lua.LuaStatic.Call<dynamic>("forageServer", "showForageHalo", character, itemList);
+
     public static void SyncForageData() => global::Zomboid.Lua.LuaStatic.CallVoid("forageServer", "syncForageData");
 
     public static void UpdateData() => global::Zomboid.Lua.LuaStatic.CallVoid("forageServer", "updateData");

@@ -242,6 +242,8 @@ public partial class TwentyEightMinutesLater : global::Zomboid.Lua.LuaObject
 
     public static void AddPlayer(int playerNum, global::Zomboid.Java.Characters.IsoPlayer playerObj) => global::Zomboid.Lua.LuaStatic.CallVoid("TwentyEightMinutesLater", "AddPlayer", playerNum, playerObj);
 
+    public static dynamic EveryOneMinute() => global::Zomboid.Lua.LuaStatic.Call<dynamic>("TwentyEightMinutesLater", "EveryOneMinute");
+
     public static void OnGameStart() => global::Zomboid.Lua.LuaStatic.CallVoid("TwentyEightMinutesLater", "OnGameStart");
 
     public static void OnInitWorld() => global::Zomboid.Lua.LuaStatic.CallVoid("TwentyEightMinutesLater", "OnInitWorld");

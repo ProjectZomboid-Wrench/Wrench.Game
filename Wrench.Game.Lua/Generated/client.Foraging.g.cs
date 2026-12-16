@@ -2641,7 +2641,7 @@ public partial class forageClient : global::Zomboid.Lua.LuaObject
 
     public static void RequestZone(global::Zomboid.Java.Characters.IsoPlayer character) => global::Zomboid.Lua.LuaStatic.CallVoid("forageClient", "requestZone", character);
 
-    public static void ShowForageHalo(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Java.JavaList<global::Zomboid.Java.Inventory.InventoryItem> itemList) => global::Zomboid.Lua.LuaStatic.CallVoid("forageClient", "showForageHalo", character, itemList);
+    public static void ShowForageHalo(global::Zomboid.Java.Characters.IsoPlayer character, global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Inventory.InventoryItem> itemTable) => global::Zomboid.Lua.LuaStatic.CallVoid("forageClient", "showForageHalo", character, itemTable);
 
     public static void SyncForageData() => global::Zomboid.Lua.LuaStatic.CallVoid("forageClient", "syncForageData");
 

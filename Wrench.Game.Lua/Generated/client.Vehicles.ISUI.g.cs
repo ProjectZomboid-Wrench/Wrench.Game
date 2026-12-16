@@ -3148,7 +3148,7 @@ public partial class ISVehiclePartMenu : global::Zomboid.Lua.LuaObject
 
     public static void OnTakeFuelNew(global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Iso.IsoObject> worldobjects, global::Zomboid.Java.Vehicles.VehiclePart part, global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Inventory.InventoryItem>? fuelContainerList, global::Zomboid.Java.Inventory.InventoryItem? fuelContainer, int player) => global::Zomboid.Lua.LuaStatic.CallVoid("ISVehiclePartMenu", "onTakeFuelNew", worldobjects, part, fuelContainerList, fuelContainer, player);
 
-    public static void OnTakeGasoline(global::Zomboid.Java.Characters.IsoPlayer playerObj, global::Zomboid.Java.Vehicles.VehiclePart part) => global::Zomboid.Lua.LuaStatic.CallVoid("ISVehiclePartMenu", "onTakeGasoline", playerObj, part);
+    public static void OnTakeGasoline(global::Zomboid.Java.Characters.IsoPlayer playerObj, global::Zomboid.Java.Vehicles.VehiclePart part, object? item = default, object? fuelContainerList = default) => global::Zomboid.Lua.LuaStatic.CallVoid("ISVehiclePartMenu", "onTakeGasoline", playerObj, part, item, fuelContainerList);
 
     public static void OnUninstallPart(global::Zomboid.Java.Characters.IsoPlayer playerObj, global::Zomboid.Java.Vehicles.VehiclePart part) => global::Zomboid.Lua.LuaStatic.CallVoid("ISVehiclePartMenu", "onUninstallPart", playerObj, part);
 

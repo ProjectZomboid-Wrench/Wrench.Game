@@ -18,7 +18,7 @@ public partial class ISTrapMenu : global::Zomboid.Lua.LuaObject
     {
     }
 
-    public static void AddAnimalDebug(global::Zomboid.Lua.CTrapGlobalObject trap, global::Zomboid.Java.Characters.IsoPlayer player, global::Zomboid.Lua.Umbrella.TrapAnimalDefinition animal) => global::Zomboid.Lua.LuaStatic.CallVoid("ISTrapMenu", "addAnimalDebug", trap, player, animal);
+    public static void AddAnimalDebug(global::Zomboid.Lua.CTrapGlobalObject trap, global::Zomboid.Java.Characters.IsoPlayer player, double animalIndex) => global::Zomboid.Lua.LuaStatic.CallVoid("ISTrapMenu", "addAnimalDebug", trap, player, animalIndex);
 
     public static bool? DoTrapMenu(int player, global::Zomboid.Lua.ISContextMenu context, global::Zomboid.Lua.LuaSequence<global::Zomboid.Java.Iso.IsoObject> worldobjects, bool? test = default) => global::Zomboid.Lua.LuaStatic.Call<bool?>("ISTrapMenu", "doTrapMenu", player, context, worldobjects, test);
 

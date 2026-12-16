@@ -796,6 +796,9 @@ internal static partial class LuaTypes
         byLuaName["ISCarMechanicsOverlay"] = w => new global::Zomboid.Lua.ISCarMechanicsOverlay(w);
         luaNames[typeof(global::Zomboid.Lua.ISCarMechanicsOverlay)] = "ISCarMechanicsOverlay";
         byType[typeof(global::Zomboid.Lua.ISCarMechanicsOverlay)] = w => new global::Zomboid.Lua.ISCarMechanicsOverlay(w);
+        byLuaName["ISChamberRound"] = w => new global::Zomboid.Lua.ISChamberRound(w);
+        luaNames[typeof(global::Zomboid.Lua.ISChamberRound)] = "ISChamberRound";
+        byType[typeof(global::Zomboid.Lua.ISChamberRound)] = w => new global::Zomboid.Lua.ISChamberRound(w);
         byLuaName["ISChangeFishingRodEquip"] = w => new global::Zomboid.Lua.ISChangeFishingRodEquip(w);
         luaNames[typeof(global::Zomboid.Lua.ISChangeFishingRodEquip)] = "ISChangeFishingRodEquip";
         byType[typeof(global::Zomboid.Lua.ISChangeFishingRodEquip)] = w => new global::Zomboid.Lua.ISChangeFishingRodEquip(w);
@@ -835,9 +838,6 @@ internal static partial class LuaTypes
         byLuaName["ISChopTreeCursor"] = w => new global::Zomboid.Lua.ISChopTreeCursor(w);
         luaNames[typeof(global::Zomboid.Lua.ISChopTreeCursor)] = "ISChopTreeCursor";
         byType[typeof(global::Zomboid.Lua.ISChopTreeCursor)] = w => new global::Zomboid.Lua.ISChopTreeCursor(w);
-        byLuaName["ISCleanBandage"] = w => new global::Zomboid.Lua.ISCleanBandage(w);
-        luaNames[typeof(global::Zomboid.Lua.ISCleanBandage)] = "ISCleanBandage";
-        byType[typeof(global::Zomboid.Lua.ISCleanBandage)] = w => new global::Zomboid.Lua.ISCleanBandage(w);
         byLuaName["ISCleanBlood"] = w => new global::Zomboid.Lua.ISCleanBlood(w);
         luaNames[typeof(global::Zomboid.Lua.ISCleanBlood)] = "ISCleanBlood";
         byType[typeof(global::Zomboid.Lua.ISCleanBlood)] = w => new global::Zomboid.Lua.ISCleanBlood(w);
@@ -940,9 +940,6 @@ internal static partial class LuaTypes
         byLuaName["ISCraftAction"] = w => new global::Zomboid.Lua.ISCraftAction(w);
         luaNames[typeof(global::Zomboid.Lua.ISCraftAction)] = "ISCraftAction";
         byType[typeof(global::Zomboid.Lua.ISCraftAction)] = w => new global::Zomboid.Lua.ISCraftAction(w);
-        byLuaName["ISCraftAnimAction"] = w => new global::Zomboid.Lua.ISCraftAnimAction(w);
-        luaNames[typeof(global::Zomboid.Lua.ISCraftAnimAction)] = "ISCraftAnimAction";
-        byType[typeof(global::Zomboid.Lua.ISCraftAnimAction)] = w => new global::Zomboid.Lua.ISCraftAnimAction(w);
         byLuaName["ISCraftBenchPanel"] = w => new global::Zomboid.Lua.ISCraftBenchPanel(w);
         luaNames[typeof(global::Zomboid.Lua.ISCraftBenchPanel)] = "ISCraftBenchPanel";
         byType[typeof(global::Zomboid.Lua.ISCraftBenchPanel)] = w => new global::Zomboid.Lua.ISCraftBenchPanel(w);
@@ -1810,6 +1807,9 @@ internal static partial class LuaTypes
         byLuaName["ISMakeUpUI"] = w => new global::Zomboid.Lua.ISMakeUpUI(w);
         luaNames[typeof(global::Zomboid.Lua.ISMakeUpUI)] = "ISMakeUpUI";
         byType[typeof(global::Zomboid.Lua.ISMakeUpUI)] = w => new global::Zomboid.Lua.ISMakeUpUI(w);
+        byLuaName["ISMakeUpUIAction"] = w => new global::Zomboid.Lua.ISMakeUpUIAction(w);
+        luaNames[typeof(global::Zomboid.Lua.ISMakeUpUIAction)] = "ISMakeUpUIAction";
+        byType[typeof(global::Zomboid.Lua.ISMakeUpUIAction)] = w => new global::Zomboid.Lua.ISMakeUpUIAction(w);
         byLuaName["ISMap"] = w => new global::Zomboid.Lua.ISMap(w);
         luaNames[typeof(global::Zomboid.Lua.ISMap)] = "ISMap";
         byType[typeof(global::Zomboid.Lua.ISMap)] = w => new global::Zomboid.Lua.ISMap(w);
@@ -2089,6 +2089,9 @@ internal static partial class LuaTypes
         byLuaName["ISPlugGenerator"] = w => new global::Zomboid.Lua.ISPlugGenerator(w);
         luaNames[typeof(global::Zomboid.Lua.ISPlugGenerator)] = "ISPlugGenerator";
         byType[typeof(global::Zomboid.Lua.ISPlugGenerator)] = w => new global::Zomboid.Lua.ISPlugGenerator(w);
+        byLuaName["ISPlugUnplugAction"] = w => new global::Zomboid.Lua.ISPlugUnplugAction(w);
+        luaNames[typeof(global::Zomboid.Lua.ISPlugUnplugAction)] = "ISPlugUnplugAction";
+        byType[typeof(global::Zomboid.Lua.ISPlugUnplugAction)] = w => new global::Zomboid.Lua.ISPlugUnplugAction(w);
         byLuaName["ISPlumbItem"] = w => new global::Zomboid.Lua.ISPlumbItem(w);
         luaNames[typeof(global::Zomboid.Lua.ISPlumbItem)] = "ISPlumbItem";
         byType[typeof(global::Zomboid.Lua.ISPlumbItem)] = w => new global::Zomboid.Lua.ISPlumbItem(w);
@@ -2428,9 +2431,6 @@ internal static partial class LuaTypes
         byLuaName["ISSplint"] = w => new global::Zomboid.Lua.ISSplint(w);
         luaNames[typeof(global::Zomboid.Lua.ISSplint)] = "ISSplint";
         byType[typeof(global::Zomboid.Lua.ISSplint)] = w => new global::Zomboid.Lua.ISSplint(w);
-        byLuaName["ISStartCraftProcessorAction"] = w => new global::Zomboid.Lua.ISStartCraftProcessorAction(w);
-        luaNames[typeof(global::Zomboid.Lua.ISStartCraftProcessorAction)] = "ISStartCraftProcessorAction";
-        byType[typeof(global::Zomboid.Lua.ISStartCraftProcessorAction)] = w => new global::Zomboid.Lua.ISStartCraftProcessorAction(w);
         byLuaName["ISStartVehicleEngine"] = w => new global::Zomboid.Lua.ISStartVehicleEngine(w);
         luaNames[typeof(global::Zomboid.Lua.ISStartVehicleEngine)] = "ISStartVehicleEngine";
         byType[typeof(global::Zomboid.Lua.ISStartVehicleEngine)] = w => new global::Zomboid.Lua.ISStartVehicleEngine(w);
