@@ -57,7 +57,7 @@ public partial class CFarmingSystem : global::Zomboid.Lua.CGlobalObjectSystem
     public override bool IsValidIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => Invoke<bool>("CFarmingSystem", "isValidIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("CFarmingSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.CGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.CGlobalObject>("CFarmingSystem", "newLuaObject", globalObject);
 
     public static void DestroyPlant(global::Zomboid.Java.Iso.IsoGridSquare square) => global::Zomboid.Lua.LuaStatic.CallVoid("CFarmingSystem", "destroyPlant", square);
 }

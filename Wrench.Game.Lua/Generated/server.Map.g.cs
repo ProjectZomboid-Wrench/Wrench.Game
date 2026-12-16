@@ -155,7 +155,7 @@ public partial class SGlobalObjectSystem : global::Zomboid.Lua.ISBaseObject
     public virtual void LoadIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => InvokeVoid("SGlobalObjectSystem", "loadIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public virtual void NewLuaObject(object? globalObject) => InvokeVoid("SGlobalObjectSystem", "newLuaObject", globalObject);
+    public virtual global::Zomboid.Lua.SGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.SGlobalObject>("SGlobalObjectSystem", "newLuaObject", globalObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObjectAt")]
     public virtual global::Zomboid.Lua.SGlobalObject? NewLuaObjectAt(double x, double y, double z) => Invoke<global::Zomboid.Lua.SGlobalObject?>("SGlobalObjectSystem", "newLuaObjectAt", x, y, z);

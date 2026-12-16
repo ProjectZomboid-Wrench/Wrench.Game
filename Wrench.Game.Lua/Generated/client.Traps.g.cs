@@ -88,6 +88,6 @@ public partial class CTrapSystem : global::Zomboid.Lua.CGlobalObjectSystem
     public override bool IsValidIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => Invoke<bool>("CTrapSystem", "isValidIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("CTrapSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.CGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.CGlobalObject>("CTrapSystem", "newLuaObject", globalObject);
 }
 

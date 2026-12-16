@@ -282,7 +282,7 @@ public partial class STrapSystem : global::Zomboid.Lua.SGlobalObjectSystem
     public override bool IsValidIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => Invoke<bool>("STrapSystem", "isValidIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("STrapSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.SGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.SGlobalObject>("STrapSystem", "newLuaObject", globalObject);
 
     public static void EveryDays() => global::Zomboid.Lua.LuaStatic.CallVoid("STrapSystem", "EveryDays");
 

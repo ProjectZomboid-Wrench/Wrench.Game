@@ -76,6 +76,6 @@ public partial class CFeedingTroughSystem : global::Zomboid.Lua.CGlobalObjectSys
     public override bool IsValidIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => Invoke<bool>("CFeedingTroughSystem", "isValidIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("CFeedingTroughSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.CGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.CGlobalObject>("CFeedingTroughSystem", "newLuaObject", globalObject);
 }
 

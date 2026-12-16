@@ -132,7 +132,7 @@ public partial class SFarmingSystem : global::Zomboid.Lua.SGlobalObjectSystem
     public virtual void LowerWaterLvlAndUpDisease() => InvokeVoid("SFarmingSystem", "lowerWaterLvlAndUpDisease");
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("SFarmingSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.SGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.SGlobalObject>("SFarmingSystem", "newLuaObject", globalObject);
 
     [global::Zomboid.Lua.LuaMethod("plow")]
     public virtual void Plow(global::Zomboid.Java.Iso.IsoGridSquare square) => InvokeVoid("SFarmingSystem", "plow", square);

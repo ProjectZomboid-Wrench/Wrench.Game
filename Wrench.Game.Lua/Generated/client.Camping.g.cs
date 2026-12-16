@@ -73,6 +73,6 @@ public partial class CCampfireSystem : global::Zomboid.Lua.CGlobalObjectSystem
     public override bool IsValidIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => Invoke<bool>("CCampfireSystem", "isValidIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("CCampfireSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.CGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.CGlobalObject>("CCampfireSystem", "newLuaObject", globalObject);
 }
 
