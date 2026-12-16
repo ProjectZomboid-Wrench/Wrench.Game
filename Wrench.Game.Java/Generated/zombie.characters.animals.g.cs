@@ -399,6 +399,7 @@ public partial class IsoAnimal : global::Zomboid.Java.Characters.IsoPlayer
     public void RespondToSound() => JavaCallVoid(this, "respondToSound");
     public void Save(global::Wrench.GameObject obj, bool flag, bool flag2) => JavaCallVoid(this, "save", obj, flag, flag2);
     public void SendExtraUpdateToClients() => JavaCallVoid(this, "sendExtraUpdateToClients");
+    public void SendImmediateToClients() => JavaCallVoid(this, "sendImmediateToClients");
     public void SetAgeDebug(int value) => JavaCallVoid(this, "setAgeDebug", value);
     public void SetAnimalAttackingOnClient(bool flag) => JavaCallVoid(this, "setAnimalAttackingOnClient", flag);
     public void SetDebugAcceptance(global::Zomboid.Java.Characters.IsoPlayer isoPlayer, float value) => JavaCallVoid(this, "setDebugAcceptance", isoPlayer, value);

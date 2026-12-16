@@ -36,6 +36,7 @@ public partial class BaseAmbientStreamManager : global::Zomboid.Java.JavaObject
     public void AddDaytimeAmbientEmitter(float x, float y, int z, string name) => JavaCallVoid(this, "addDaytimeAmbientEmitter", x, y, z, name);
     public void CheckHaveElectricity() => JavaCallVoid(this, "checkHaveElectricity");
     public void DoAlarm(global::Zomboid.Java.Iso.RoomDef room) => JavaCallVoid(this, "doAlarm", room);
+    public void DoAlarm(global::Zomboid.Java.Iso.RoomDef roomDef, bool flag) => JavaCallVoid(this, "doAlarm", roomDef, flag);
     public void DoGunEvent() => JavaCallVoid(this, "doGunEvent");
     public void DoOneShotAmbients() => JavaCallVoid(this, "doOneShotAmbients");
     public void HandleThunderEvent(int value, int value2) => JavaCallVoid(this, "handleThunderEvent", value, value2);
@@ -411,8 +412,6 @@ public partial class GameTime : global::Zomboid.Java.JavaObject
     public float GetMultiplierInMenu() => JavaCall<float>(this, "getMultiplierInMenu");
     /// <returns>the NightTint</returns>
     public float GetNight() => JavaCall<float>(this, "getNight");
-    /// <returns>the NightTint</returns>
-    public float GetNightTint() => JavaCall<float>(this, "getNightTint");
     public float GetPhysicsSecondsSinceLastUpdate() => JavaCall<float>(this, "getPhysicsSecondsSinceLastUpdate");
     /// <summary>Number of real seconds since the last tick.</summary>
     public float GetRealworldSecondsSinceLastUpdate() => JavaCall<float>(this, "getRealworldSecondsSinceLastUpdate");
@@ -455,7 +454,8 @@ public partial class GameTime : global::Zomboid.Java.JavaObject
     public bool IsZombieActivityPhase() => JavaCall<bool>(this, "isZombieActivityPhase");
     public bool IsZombieInactivityPhase() => JavaCall<bool>(this, "isZombieInactivityPhase");
     public void Load() => JavaCallVoid(this, "load");
-    public void Load(global::Wrench.GameObject input) => JavaCallVoid(this, "load", input);
+    public void Load(global::Wrench.GameObject obj) => JavaCallVoid(this, "load", obj);
+    public void Load(global::Zomboid.Java.JavaDataInputStream input) => JavaCallVoid(this, "load", input);
     public double MinHours(double value) => JavaCall<double>(this, "minHours", value);
     public float MinHours(float value) => JavaCall<float>(this, "minHours", value);
     public void Save() => JavaCallVoid(this, "save");
@@ -487,6 +487,7 @@ public partial class GameTime : global::Zomboid.Java.JavaObject
     public static void SetServerTimeShift(long tshift) => JavaStaticVoid("GameTime", "setServerTimeShift", tshift);
     public static void SyncServerTime(long timeClientSend, long timeServer, long timeClientReceive) => JavaStaticVoid("GameTime", "syncServerTime", timeClientSend, timeServer, timeClientReceive);
     public static int NANOSECONDS_PER_SECOND => JavaField<int>("GameTime", "NANOSECONDS_PER_SECOND");
+    public static int MILLISECONDS_PER_MINUTE => JavaField<int>("GameTime", "MILLISECONDS_PER_MINUTE");
     public static int MILLISECONDS_PER_SECOND => JavaField<int>("GameTime", "MILLISECONDS_PER_SECOND");
     public static float MinutesPerHour => JavaField<float>("GameTime", "MinutesPerHour");
     public static float SecondsPerHour => JavaField<float>("GameTime", "SecondsPerHour");
@@ -514,6 +515,7 @@ public partial class GameWindow : global::Zomboid.Java.JavaObject
     public static void LoadTexturePack(string pack, int flags) => JavaStaticVoid("GameWindow", "LoadTexturePack", pack, flags);
     public static void LoadTexturePack(string pack, int flags, string modID) => JavaStaticVoid("GameWindow", "LoadTexturePack", pack, flags, modID);
     public static string ReadString(global::Wrench.GameObject input) => JavaStatic<string>("GameWindow", "ReadString", input);
+    public static string ReadString(global::Zomboid.Java.JavaDataInputStream input) => JavaStatic<string>("GameWindow", "ReadString", input);
     public static global::Wrench.GameObject ReadUUID(global::Wrench.GameObject obj) => JavaStatic<global::Wrench.GameObject>("GameWindow", "ReadUUID", obj);
     public static void WriteString(global::Wrench.GameObject output, string str) => JavaStaticVoid("GameWindow", "WriteString", output, str);
     public static void WriteUUID(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaStaticVoid("GameWindow", "WriteUUID", obj, obj2);
@@ -524,8 +526,8 @@ public partial class GameWindow : global::Zomboid.Java.JavaObject
     public static long GetUpdateTime() => JavaStatic<long>("GameWindow", "getUpdateTime");
     public static void InitFonts() => JavaStaticVoid("GameWindow", "initFonts");
     public static bool IsIngameState() => JavaStatic<bool>("GameWindow", "isIngameState");
-    public static int ReadInt(global::Wrench.GameObject @in) => JavaStatic<int>("GameWindow", "readInt", @in);
-    public static long ReadLong(global::Wrench.GameObject @in) => JavaStatic<long>("GameWindow", "readLong", @in);
+    public static int ReadInt(global::Zomboid.Java.JavaDataInputStream @in) => JavaStatic<int>("GameWindow", "readInt", @in);
+    public static long ReadLong(global::Zomboid.Java.JavaDataInputStream @in) => JavaStatic<long>("GameWindow", "readLong", @in);
     public static void Render() => JavaStaticVoid("GameWindow", "render");
     public static void Save(bool bDoChars) => JavaStaticVoid("GameWindow", "save", bDoChars);
     public static void SetTexturePackLookup() => JavaStaticVoid("GameWindow", "setTexturePackLookup");

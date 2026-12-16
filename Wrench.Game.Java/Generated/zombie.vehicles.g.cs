@@ -158,6 +158,7 @@ public partial class BaseVehicle : global::Zomboid.Java.Iso.IsoMovingObject
     public void AddRandomDamageFromCrash(global::Zomboid.Java.Characters.IsoGameCharacter chr, float damage) => JavaCallVoid(this, "addRandomDamageFromCrash", chr, damage);
     public void AddToWorld(bool flag) => JavaCallVoid(this, "addToWorld", flag);
     public void AdoptParts(global::Wrench.GameObject obj) => JavaCallVoid(this, "adoptParts", obj);
+    public bool AnyPassenger(global::Wrench.GameObject obj) => JavaCall<bool>(this, "anyPassenger", obj);
     public void ApplyAccumulatedImpulsesFromHitObjectsToPhysics() => JavaCallVoid(this, "applyAccumulatedImpulsesFromHitObjectsToPhysics");
     public void ApplyAllImpulsesFromProneCharacters() => JavaCallVoid(this, "applyAllImpulsesFromProneCharacters");
     public void ApplyImpulseFromHitCorpse(global::Zomboid.Java.Iso.Objects.IsoDeadBody isoDeadBody) => JavaCallVoid(this, "applyImpulseFromHitCorpse", isoDeadBody);
@@ -269,7 +270,6 @@ public partial class BaseVehicle : global::Zomboid.Java.Iso.IsoMovingObject
     public string GetAuthorizationDescription() => JavaCall<string>(this, "getAuthorizationDescription");
     public global::Zomboid.Java.Vehicles.VehiclePart GetBattery() => JavaCall<global::Zomboid.Java.Vehicles.VehiclePart>(this, "getBattery");
     public float GetBatteryCharge() => JavaCall<float>(this, "getBatteryCharge");
-    public int GetBestSeat(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCall<int>(this, "getBestSeat", chr);
     public float GetBloodIntensity(string id) => JavaCall<float>(this, "getBloodIntensity", id);
     public float GetBrakeSpeedBetweenUpdate() => JavaCall<float>(this, "getBrakeSpeedBetweenUpdate");
     public global::Zomboid.Java.Characters.IsoGameCharacter GetCharacter(int seat) => JavaCall<global::Zomboid.Java.Characters.IsoGameCharacter>(this, "getCharacter", seat);
@@ -480,10 +480,12 @@ public partial class BaseVehicle : global::Zomboid.Java.Iso.IsoMovingObject
     public bool IsKeysInIgnition() => JavaCall<bool>(this, "isKeysInIgnition");
     public bool IsListenerInRange(float value) => JavaCall<bool>(this, "isListenerInRange", value);
     public bool IsLocalPhysicSim() => JavaCall<bool>(this, "isLocalPhysicSim");
+    public bool IsLocalPlayerInVehicle() => JavaCall<bool>(this, "isLocalPlayerInVehicle");
     public bool IsMechanicUIOpen() => JavaCall<bool>(this, "isMechanicUIOpen");
     public bool IsNetPlayerAuthorization(global::Wrench.GameObject netPlayerAuthorization) => JavaCall<bool>(this, "isNetPlayerAuthorization", netPlayerAuthorization);
     public bool IsNetPlayerId(short netPlayerId) => JavaCall<bool>(this, "isNetPlayerId", netPlayerId);
     public bool IsOperational() => JavaCall<bool>(this, "isOperational");
+    public bool IsPassengerLocalPlayer(global::Wrench.GameObject obj) => JavaCall<bool>(this, "isPassengerLocalPlayer", obj);
     public bool IsPassengerUseDoor2(global::Zomboid.Java.Characters.IsoGameCharacter chr, int seat) => JavaCall<bool>(this, "isPassengerUseDoor2", chr, seat);
     public bool IsPersistentContact(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCall<bool>(this, "isPersistentContact", isoGameCharacter);
     public bool IsPhysicsActive() => JavaCall<bool>(this, "isPhysicsActive");

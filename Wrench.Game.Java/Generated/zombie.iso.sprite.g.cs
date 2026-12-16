@@ -108,7 +108,7 @@ public partial class IsoSprite : global::Zomboid.Java.JavaObject
     public bool IsTable() => JavaCall<bool>(this, "isTable");
     public bool IsTableTop() => JavaCall<bool>(this, "isTableTop");
     public bool IsWallSE() => JavaCall<bool>(this, "isWallSE");
-    public void Load(global::Wrench.GameObject input) => JavaCallVoid(this, "load", input);
+    public void Load(global::Zomboid.Java.JavaDataInputStream input) => JavaCallVoid(this, "load", input);
     public global::Zomboid.Java.Iso.Sprite.IsoSpriteInstance NewInstance() => JavaCall<global::Zomboid.Java.Iso.Sprite.IsoSpriteInstance>(this, "newInstance");
     public void Render(global::Zomboid.Java.Iso.IsoObject obj, float x, float y, float z, global::Zomboid.Java.Iso.IsoDirections dir, float offsetX, float offsetY, global::Zomboid.Java.Core.Textures.ColorInfo info2, bool bDoRenderPrep) => JavaCallVoid(this, "render", obj, x, y, z, dir, offsetX, offsetY, info2, bDoRenderPrep);
     public void Render(global::Zomboid.Java.Iso.IsoObject obj, float x, float y, float z, global::Zomboid.Java.Iso.IsoDirections dir, float offsetX, float offsetY, global::Zomboid.Java.Core.Textures.ColorInfo info2, bool bDoRenderPrep, global::Wrench.GameObject texdModifier) => JavaCallVoid(this, "render", obj, x, y, z, dir, offsetX, offsetY, info2, bDoRenderPrep, texdModifier);

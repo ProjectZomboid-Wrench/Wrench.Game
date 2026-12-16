@@ -10,11 +10,27 @@ public partial class BodyPartSyncPacket : global::Zomboid.Java.JavaObject
     protected internal BodyPartSyncPacket(global::Wrench.GameObject handle) : base(handle)
     {
     }
+    public short GetBooleanVariables() => JavaCall<short>(this, "getBooleanVariables");
     public void GetClassDescription(global::Wrench.GameObject obj, global::Wrench.GameObject obj2, global::Wrench.GameObject obj3) => JavaCallVoid(this, "getClassDescription", obj, obj2, obj3);
     public string GetDescription() => JavaCall<string>(this, "getDescription");
     public string GetDescription(global::Wrench.GameObject obj) => JavaCall<string>(this, "getDescription", obj);
+    public float GetDistance() => JavaCall<float>(this, "getDistance");
+    public float GetFurthestHitDistance() => JavaCall<float>(this, "getFurthestHitDistance");
+    public global::Zomboid.Java.Inventory.Types.HandWeapon GetHandWeapon() => JavaCall<global::Zomboid.Java.Inventory.Types.HandWeapon>(this, "getHandWeapon");
+    public int GetHitCount() => JavaCall<int>(this, "getHitCount");
+    public global::Wrench.GameObject GetMovable(int value) => JavaCall<global::Wrench.GameObject>(this, "getMovable", value);
+    public int GetMovableCount() => JavaCall<int>(this, "getMovableCount");
     public int GetPacketSizeBytes() => JavaCall<int>(this, "getPacketSizeBytes");
+    public global::Zomboid.Java.Characters.IsoPlayer GetPlayer() => JavaCall<global::Zomboid.Java.Characters.IsoPlayer>(this, "getPlayer");
+    public short GetPlayerId() => JavaCall<short>(this, "getPlayerId");
+    public sbyte GetPlayerIndex() => JavaCall<sbyte>(this, "getPlayerIndex");
+    public global::Zomboid.Java.Iso.Vector3 GetPosition(global::Zomboid.Java.Iso.Vector3 vector3) => JavaCall<global::Zomboid.Java.Iso.Vector3>(this, "getPosition", vector3);
+    public global::Zomboid.Java.Iso.Areas.SafeHouse GetSafehouse() => JavaCall<global::Zomboid.Java.Iso.Areas.SafeHouse>(this, "getSafehouse");
+    public global::Zomboid.Java.Iso.IsoObject GetTarget() => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getTarget");
+    public string GetUsername() => JavaCall<string>(this, "getUsername");
+    public global::Zomboid.Java.Vehicles.BaseVehicle GetVehicle() => JavaCall<global::Zomboid.Java.Vehicles.BaseVehicle>(this, "getVehicle");
     public bool IsConsistent(global::Wrench.GameObject obj) => JavaCall<bool>(this, "isConsistent", obj);
+    public bool IsMelee() => JavaCall<bool>(this, "isMelee");
     public bool IsPostponed() => JavaCall<bool>(this, "isPostponed");
     public void LogInconsistentPacket(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "logInconsistentPacket", obj, obj2);
     public void Parse(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "parse", obj, obj2);
@@ -25,6 +41,7 @@ public partial class BodyPartSyncPacket : global::Zomboid.Java.JavaObject
     public void ProcessClient(global::Wrench.GameObject obj) => JavaCallVoid(this, "processClient", obj);
     public void ProcessClientLoading(global::Wrench.GameObject obj) => JavaCallVoid(this, "processClientLoading", obj);
     public void ProcessServer(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "processServer", obj, obj2);
+    public void ResetMovable() => JavaCallVoid(this, "resetMovable");
     public void SendToClient(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "sendToClient", obj, obj2);
     public void SendToClient(global::Wrench.GameObject obj, global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaCallVoid(this, "sendToClient", obj, isoPlayer);
     public void SendToClient(global::Wrench.GameObject obj, string text) => JavaCallVoid(this, "sendToClient", obj, text);
@@ -34,6 +51,7 @@ public partial class BodyPartSyncPacket : global::Zomboid.Java.JavaObject
     public void SetData(params object[] array) => JavaCallVoid(this, "setData", [.. array]);
     public bool ShouldInstantiate() => JavaCall<bool>(this, "shouldInstantiate");
     public void Sync(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "sync", obj, obj2);
+    public bool ValidateHitVehicleDistance() => JavaCall<bool>(this, "validateHitVehicleDistance");
     public void Write(global::Wrench.GameObject obj) => JavaCallVoid(this, "write", obj);
     public static BodyPartSyncPacket New() => JavaStatic<BodyPartSyncPacket>("BodyPartSyncPacket", "new");
     public BodyPartSyncPacket() : this(JavaNew("BodyPartSyncPacket"))
@@ -89,6 +107,22 @@ public partial class NetTimedActionPacket : global::Zomboid.Java.Core.NetTimedAc
     protected internal NetTimedActionPacket(global::Wrench.GameObject handle) : base(handle)
     {
     }
+    public short GetBooleanVariables() => JavaCall<short>(this, "getBooleanVariables");
+    public float GetDistance() => JavaCall<float>(this, "getDistance");
+    public float GetFurthestHitDistance() => JavaCall<float>(this, "getFurthestHitDistance");
+    public global::Zomboid.Java.Inventory.Types.HandWeapon GetHandWeapon() => JavaCall<global::Zomboid.Java.Inventory.Types.HandWeapon>(this, "getHandWeapon");
+    public int GetHitCount() => JavaCall<int>(this, "getHitCount");
+    public global::Wrench.GameObject GetMovable(int value) => JavaCall<global::Wrench.GameObject>(this, "getMovable", value);
+    public int GetMovableCount() => JavaCall<int>(this, "getMovableCount");
+    public global::Zomboid.Java.Characters.IsoPlayer GetPlayer() => JavaCall<global::Zomboid.Java.Characters.IsoPlayer>(this, "getPlayer");
+    public short GetPlayerId() => JavaCall<short>(this, "getPlayerId");
+    public sbyte GetPlayerIndex() => JavaCall<sbyte>(this, "getPlayerIndex");
+    public global::Zomboid.Java.Iso.Vector3 GetPosition(global::Zomboid.Java.Iso.Vector3 vector3) => JavaCall<global::Zomboid.Java.Iso.Vector3>(this, "getPosition", vector3);
+    public global::Zomboid.Java.Iso.Areas.SafeHouse GetSafehouse() => JavaCall<global::Zomboid.Java.Iso.Areas.SafeHouse>(this, "getSafehouse");
+    public global::Zomboid.Java.Iso.IsoObject GetTarget() => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getTarget");
+    public string GetUsername() => JavaCall<string>(this, "getUsername");
+    public global::Zomboid.Java.Vehicles.BaseVehicle GetVehicle() => JavaCall<global::Zomboid.Java.Vehicles.BaseVehicle>(this, "getVehicle");
+    public bool IsMelee() => JavaCall<bool>(this, "isMelee");
     public bool IsPostponed() => JavaCall<bool>(this, "isPostponed");
     public void LogInconsistentPacket(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "logInconsistentPacket", obj, obj2);
     public void ParseClient(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "parseClient", obj, obj2);
@@ -98,6 +132,7 @@ public partial class NetTimedActionPacket : global::Zomboid.Java.Core.NetTimedAc
     public void ProcessClient(global::Wrench.GameObject obj) => JavaCallVoid(this, "processClient", obj);
     public void ProcessClientLoading(global::Wrench.GameObject obj) => JavaCallVoid(this, "processClientLoading", obj);
     public void ProcessServer(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "processServer", obj, obj2);
+    public void ResetMovable() => JavaCallVoid(this, "resetMovable");
     public void SendToClient(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "sendToClient", obj, obj2);
     public void SendToClient(global::Wrench.GameObject obj, global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaCallVoid(this, "sendToClient", obj, isoPlayer);
     public void SendToClient(global::Wrench.GameObject obj, string text) => JavaCallVoid(this, "sendToClient", obj, text);
@@ -107,6 +142,7 @@ public partial class NetTimedActionPacket : global::Zomboid.Java.Core.NetTimedAc
     public void SetData(params object[] array) => JavaCallVoid(this, "setData", [.. array]);
     public bool ShouldInstantiate() => JavaCall<bool>(this, "shouldInstantiate");
     public void Sync(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "sync", obj, obj2);
+    public bool ValidateHitVehicleDistance() => JavaCall<bool>(this, "validateHitVehicleDistance");
     public static NetTimedActionPacket New() => JavaStatic<NetTimedActionPacket>("NetTimedActionPacket", "new");
     public NetTimedActionPacket() : this(JavaNew("NetTimedActionPacket"))
     {
@@ -120,11 +156,27 @@ public partial class SyncPlayerStatsPacket : global::Zomboid.Java.JavaObject
     protected internal SyncPlayerStatsPacket(global::Wrench.GameObject handle) : base(handle)
     {
     }
+    public short GetBooleanVariables() => JavaCall<short>(this, "getBooleanVariables");
     public void GetClassDescription(global::Wrench.GameObject obj, global::Wrench.GameObject obj2, global::Wrench.GameObject obj3) => JavaCallVoid(this, "getClassDescription", obj, obj2, obj3);
     public string GetDescription() => JavaCall<string>(this, "getDescription");
     public string GetDescription(global::Wrench.GameObject obj) => JavaCall<string>(this, "getDescription", obj);
+    public float GetDistance() => JavaCall<float>(this, "getDistance");
+    public float GetFurthestHitDistance() => JavaCall<float>(this, "getFurthestHitDistance");
+    public global::Zomboid.Java.Inventory.Types.HandWeapon GetHandWeapon() => JavaCall<global::Zomboid.Java.Inventory.Types.HandWeapon>(this, "getHandWeapon");
+    public int GetHitCount() => JavaCall<int>(this, "getHitCount");
+    public global::Wrench.GameObject GetMovable(int value) => JavaCall<global::Wrench.GameObject>(this, "getMovable", value);
+    public int GetMovableCount() => JavaCall<int>(this, "getMovableCount");
     public int GetPacketSizeBytes() => JavaCall<int>(this, "getPacketSizeBytes");
+    public global::Zomboid.Java.Characters.IsoPlayer GetPlayer() => JavaCall<global::Zomboid.Java.Characters.IsoPlayer>(this, "getPlayer");
+    public short GetPlayerId() => JavaCall<short>(this, "getPlayerId");
+    public sbyte GetPlayerIndex() => JavaCall<sbyte>(this, "getPlayerIndex");
+    public global::Zomboid.Java.Iso.Vector3 GetPosition(global::Zomboid.Java.Iso.Vector3 vector3) => JavaCall<global::Zomboid.Java.Iso.Vector3>(this, "getPosition", vector3);
+    public global::Zomboid.Java.Iso.Areas.SafeHouse GetSafehouse() => JavaCall<global::Zomboid.Java.Iso.Areas.SafeHouse>(this, "getSafehouse");
+    public global::Zomboid.Java.Iso.IsoObject GetTarget() => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getTarget");
+    public string GetUsername() => JavaCall<string>(this, "getUsername");
+    public global::Zomboid.Java.Vehicles.BaseVehicle GetVehicle() => JavaCall<global::Zomboid.Java.Vehicles.BaseVehicle>(this, "getVehicle");
     public bool IsConsistent(global::Wrench.GameObject obj) => JavaCall<bool>(this, "isConsistent", obj);
+    public bool IsMelee() => JavaCall<bool>(this, "isMelee");
     public bool IsPostponed() => JavaCall<bool>(this, "isPostponed");
     public void LogInconsistentPacket(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "logInconsistentPacket", obj, obj2);
     public void Parse(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "parse", obj, obj2);
@@ -135,6 +187,7 @@ public partial class SyncPlayerStatsPacket : global::Zomboid.Java.JavaObject
     public void ProcessClient(global::Wrench.GameObject obj) => JavaCallVoid(this, "processClient", obj);
     public void ProcessClientLoading(global::Wrench.GameObject obj) => JavaCallVoid(this, "processClientLoading", obj);
     public void ProcessServer(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "processServer", obj, obj2);
+    public void ResetMovable() => JavaCallVoid(this, "resetMovable");
     public void SendToClient(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "sendToClient", obj, obj2);
     public void SendToClient(global::Wrench.GameObject obj, global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaCallVoid(this, "sendToClient", obj, isoPlayer);
     public void SendToClient(global::Wrench.GameObject obj, string text) => JavaCallVoid(this, "sendToClient", obj, text);
@@ -144,6 +197,7 @@ public partial class SyncPlayerStatsPacket : global::Zomboid.Java.JavaObject
     public void SetData(params object[] array) => JavaCallVoid(this, "setData", [.. array]);
     public bool ShouldInstantiate() => JavaCall<bool>(this, "shouldInstantiate");
     public void Sync(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "sync", obj, obj2);
+    public bool ValidateHitVehicleDistance() => JavaCall<bool>(this, "validateHitVehicleDistance");
     public void Write(global::Wrench.GameObject obj) => JavaCallVoid(this, "write", obj);
     public static SyncPlayerStatsPacket New() => JavaStatic<SyncPlayerStatsPacket>("SyncPlayerStatsPacket", "new");
     public SyncPlayerStatsPacket() : this(JavaNew("SyncPlayerStatsPacket"))

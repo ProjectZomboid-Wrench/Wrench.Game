@@ -1027,12 +1027,14 @@ public partial class Item : global::Zomboid.Java.Scripting.Entity.GameEntityScri
     public bool ContainsWeaponCategory(global::Zomboid.Java.Scripting.Objects.WeaponCategory weaponCategory) => JavaCall<bool>(this, "containsWeaponCategory", weaponCategory);
     public string GetAcceptItemFunction() => JavaCall<string>(this, "getAcceptItemFunction");
     public string GetAimReleaseSound() => JavaCall<string>(this, "getAimReleaseSound");
+    public string GetAttachSound() => JavaCall<string>(this, "getAttachSound");
     public float GetB() => JavaCall<float>(this, "getB");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.CharacterTextures.BloodClothingType> GetBloodClothingType() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.CharacterTextures.BloodClothingType>>(this, "getBloodClothingType");
     public string GetBreakSound() => JavaCall<string>(this, "getBreakSound");
     public string GetBringToBearSound() => JavaCall<string>(this, "getBringToBearSound");
     public string GetBulletHitArmourSound() => JavaCall<string>(this, "getBulletHitArmourSound");
     public string GetBulletOutSound() => JavaCall<string>(this, "getBulletOutSound");
+    public string GetChamberRoundType() => JavaCall<string>(this, "getChamberRoundType");
     public int GetChanceToFall() => JavaCall<int>(this, "getChanceToFall");
     public string GetCloseSound() => JavaCall<string>(this, "getCloseSound");
     public string GetClothingItem() => JavaCall<string>(this, "getClothingItem");
@@ -1046,6 +1048,7 @@ public partial class Item : global::Zomboid.Java.Scripting.Entity.GameEntityScri
     public string GetCountDownSound() => JavaCall<string>(this, "getCountDownSound");
     public string GetCustomEatSound() => JavaCall<string>(this, "getCustomEatSound");
     public string GetDamagedSound() => JavaCall<string>(this, "getDamagedSound");
+    public string GetDetachSound() => JavaCall<string>(this, "getDetachSound");
     public string GetDigType() => JavaCall<string>(this, "getDigType");
     public float GetDiscomfortModifier() => JavaCall<float>(this, "getDiscomfortModifier");
     public string GetDisplayCategory() => JavaCall<string>(this, "getDisplayCategory");
@@ -6373,6 +6376,7 @@ public partial class ModelKey : global::Zomboid.Java.JavaObject
     public static global::Zomboid.Java.Scripting.Objects.ModelKey NOVEL_2 => JavaField<global::Zomboid.Java.Scripting.Objects.ModelKey>("ModelKey", "NOVEL_2");
     public static global::Zomboid.Java.Scripting.Objects.ModelKey NOVEL_OPEN => JavaField<global::Zomboid.Java.Scripting.Objects.ModelKey>("ModelKey", "NOVEL_OPEN");
     public static global::Zomboid.Java.Scripting.Objects.ModelKey NULL => JavaField<global::Zomboid.Java.Scripting.Objects.ModelKey>("ModelKey", "NULL");
+    public static global::Zomboid.Java.Scripting.Objects.ModelKey NUTRITIONIST_MAG_GROUND => JavaField<global::Zomboid.Java.Scripting.Objects.ModelKey>("ModelKey", "NUTRITIONIST_MAG_GROUND");
     public static global::Zomboid.Java.Scripting.Objects.ModelKey NUTS_AND_BOLTS => JavaField<global::Zomboid.Java.Scripting.Objects.ModelKey>("ModelKey", "NUTS_AND_BOLTS");
     public static global::Zomboid.Java.Scripting.Objects.ModelKey OIL_OLIVE_GROUND => JavaField<global::Zomboid.Java.Scripting.Objects.ModelKey>("ModelKey", "OIL_OLIVE_GROUND");
     public static global::Zomboid.Java.Scripting.Objects.ModelKey OIL_VEGETABLE_GROUND => JavaField<global::Zomboid.Java.Scripting.Objects.ModelKey>("ModelKey", "OIL_VEGETABLE_GROUND");

@@ -53,6 +53,7 @@ public partial class BrokenFences : global::Zomboid.Java.JavaObject
     public global::Zomboid.Java.Iso.IsoObject GetBreakableObject(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, bool flag) => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getBreakableObject", isoGridSquare, flag);
     public bool IsBreakableObject(global::Zomboid.Java.Iso.IsoObject obj) => JavaCall<bool>(this, "isBreakableObject", obj);
     public bool IsBreakableSprite(string text) => JavaCall<bool>(this, "isBreakableSprite", text);
+    public void OnTileDefinitionsLoaded() => JavaCallVoid(this, "onTileDefinitionsLoaded");
     public void SetDamagedLeft(global::Zomboid.Java.Iso.IsoObject obj) => JavaCallVoid(this, "setDamagedLeft", obj);
     public void SetDamagedRight(global::Zomboid.Java.Iso.IsoObject obj) => JavaCallVoid(this, "setDamagedRight", obj);
     public void SetDestroyed(global::Zomboid.Java.Iso.IsoObject obj) => JavaCallVoid(this, "setDestroyed", obj);
@@ -448,23 +449,18 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
         set => JavaCallVoid(this, "setWorldY", value);
     }
     public void AddUniqueToBuildingList(global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Areas.IsoBuilding> list, global::Zomboid.Java.Iso.Areas.IsoBuilding isoBuilding) => JavaCallVoid(this, "AddUniqueToBuildingList", list, isoBuilding);
-    public void CalculateVertColoursForTile(global::Zomboid.Java.Iso.IsoGridSquare sqThis, int x, int y, int zz, int playerIndex) => JavaCallVoid(this, "CalculateVertColoursForTile", sqThis, x, y, zz, playerIndex);
     public bool CanBuildingSquareOccludePlayer(global::Zomboid.Java.Iso.IsoGridSquare square, int playerIndex) => JavaCall<bool>(this, "CanBuildingSquareOccludePlayer", square, playerIndex);
     public global::Zomboid.Java.Iso.IsoGridSquare ConnectNewSquare(global::Zomboid.Java.Iso.IsoGridSquare newSquare, bool bDoSurrounds) => JavaCall<global::Zomboid.Java.Iso.IsoGridSquare>(this, "ConnectNewSquare", newSquare, bDoSurrounds);
     public void DeleteAllMovingObjects() => JavaCallVoid(this, "DeleteAllMovingObjects");
     public void Dispose() => JavaCallVoid(this, "Dispose");
     public float DistanceFromSupport(int x, int y, int z) => JavaCall<float>(this, "DistanceFromSupport", x, y, z);
     public bool DoBuilding(int player, bool bRender) => JavaCall<bool>(this, "DoBuilding", player, bRender);
-    public bool DoesSquareHaveValidCutaways(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare2, int value, long value2) => JavaCall<bool>(this, "DoesSquareHaveValidCutaways", isoGridSquare, isoGridSquare2, value, value2);
     public void EnsureSurroundNotNull(int xx, int yy, int zz) => JavaCallVoid(this, "EnsureSurroundNotNull", xx, yy, zz);
     public void GetBuildingsInFrontOfCharacter(global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Areas.IsoBuilding> list, global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, bool flag) => JavaCallVoid(this, "GetBuildingsInFrontOfCharacter", list, isoGridSquare, flag);
-    public global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Areas.IsoBuilding> GetBuildingsInFrontOfMustSeeSquare(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, global::Wrench.GameObject obj) => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Areas.IsoBuilding>>(this, "GetBuildingsInFrontOfMustSeeSquare", isoGridSquare, obj);
     public long GetEffectivePlayerRoomId() => JavaCall<long>(this, "GetEffectivePlayerRoomId");
     public global::Zomboid.Java.Iso.Areas.IsoBuilding GetPeekedInBuilding(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, global::Zomboid.Java.Iso.IsoDirections isoDirections) => JavaCall<global::Zomboid.Java.Iso.Areas.IsoBuilding>(this, "GetPeekedInBuilding", isoGridSquare, isoDirections);
     public void GetSquaresAroundPlayerSquare(global::Zomboid.Java.Characters.IsoPlayer isoPlayer, global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare> list, global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare> list2) => JavaCallVoid(this, "GetSquaresAroundPlayerSquare", isoPlayer, isoGridSquare, list, list2);
     public bool IsBehindStuff(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare) => JavaCall<bool>(this, "IsBehindStuff", isoGridSquare);
-    public bool IsCollapsibleBuildingSquare(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare) => JavaCall<bool>(this, "IsCollapsibleBuildingSquare", isoGridSquare);
-    public bool IsCutawaySquare(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, long value) => JavaCall<bool>(this, "IsCutawaySquare", isoGridSquare, value);
     public bool IsPlayerWindowPeeking(int playerIndex) => JavaCall<bool>(this, "IsPlayerWindowPeeking", playerIndex);
     public bool LoadPlayer(int WorldVersion) => JavaCall<bool>(this, "LoadPlayer", WorldVersion);
     public void PlaceLot(global::Zomboid.Java.Iso.IsoLot lot, int sx, int sy, int sz, bool bClearExisting) => JavaCallVoid(this, "PlaceLot", lot, sx, sy, sz, bClearExisting);
@@ -472,9 +468,6 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public void PlaceLot(string filename, int sx, int sy, int sz, bool bClearExisting) => JavaCallVoid(this, "PlaceLot", filename, sx, sy, sz, bClearExisting);
     public void ProcessSpottedRooms() => JavaCallVoid(this, "ProcessSpottedRooms");
     public void Remove(global::Zomboid.Java.Iso.IsoMovingObject obj) => JavaCallVoid(this, "Remove", obj);
-    public void RenderFloorShading(int zza) => JavaCallVoid(this, "RenderFloorShading", zza);
-    public void RenderSnow(int value) => JavaCallVoid(this, "RenderSnow", value);
-    public void RenderTiles(int MaxHeight) => JavaCallVoid(this, "RenderTiles", MaxHeight);
     public bool SetCutawayRoomsForPlayer() => JavaCall<bool>(this, "SetCutawayRoomsForPlayer");
     public void AddHeatSource(global::Zomboid.Java.Iso.IsoHeatSource heatSource) => JavaCallVoid(this, "addHeatSource", heatSource);
     public void AddLamppost(global::Zomboid.Java.Iso.IsoLightSource light) => JavaCallVoid(this, "addLamppost", light);
@@ -494,10 +487,8 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public bool Blocked(global::Wrench.GameObject mover, int x, int y, int z, int lx, int ly, int lz) => JavaCall<bool>(this, "blocked", mover, x, y, z, lx, ly, lz);
     public void CheckHaveRoof(int x, int y) => JavaCallVoid(this, "checkHaveRoof", x, y);
     public void ClearCacheGridSquare(int playerIndex) => JavaCallVoid(this, "clearCacheGridSquare", playerIndex);
-    public bool CollapsibleBuildingSquareAlgorithm(global::Zomboid.Java.Iso.BuildingDef buildingDef, global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare2) => JavaCall<bool>(this, "collapsibleBuildingSquareAlgorithm", buildingDef, isoGridSquare, isoGridSquare2);
     public global::Zomboid.Java.Iso.IsoGridSquare CreateNewGridSquare(int x, int y, int z, bool recalcAll) => JavaCall<global::Zomboid.Java.Iso.IsoGridSquare>(this, "createNewGridSquare", x, y, z, recalcAll);
     public void DrawStencilMask() => JavaCallVoid(this, "drawStencilMask");
-    public void FlattenAnyFoliage(global::Wrench.GameObject obj, int value) => JavaCallVoid(this, "flattenAnyFoliage", obj, value);
     /// <returns>the addList</returns>
     public global::Wrench.GameObject GetAddList() => JavaCall<global::Wrench.GameObject>(this, "getAddList");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.Animals.IsoAnimal> GetAnimals() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.Animals.IsoAnimal>>(this, "getAnimals");
@@ -508,6 +499,7 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public global::Wrench.GameObject GetBuildingScores() => JavaCall<global::Wrench.GameObject>(this, "getBuildingScores");
     public global::Zomboid.Java.Iso.IsoChunk GetChunk(int wx, int wy) => JavaCall<global::Zomboid.Java.Iso.IsoChunk>(this, "getChunk", wx, wy);
     public global::Zomboid.Java.Iso.IsoChunk GetChunkForGridSquare(int x, int y, int z) => JavaCall<global::Zomboid.Java.Iso.IsoChunk>(this, "getChunkForGridSquare", x, y, z);
+    public bool GetChunkIsCorrupt(int value, int value2) => JavaCall<bool>(this, "getChunkIsCorrupt", value, value2);
     public global::Zomboid.Java.Iso.IsoChunkMap GetChunkMap(int pl) => JavaCall<global::Zomboid.Java.Iso.IsoChunkMap>(this, "getChunkMap", pl);
     public global::Zomboid.Java.Iso.Areas.IsoBuilding GetClosestBuildingExcept(global::Zomboid.Java.Characters.IsoGameCharacter chr, global::Zomboid.Java.Iso.Areas.IsoRoom except) => JavaCall<global::Zomboid.Java.Iso.Areas.IsoBuilding>(this, "getClosestBuildingExcept", chr, except);
     public global::Wrench.GameObject GetCurrentLotHeader() => JavaCall<global::Wrench.GameObject>(this, "getCurrentLotHeader");
@@ -527,13 +519,11 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public global::Zomboid.Java.Iso.IsoLightSource GetLightSourceAt(int x, int y, int z) => JavaCall<global::Zomboid.Java.Iso.IsoLightSource>(this, "getLightSourceAt", x, y, z);
     public global::Wrench.GameObject GetLuaObjectList() => JavaCall<global::Wrench.GameObject>(this, "getLuaObjectList");
     public int GetMaxFloors() => JavaCall<int>(this, "getMaxFloors");
-    public global::Zomboid.Java.Characters.IsoZombie GetNearestVisibleZombie(int playerIndex) => JavaCall<global::Zomboid.Java.Characters.IsoZombie>(this, "getNearestVisibleZombie", playerIndex);
     public global::Zomboid.Java.Characters.IsoSurvivor GetNetworkPlayer(int RemoteID) => JavaCall<global::Zomboid.Java.Characters.IsoSurvivor>(this, "getNetworkPlayer", RemoteID);
     /// <returns>the ObjectList</returns>
     public global::Wrench.GameObject GetObjectList() => JavaCall<global::Wrench.GameObject>(this, "getObjectList");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoMovingObject> GetObjectListForLua() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoMovingObject>>(this, "getObjectListForLua");
     public global::Zomboid.Java.Iso.IsoGridSquare GetOrCreateGridSquare(double x, double y, double z) => JavaCall<global::Zomboid.Java.Iso.IsoGridSquare>(this, "getOrCreateGridSquare", x, y, z);
-    public global::Wrench.GameObject GetPerPlayerRenderAt(int value) => JavaCall<global::Wrench.GameObject>(this, "getPerPlayerRenderAt", value);
     public global::Wrench.GameObject GetProcessIsoObjectRemove() => JavaCall<global::Wrench.GameObject>(this, "getProcessIsoObjectRemove");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoObject> GetProcessIsoObjects() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoObject>>(this, "getProcessIsoObjects");
     /// <returns>the ProcessItems</returns>
@@ -571,6 +561,8 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public bool IsInChunkMap(int x, int y) => JavaCall<bool>(this, "isInChunkMap", x, y);
     public bool IsInStencil(float value, float value2) => JavaCall<bool>(this, "isInStencil", value, value2);
     public bool IsNull(int x, int y, int z) => JavaCall<bool>(this, "isNull", x, y, z);
+    public bool IsPlayerBuildDragModeActive(global::Zomboid.Java.Characters.IsoPlayer isoPlayer) => JavaCall<bool>(this, "isPlayerBuildDragModeActive", isoPlayer);
+    public bool IsPlayerBuildDragModeActive(int value) => JavaCall<bool>(this, "isPlayerBuildDragModeActive", value);
     /// <returns>the safeToAdd</returns>
     public bool IsSafeToAdd() => JavaCall<bool>(this, "isSafeToAdd");
     public void PutInVehicle(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCallVoid(this, "putInVehicle", chr);
@@ -581,10 +573,7 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public void RemoveLamppost(global::Zomboid.Java.Iso.IsoLightSource light) => JavaCallVoid(this, "removeLamppost", light);
     public void RemoveLamppost(int x, int y, int z) => JavaCallVoid(this, "removeLamppost", x, y, z);
     public void Render() => JavaCallVoid(this, "render");
-    public void RenderDebugLighting(global::Wrench.GameObject obj, int value) => JavaCallVoid(this, "renderDebugLighting", obj, value);
     public void RenderDebugPhysics(int value) => JavaCallVoid(this, "renderDebugPhysics", value);
-    public void RenderRain() => JavaCallVoid(this, "renderRain");
-    public void RenderShadows() => JavaCallVoid(this, "renderShadows");
     public void ResumeVehicleSounds(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCallVoid(this, "resumeVehicleSounds", chr);
     public void RoomSpotted(global::Zomboid.Java.Iso.Areas.IsoRoom room) => JavaCallVoid(this, "roomSpotted", room);
     public void Save(global::Wrench.GameObject output, bool bDoChars) => JavaCallVoid(this, "save", output, bDoChars);
@@ -624,9 +613,6 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public static global::Wrench.GameObject wallRenderShader => JavaField<global::Wrench.GameObject>("IsoCell", "wallRenderShader");
     public static bool ENABLE_SQUARE_CACHE => JavaField<bool>("IsoCell", "ENABLE_SQUARE_CACHE");
     public static int ISOANGLEFACTOR => JavaField<int>("IsoCell", "ISOANGLEFACTOR");
-    public static int ZOMBIESCANBUDGET => JavaField<int>("IsoCell", "ZOMBIESCANBUDGET");
-    public static float NEARESTZOMBIEDISTSQRMAX => JavaField<float>("IsoCell", "NEARESTZOMBIEDISTSQRMAX");
-    public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare> gridStack => JavaField<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare>>("IsoCell", "gridStack");
     public static int RTF_SolidFloor => JavaField<int>("IsoCell", "RTF_SolidFloor");
     public static int RTF_VegetationCorpses => JavaField<int>("IsoCell", "RTF_VegetationCorpses");
     public static int RTF_MinusFloorCharacters => JavaField<int>("IsoCell", "RTF_MinusFloorCharacters");
@@ -637,7 +623,6 @@ public partial class IsoCell : global::Zomboid.Java.JavaObject
     public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare> SolidFloor => JavaField<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare>>("IsoCell", "SolidFloor");
     public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare> ShadedFloor => JavaField<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare>>("IsoCell", "ShadedFloor");
     public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare> VegetationCorpses => JavaField<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.IsoGridSquare>>("IsoCell", "VegetationCorpses");
-    public static global::Wrench.GameObject perPlayerRender => JavaField<global::Wrench.GameObject>("IsoCell", "perPlayerRender");
 }
 
 /// <summary>Java <c>zombie.iso.IsoChunk</c>.</summary>
@@ -649,7 +634,7 @@ public partial class IsoChunk : global::Zomboid.Java.JavaObject
     public void AddBlood(int wx, int wy) => JavaCallVoid(this, "AddBlood", wx, wy);
     public void AddCorpses(int wx, int wy) => JavaCallVoid(this, "AddCorpses", wx, wy);
     public void AddVehicles() => JavaCallVoid(this, "AddVehicles");
-    public void Blam(int wx, int wy) => JavaCallVoid(this, "Blam", wx, wy);
+    public void Blam() => JavaCallVoid(this, "Blam");
     public bool IsOnScreen(bool flag) => JavaCall<bool>(this, "IsOnScreen", flag);
     public bool LoadChunk(int value, int value2, global::Wrench.GameObject obj) => JavaCall<bool>(this, "LoadChunk", value, value2, obj);
     public bool LoadFromBuffer(int wx, int wy, global::Wrench.GameObject bb) => JavaCall<bool>(this, "LoadFromBuffer", wx, wy, bb);
@@ -712,6 +697,7 @@ public partial class IsoChunk : global::Zomboid.Java.JavaObject
     public void InvalidateVispolyChunkLevel(int value) => JavaCallVoid(this, "invalidateVispolyChunkLevel", value);
     public bool IsAttachmentsDone(int value) => JavaCall<bool>(this, "isAttachmentsDone", value);
     public bool IsAttachmentsDoneFull() => JavaCall<bool>(this, "isAttachmentsDoneFull");
+    public bool IsBlam() => JavaCall<bool>(this, "isBlam");
     public bool IsBlendingDone(int value) => JavaCall<bool>(this, "isBlendingDone", value);
     public bool IsBlendingDoneFull() => JavaCall<bool>(this, "isBlendingDoneFull");
     public bool IsBlendingDonePartial() => JavaCall<bool>(this, "isBlendingDonePartial");
@@ -747,7 +733,6 @@ public partial class IsoChunk : global::Zomboid.Java.JavaObject
     public void SetSquare(int x, int y, int z, global::Zomboid.Java.Iso.IsoGridSquare square) => JavaCallVoid(this, "setSquare", x, y, z, square);
     public int SquaresIndexOfLevel(int value) => JavaCall<int>(this, "squaresIndexOfLevel", value);
     public void Update() => JavaCallVoid(this, "update");
-    public void UpdateBuildings() => JavaCallVoid(this, "updateBuildings");
     public void UpdatePhysicsForLevel(int value) => JavaCallVoid(this, "updatePhysicsForLevel", value);
     public void UpdateSounds() => JavaCallVoid(this, "updateSounds");
     public void UpdateVehicleStory() => JavaCallVoid(this, "updateVehicleStory");
@@ -812,7 +797,6 @@ public partial class IsoChunkMap : global::Zomboid.Java.JavaObject
     public int GetWorldYMin() => JavaCall<int>(this, "getWorldYMin");
     public int GetWorldYMinTiles() => JavaCall<int>(this, "getWorldYMinTiles");
     public void ProcessAllLoadGridSquare() => JavaCallVoid(this, "processAllLoadGridSquare");
-    public void RenderBloodForChunks(int zza) => JavaCallVoid(this, "renderBloodForChunks", zza);
     public bool SetChunkDirect(global::Zomboid.Java.Iso.IsoChunk c, bool bRequireLock) => JavaCall<bool>(this, "setChunkDirect", c, bRequireLock);
     public void SetGridSquare(global::Zomboid.Java.Iso.IsoGridSquare square, int x, int y, int z) => JavaCallVoid(this, "setGridSquare", square, x, y, z);
     public void SetInitialPos(int wx, int wy) => JavaCallVoid(this, "setInitialPos", wx, wy);
@@ -823,6 +807,7 @@ public partial class IsoChunkMap : global::Zomboid.Java.JavaObject
     }
     public static void CalcChunkWidth() => JavaStaticVoid("IsoChunkMap", "CalcChunkWidth");
     public static bool IsGridSquareOutOfRangeZ(int value) => JavaStatic<bool>("IsoChunkMap", "isGridSquareOutOfRangeZ", value);
+    public static void RemoveChunk(global::Zomboid.Java.Iso.IsoChunk isoChunk) => JavaStaticVoid("IsoChunkMap", "removeChunk", isoChunk);
     public static void SetWorldStartPos(int x, int y) => JavaStaticVoid("IsoChunkMap", "setWorldStartPos", x, y);
     public static int LEVELS => JavaField<int>("IsoChunkMap", "LEVELS");
     public static int GROUND_LEVEL => JavaField<int>("IsoChunkMap", "GROUND_LEVEL");
@@ -1114,17 +1099,18 @@ public partial class IsoGridSquare : global::Zomboid.Java.JavaObject
     public void SetGLightLevel(int value) => JavaCallVoid(this, "SetGLightLevel", value);
     public void SetRLightLevel(int value) => JavaCallVoid(this, "SetRLightLevel", value);
     public global::Zomboid.Java.Inventory.InventoryItem SpawnWorldInventoryItem(global::Zomboid.Java.Inventory.InventoryItem inventoryItem, float value, float value2, float value3, bool flag) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "SpawnWorldInventoryItem", inventoryItem, value, value2, value3, flag);
+    public global::Zomboid.Java.Inventory.InventoryItem SpawnWorldInventoryItem(global::Zomboid.Java.Scripting.Objects.ItemKey itemKey) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "SpawnWorldInventoryItem", itemKey);
+    public global::Zomboid.Java.Inventory.InventoryItem SpawnWorldInventoryItem(global::Zomboid.Java.Scripting.Objects.ItemKey itemKey, float value, float value2, float value3) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "SpawnWorldInventoryItem", itemKey, value, value2, value3);
     public global::Zomboid.Java.Inventory.InventoryItem SpawnWorldInventoryItem(string text, float value, float value2, float value3) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "SpawnWorldInventoryItem", text, value, value2, value3);
     public global::Zomboid.Java.Inventory.InventoryItem SpawnWorldInventoryItem(string text, float value, float value2, float value3, bool flag) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "SpawnWorldInventoryItem", text, value, value2, value3, flag);
     public void SpawnWorldInventoryItem(string text, float value, float value2, float value3, int value4) => JavaCallVoid(this, "SpawnWorldInventoryItem", text, value, value2, value3, value4);
-    public void StartFire() => JavaCallVoid(this, "StartFire");
     public bool TreatAsSolidFloor() => JavaCall<bool>(this, "TreatAsSolidFloor");
     public void AddAshes() => JavaCallVoid(this, "addAshes");
     public global::Zomboid.Java.Iso.Objects.IsoBrokenGlass AddBrokenGlass() => JavaCall<global::Zomboid.Java.Iso.Objects.IsoBrokenGlass>(this, "addBrokenGlass");
     public global::Zomboid.Java.Iso.Objects.IsoDeadBody AddCorpse() => JavaCall<global::Zomboid.Java.Iso.Objects.IsoDeadBody>(this, "addCorpse");
     public global::Zomboid.Java.Iso.Objects.IsoDeadBody AddCorpse(bool flag) => JavaCall<global::Zomboid.Java.Iso.Objects.IsoDeadBody>(this, "addCorpse", flag);
+    public void AddCorpse(global::Zomboid.Java.Iso.Objects.IsoDeadBody isoDeadBody) => JavaCallVoid(this, "addCorpse", isoDeadBody);
     public void AddCorpse(global::Zomboid.Java.Iso.Objects.IsoDeadBody body, bool bRemote) => JavaCallVoid(this, "addCorpse", body, bRemote);
-    public void AddDeferredCharacter(global::Zomboid.Java.Characters.IsoGameCharacter chr) => JavaCallVoid(this, "addDeferredCharacter", chr);
     public void AddFloodLights() => JavaCallVoid(this, "addFloodLights");
     public global::Zomboid.Java.Iso.IsoObject AddFloor(string sprite) => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "addFloor", sprite);
     public void AddFreezer() => JavaCallVoid(this, "addFreezer");
@@ -1208,8 +1194,6 @@ public partial class IsoGridSquare : global::Zomboid.Java.JavaObject
     public float GetDarkMulti(int playerIndex) => JavaCall<float>(this, "getDarkMulti", playerIndex);
     public global::Zomboid.Java.Iso.Objects.IsoDeadBody GetDeadBody() => JavaCall<global::Zomboid.Java.Iso.Objects.IsoDeadBody>(this, "getDeadBody");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Objects.IsoDeadBody> GetDeadBodys() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Objects.IsoDeadBody>>(this, "getDeadBodys");
-    /// <returns>the DeferedCharacters</returns>
-    public global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.IsoGameCharacter> GetDeferedCharacters() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.IsoGameCharacter>>(this, "getDeferedCharacters");
     public global::Zomboid.Java.Radio.Devices.DeviceData GetDeviceData() => JavaCall<global::Zomboid.Java.Radio.Devices.DeviceData>(this, "getDeviceData");
     public global::Zomboid.Java.Iso.IsoObject GetDoor(global::Zomboid.Java.Iso.Objects.GridSquareEdge gridSquareEdge) => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getDoor", gridSquareEdge);
     public global::Zomboid.Java.Iso.IsoObject GetDoor(global::Zomboid.Java.Iso.Objects.GridSquareEdge gridSquareEdge, global::Wrench.GameObject obj) => JavaCall<global::Zomboid.Java.Iso.IsoObject>(this, "getDoor", gridSquareEdge, obj);
@@ -1499,6 +1483,10 @@ public partial class IsoGridSquare : global::Zomboid.Java.JavaObject
     public bool IsNoWater() => JavaCall<bool>(this, "isNoWater");
     public bool IsNorthOf(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare) => JavaCall<bool>(this, "isNorthOf", isoGridSquare);
     public bool IsNotBlocked(bool bCountOtherCharacters) => JavaCall<bool>(this, "isNotBlocked", bCountOtherCharacters);
+    public bool IsOnEastEdgeOfChunk() => JavaCall<bool>(this, "isOnEastEdgeOfChunk");
+    public bool IsOnNorthEdgeOfChunk() => JavaCall<bool>(this, "isOnNorthEdgeOfChunk");
+    public bool IsOnSouthEdgeOfChunk() => JavaCall<bool>(this, "isOnSouthEdgeOfChunk");
+    public bool IsOnWestEdgeOfChunk() => JavaCall<bool>(this, "isOnWestEdgeOfChunk");
     public bool IsOutside() => JavaCall<bool>(this, "isOutside");
     public bool IsOverlayDone() => JavaCall<bool>(this, "isOverlayDone");
     public bool IsPlayerAbleToHopWallTo(global::Zomboid.Java.Iso.IsoDirections isoDirections, global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare) => JavaCall<bool>(this, "isPlayerAbleToHopWallTo", isoDirections, isoGridSquare);
@@ -1543,6 +1531,7 @@ public partial class IsoGridSquare : global::Zomboid.Java.JavaObject
     public bool IsWindow(global::Zomboid.Java.Iso.Objects.GridSquareEdgeFacingDirection gridSquareEdgeFacingDirection) => JavaCall<bool>(this, "isWindow", gridSquareEdgeFacingDirection);
     public bool IsWindowBlockedTo(global::Zomboid.Java.Iso.IsoGridSquare other) => JavaCall<bool>(this, "isWindowBlockedTo", other);
     public bool IsWindowBlockedTo(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, global::Wrench.GameObject obj) => JavaCall<bool>(this, "isWindowBlockedTo", isoGridSquare, obj);
+    public bool IsWindowFrame(global::Zomboid.Java.Iso.Objects.GridSquareEdgeFacingDirection gridSquareEdgeFacingDirection) => JavaCall<bool>(this, "isWindowFrame", gridSquareEdgeFacingDirection);
     public bool IsWindowOrWindowFrame(global::Zomboid.Java.Iso.IsoObject isoObject, bool flag) => JavaCall<bool>(this, "isWindowOrWindowFrame", isoObject, flag);
     public bool IsWindowTo(global::Zomboid.Java.Iso.IsoGridSquare other) => JavaCall<bool>(this, "isWindowTo", other);
     public bool IsWindowTo(global::Zomboid.Java.Iso.IsoGridSquare isoGridSquare, global::Wrench.GameObject obj) => JavaCall<bool>(this, "isWindowTo", isoGridSquare, obj);
@@ -1566,11 +1555,7 @@ public partial class IsoGridSquare : global::Zomboid.Java.JavaObject
     public void RemoveUnderground() => JavaCallVoid(this, "removeUnderground");
     public void RemoveWorldObject(global::Zomboid.Java.Iso.Objects.IsoWorldInventoryObject @object) => JavaCallVoid(this, "removeWorldObject", @object);
     public void RenderCharacters(int maxZ, bool deadRender, bool doBlendFunc) => JavaCallVoid(this, "renderCharacters", maxZ, deadRender, doBlendFunc);
-    public void RenderDeferredCharacters(int maxZ) => JavaCallVoid(this, "renderDeferredCharacters", maxZ);
     public void RenderFishSplash(int value, global::Zomboid.Java.Core.Textures.ColorInfo colorInfo) => JavaCallVoid(this, "renderFishSplash", value, colorInfo);
-    public int RenderFloor(global::Wrench.GameObject obj) => JavaCall<int>(this, "renderFloor", obj);
-    public bool RenderMinusFloor(int value, bool flag, bool flag2, int value2, int value3, int value4, int value5, int value6, global::Wrench.GameObject obj) => JavaCall<bool>(this, "renderMinusFloor", value, flag, flag2, value2, value3, value4, value5, value6, obj);
-    public void RenderRainSplash(int value, global::Zomboid.Java.Core.Textures.ColorInfo colorInfo) => JavaCallVoid(this, "renderRainSplash", value, colorInfo);
     public void RenderRainSplash(int value, global::Zomboid.Java.Core.Textures.ColorInfo colorInfo, float value2, bool flag) => JavaCallVoid(this, "renderRainSplash", value, colorInfo, value2, flag);
     public void RestackSheetRope() => JavaCallVoid(this, "restackSheetRope");
     public void Save(global::Wrench.GameObject output, global::Wrench.GameObject outputObj) => JavaCallVoid(this, "save", output, outputObj);
@@ -1626,6 +1611,7 @@ public partial class IsoGridSquare : global::Zomboid.Java.JavaObject
     public global::Zomboid.Java.Iso.Objects.IsoDeadBody TryAddCorpseToWorld(global::Zomboid.Java.Inventory.InventoryItem inventoryItem, float value, float value2) => JavaCall<global::Zomboid.Java.Iso.Objects.IsoDeadBody>(this, "tryAddCorpseToWorld", inventoryItem, value, value2);
     public global::Zomboid.Java.Iso.Objects.IsoDeadBody TryAddCorpseToWorld(global::Zomboid.Java.Inventory.InventoryItem inventoryItem, float value, float value2, bool flag) => JavaCall<global::Zomboid.Java.Iso.Objects.IsoDeadBody>(this, "tryAddCorpseToWorld", inventoryItem, value, value2, flag);
     public void Unset(string text) => JavaCallVoid(this, "unset", text);
+    public void UpdateEntityIds(int value) => JavaCallVoid(this, "updateEntityIds", value);
     public object VisitNearbySquares(object value, global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCall<object>(this, "visitNearbySquares", value, obj, obj2);
     public object VisitStaticMovingObjects(global::Wrench.GameObject obj, object value, global::Wrench.GameObject obj2, global::Wrench.GameObject obj3) => JavaCall<object>(this, "visitStaticMovingObjects", obj, value, obj2, obj3);
     public object VisitStaticMovingObjectsInNearbySquares(global::Wrench.GameObject obj, object value, global::Wrench.GameObject obj2, global::Wrench.GameObject obj3, global::Wrench.GameObject obj4) => JavaCall<object>(this, "visitStaticMovingObjectsInNearbySquares", obj, value, obj2, obj3, obj4);
@@ -1847,7 +1833,7 @@ public partial class IsoMarkers : global::Zomboid.Java.JavaObject
     public bool RemoveIsoMarker(global::Zomboid.Java.Iso.IsoMarkers.IsoMarker marker) => JavaCall<bool>(this, "removeIsoMarker", marker);
     public bool RemoveIsoMarker(int id) => JavaCall<bool>(this, "removeIsoMarker", id);
     public void Render() => JavaCallVoid(this, "render");
-    public void RenderIsoMarkers(global::Wrench.GameObject perPlayerRender, int zLayer, int playerIndex) => JavaCallVoid(this, "renderIsoMarkers", perPlayerRender, zLayer, playerIndex);
+    public void RenderIsoMarkers(int value, int value2) => JavaCallVoid(this, "renderIsoMarkers", value, value2);
     public void Reset() => JavaCallVoid(this, "reset");
     public void Update() => JavaCallVoid(this, "update");
     public static global::Zomboid.Java.Iso.IsoMarkers instance => JavaField<global::Zomboid.Java.Iso.IsoMarkers>("IsoMarkers", "instance");
@@ -2594,6 +2580,7 @@ public partial class IsoObject : global::Zomboid.Java.Entity.GameEntity
     public void AddAttachedAnimSpriteInstance(global::Zomboid.Java.Iso.Sprite.IsoSpriteInstance isoSpriteInstance) => JavaCallVoid(this, "addAttachedAnimSpriteInstance", isoSpriteInstance);
     public void AddChild(global::Zomboid.Java.Iso.IsoObject child) => JavaCallVoid(this, "addChild", child);
     public void AddFluid(global::Zomboid.Java.Entity.Components.Fluids.FluidType fluidType, float value) => JavaCallVoid(this, "addFluid", fluidType, value);
+    public global::Zomboid.Java.Inventory.InventoryItem AddItemToObjectSurface(global::Zomboid.Java.Scripting.Objects.ItemKey itemKey, bool flag) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "addItemToObjectSurface", itemKey, flag);
     public global::Zomboid.Java.Inventory.InventoryItem AddItemToObjectSurface(string text) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "addItemToObjectSurface", text);
     public global::Zomboid.Java.Inventory.InventoryItem AddItemToObjectSurface(string text, bool flag) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "addItemToObjectSurface", text, flag);
     public global::Zomboid.Java.Inventory.InventoryItem AddItemToObjectSurface(string text, bool flag, bool flag2) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "addItemToObjectSurface", text, flag, flag2);
@@ -2603,6 +2590,7 @@ public partial class IsoObject : global::Zomboid.Java.Entity.GameEntity
     public bool CanAddSheetRope() => JavaCall<bool>(this, "canAddSheetRope");
     public bool CanTransferFluidFrom(global::Zomboid.Java.Entity.Components.Fluids.FluidContainer fluidContainer) => JavaCall<bool>(this, "canTransferFluidFrom", fluidContainer);
     public bool CanTransferFluidTo(global::Zomboid.Java.Entity.Components.Fluids.FluidContainer fluidContainer) => JavaCall<bool>(this, "canTransferFluidTo", fluidContainer);
+    public bool CanUnplug() => JavaCall<bool>(this, "canUnplug");
     public void CheckAmbientSound() => JavaCallVoid(this, "checkAmbientSound");
     public void CheckHaveElectricity() => JavaCallVoid(this, "checkHaveElectricity");
     public void CheckLightSourceActive() => JavaCallVoid(this, "checkLightSourceActive");
@@ -2613,7 +2601,6 @@ public partial class IsoObject : global::Zomboid.Java.Entity.GameEntity
     public bool CouldBePoweredByGenerator() => JavaCall<bool>(this, "couldBePoweredByGenerator");
     public int CountAddSheetRope() => JavaCall<int>(this, "countAddSheetRope");
     public void CreateContainersFromSpriteProperties() => JavaCallVoid(this, "createContainersFromSpriteProperties");
-    public void CreateFluidContainersFromSpriteProperties() => JavaCallVoid(this, "createFluidContainersFromSpriteProperties");
     public long CustomHashCode() => JavaCall<long>(this, "customHashCode");
     public void DebugPrintout() => JavaCallVoid(this, "debugPrintout");
     public void DestroyFence(global::Zomboid.Java.Iso.IsoDirections dir) => JavaCallVoid(this, "destroyFence", dir);
@@ -2741,6 +2728,7 @@ public partial class IsoObject : global::Zomboid.Java.Entity.GameEntity
     public bool IsFireInteractionObject() => JavaCall<bool>(this, "isFireInteractionObject");
     public bool IsFloor() => JavaCall<bool>(this, "isFloor");
     public bool IsFluidInputLocked() => JavaCall<bool>(this, "isFluidInputLocked");
+    public bool IsFridgeOrFreezer() => JavaCall<bool>(this, "isFridgeOrFreezer");
     public bool IsFurnitureOccupied(global::Zomboid.Java.Characters.IsoGameCharacter isoGameCharacter) => JavaCall<bool>(this, "isFurnitureOccupied", isoGameCharacter);
     public bool IsGenericCraftingSurface() => JavaCall<bool>(this, "isGenericCraftingSurface");
     public bool IsGrass() => JavaCall<bool>(this, "isGrass");
@@ -2790,6 +2778,7 @@ public partial class IsoObject : global::Zomboid.Java.Entity.GameEntity
     public bool IsTent() => JavaCall<bool>(this, "isTent");
     public bool IsType(global::Zomboid.Java.Iso.SpriteDetails.IsoObjectType isoObjectType) => JavaCall<bool>(this, "isType", isoObjectType);
     public bool IsUnbentObject(global::Zomboid.Java.Iso.Objects.GridSquareEdgeFacingDirection gridSquareEdgeFacingDirection) => JavaCall<bool>(this, "isUnbentObject", gridSquareEdgeFacingDirection);
+    public bool IsUnplugged() => JavaCall<bool>(this, "isUnplugged");
     public bool IsUseSnowSprite() => JavaCall<bool>(this, "isUseSnowSprite");
     public bool IsWall() => JavaCall<bool>(this, "isWall");
     public bool IsWallN() => JavaCall<bool>(this, "isWallN");
@@ -2828,7 +2817,6 @@ public partial class IsoObject : global::Zomboid.Java.Entity.GameEntity
     public void RenderFxMask(float x, float y, float z, bool bDoAttached) => JavaCallVoid(this, "renderFxMask", x, y, z, bDoAttached);
     public void RenderObjectPicker(float x, float y, float z, global::Zomboid.Java.Core.Textures.ColorInfo lightInfo) => JavaCallVoid(this, "renderObjectPicker", x, y, z, lightInfo);
     public void RenderWallTile(global::Zomboid.Java.Iso.IsoDirections isoDirections, float value, float value2, float value3, global::Zomboid.Java.Core.Textures.ColorInfo colorInfo, bool flag, bool flag2, global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "renderWallTile", isoDirections, value, value2, value3, colorInfo, flag, flag2, obj, obj2);
-    public void RenderWallTileDepth(global::Zomboid.Java.Iso.IsoDirections isoDirections, bool flag, bool flag2, bool flag3, int value, float value2, float value3, float value4, global::Zomboid.Java.Core.Textures.ColorInfo colorInfo, global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "renderWallTileDepth", isoDirections, flag, flag2, flag3, value, value2, value3, value4, colorInfo, obj, obj2);
     public void RenderWallTileOnly(global::Zomboid.Java.Iso.IsoDirections isoDirections, float value, float value2, float value3, global::Zomboid.Java.Core.Textures.ColorInfo colorInfo, global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaCallVoid(this, "renderWallTileOnly", isoDirections, value, value2, value3, colorInfo, obj, obj2);
     public global::Zomboid.Java.Inventory.InventoryItem ReplaceItem(global::Zomboid.Java.Inventory.InventoryItem item) => JavaCall<global::Zomboid.Java.Inventory.InventoryItem>(this, "replaceItem", item);
     public void ReuseGridSquare() => JavaCallVoid(this, "reuseGridSquare");
@@ -2862,6 +2850,7 @@ public partial class IsoObject : global::Zomboid.Java.Entity.GameEntity
     public void SetHighlighted(bool highlight, bool renderOnce) => JavaCallVoid(this, "setHighlighted", highlight, renderOnce);
     public void SetHighlighted(int value, bool flag) => JavaCallVoid(this, "setHighlighted", value, flag);
     public void SetHighlighted(int value, bool flag, bool flag2) => JavaCallVoid(this, "setHighlighted", value, flag, flag2);
+    public void SetIsUnplugged(bool flag) => JavaCallVoid(this, "setIsUnplugged", flag);
     public void SetLit(bool flag) => JavaCallVoid(this, "setLit", flag);
     public void SetMovedThumpable(bool movedThumpable) => JavaCallVoid(this, "setMovedThumpable", movedThumpable);
     public void SetNoPicking(bool NoPicking) => JavaCallVoid(this, "setNoPicking", NoPicking);
@@ -3281,8 +3270,6 @@ public partial class IsoWorld : global::Zomboid.Java.JavaObject
     }
     public global::Zomboid.Java.Characters.IsoSurvivor CreateRandomSurvivor(global::Zomboid.Java.Characters.SurvivorDesc desc, global::Zomboid.Java.Iso.IsoGridSquare sq, global::Zomboid.Java.Characters.IsoPlayer player) => JavaCall<global::Zomboid.Java.Characters.IsoSurvivor>(this, "CreateRandomSurvivor", desc, sq, player);
     public void CreateSwarm(int num, int x1, int y1, int x2, int y2) => JavaCallVoid(this, "CreateSwarm", num, x1, y1, x2, y2);
-    public void DrawPlayerCone() => JavaCallVoid(this, "DrawPlayerCone");
-    public void DrawPlayerCone2() => JavaCallVoid(this, "DrawPlayerCone2");
     public void FinishAnimation() => JavaCallVoid(this, "FinishAnimation");
     public void ForceKillAllZombies() => JavaCallVoid(this, "ForceKillAllZombies");
     public void KillCell() => JavaCallVoid(this, "KillCell");
@@ -3320,6 +3307,7 @@ public partial class IsoWorld : global::Zomboid.Java.JavaObject
     public int GetWorldSquareX() => JavaCall<int>(this, "getWorldSquareX");
     public int GetWorldSquareY() => JavaCall<int>(this, "getWorldSquareY");
     public void Init() => JavaCallVoid(this, "init");
+    public bool IsHelicopterActive() => JavaCall<bool>(this, "isHelicopterActive");
     public bool IsHydroPowerOn() => JavaCall<bool>(this, "isHydroPowerOn");
     public bool IsValidSquare(int x, int y, int z) => JavaCall<bool>(this, "isValidSquare", x, y, z);
     public global::Zomboid.Java.Iso.Zones.Zone RegisterMannequinZone(string text, string text2, int value, int value2, int value3, int value4, int value5, global::Wrench.GameObject obj) => JavaCall<global::Zomboid.Java.Iso.Zones.Zone>(this, "registerMannequinZone", text, text2, value, value2, value3, value4, value5, obj);
@@ -3353,8 +3341,9 @@ public partial class IsoWorld : global::Zomboid.Java.JavaObject
     public static bool GetZombiesEnabled() => JavaStatic<bool>("IsoWorld", "getZombiesEnabled");
     public static void ParseDistributions() => JavaStaticVoid("IsoWorld", "parseDistributions");
     public static int ReadInt(global::Wrench.GameObject @in) => JavaStatic<int>("IsoWorld", "readInt", @in);
+    public static int ReadInt(global::Zomboid.Java.JavaInputStream @in) => JavaStatic<int>("IsoWorld", "readInt", @in);
     public static string ReadString(global::Wrench.GameObject @in) => JavaStatic<string>("IsoWorld", "readString", @in);
-    public static string ReadString(global::Wrench.GameObject obj, global::Wrench.GameObject obj2) => JavaStatic<string>("IsoWorld", "readString", obj, obj2);
+    public static string ReadString(global::Zomboid.Java.JavaInputStream inputStream, global::Wrench.GameObject obj) => JavaStatic<string>("IsoWorld", "readString", inputStream, obj);
     public static string TILE_DEF_FOLDER => JavaField<string>("IsoWorld", "TILE_DEF_FOLDER");
     public static string TILE_DEFINITIONS_B42_CHUNK_CACHING => JavaField<string>("IsoWorld", "TILE_DEFINITIONS_B42_CHUNK_CACHING");
     public static string TILE_DEFINITIONS_EROSION => JavaField<string>("IsoWorld", "TILE_DEFINITIONS_EROSION");
@@ -3368,7 +3357,6 @@ public partial class IsoWorld : global::Zomboid.Java.JavaObject
     public static long LUA_CHECKSUM_TIMEOUT_MS => JavaField<long>("IsoWorld", "LUA_CHECKSUM_TIMEOUT_MS");
     public static global::Zomboid.Java.Iso.IsoWorld instance => JavaField<global::Zomboid.Java.Iso.IsoWorld>("IsoWorld", "instance");
     public static string mapPath => JavaField<string>("IsoWorld", "mapPath");
-    public static bool mapUseJar => JavaField<bool>("IsoWorld", "mapUseJar");
     public static global::Wrench.GameObject PropertyValueMap => JavaField<global::Wrench.GameObject>("IsoWorld", "PropertyValueMap");
     public static int WorldVersion => JavaField<int>("IsoWorld", "WorldVersion");
     public static int WorldVersion_PreviouslyMoved => JavaField<int>("IsoWorld", "WorldVersion_PreviouslyMoved");
@@ -3427,6 +3415,8 @@ public partial class IsoWorld : global::Zomboid.Java.JavaObject
     public static int WorldVersion_ThermalDuration => JavaField<int>("IsoWorld", "WorldVersion_ThermalDuration");
     public static int WorldVersion_VehicleTowedByID => JavaField<int>("IsoWorld", "WorldVersion_VehicleTowedByID");
     public static int WorldVersion_AttemptedKeyDrop => JavaField<int>("IsoWorld", "WorldVersion_AttemptedKeyDrop");
+    public static int WorldVersion_ItemCustomColor => JavaField<int>("IsoWorld", "WorldVersion_ItemCustomColor");
+    public static int WorldVersion_AdminExtraInfoFlags => JavaField<int>("IsoWorld", "WorldVersion_AdminExtraInfoFlags");
     public static int savedWorldVersion => JavaField<int>("IsoWorld", "savedWorldVersion");
     public static bool noZombies => JavaField<bool>("IsoWorld", "noZombies");
     public static int totalWorldVersion => JavaField<int>("IsoWorld", "totalWorldVersion");
@@ -3985,7 +3975,6 @@ public partial class WorldMarkers : global::Zomboid.Java.JavaObject
     public bool RemovePlayerHomingPoint(global::Zomboid.Java.Characters.IsoPlayer player, int id) => JavaCall<bool>(this, "removePlayerHomingPoint", player, id);
     public void Render() => JavaCallVoid(this, "render");
     public void RenderDirectionArrow(bool worldDraw) => JavaCallVoid(this, "renderDirectionArrow", worldDraw);
-    public void RenderGridSquareMarkers(global::Wrench.GameObject perPlayerRender, int zLayer, int playerIndex) => JavaCallVoid(this, "renderGridSquareMarkers", perPlayerRender, zLayer, playerIndex);
     public void RenderGridSquareMarkers(int value) => JavaCallVoid(this, "renderGridSquareMarkers", value);
     public void RenderHomingPoint() => JavaCallVoid(this, "renderHomingPoint");
     public void Reset() => JavaCallVoid(this, "reset");

@@ -225,7 +225,7 @@ public partial class KeybindId : global::Zomboid.Java.JavaObject
     public static global::Zomboid.Java.Input.KeybindId TOGGLE_GOD_MODE => JavaField<global::Zomboid.Java.Input.KeybindId>("KeybindId", "TOGGLE_GOD_MODE");
     public static global::Zomboid.Java.Input.KeybindId TOGGLE_MODELS_ENABLED => JavaField<global::Zomboid.Java.Input.KeybindId>("KeybindId", "TOGGLE_MODELS_ENABLED");
     public static global::Zomboid.Java.Input.KeybindId TOGGLE_ANIMATION_TEXT => JavaField<global::Zomboid.Java.Input.KeybindId>("KeybindId", "TOGGLE_ANIMATION_TEXT");
-    public static global::Zomboid.Java.Input.KeybindId TOGGLE_OLD_RENDERER => JavaField<global::Zomboid.Java.Input.KeybindId>("KeybindId", "TOGGLE_OLD_RENDERER");
+    public static global::Zomboid.Java.Input.KeybindId CHAMBER_ROUND => JavaField<global::Zomboid.Java.Input.KeybindId>("KeybindId", "CHAMBER_ROUND");
 }
 
 /// <summary>Java <c>zombie.input.Mouse</c>.</summary>

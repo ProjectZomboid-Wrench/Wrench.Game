@@ -51,6 +51,7 @@ public partial class BaseSoundEmitter : global::Zomboid.Java.JavaObject
     public void StopSoundLocal(long handle) => JavaCallVoid(this, "stopSoundLocal", handle);
     public void Tick() => JavaCallVoid(this, "tick");
     public void TriggerCue(long handle) => JavaCallVoid(this, "triggerCue", handle);
+    public void UpdatePositionsOnly() => JavaCallVoid(this, "updatePositionsOnly");
 }
 
 /// <summary>Java <c>zombie.audio.DummySoundBank</c>.</summary>

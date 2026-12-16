@@ -50,6 +50,7 @@ public partial class DesignationZone : global::Zomboid.Java.JavaObject
     public static void RemoveZone(global::Zomboid.Java.Iso.Areas.DesignationZone designationZone, bool flag) => JavaStaticVoid("DesignationZone", "removeZone", designationZone, flag);
     public static void RemoveZone(string text, string text2) => JavaStaticVoid("DesignationZone", "removeZone", text, text2);
     public static void Update() => JavaStaticVoid("DesignationZone", "update");
+    public static int MAX_ZONE_WIDTH_TILES => JavaField<int>("DesignationZone", "MAX_ZONE_WIDTH_TILES");
     public static long lastUpdate => JavaField<long>("DesignationZone", "lastUpdate");
     public static global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Areas.DesignationZone> allZones => JavaField<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Areas.DesignationZone>>("DesignationZone", "allZones");
 }
@@ -63,7 +64,6 @@ public partial class DesignationZoneAnimal : global::Zomboid.Java.Iso.Areas.Desi
     public void AddAnimal(global::Zomboid.Java.Characters.Animals.IsoAnimal isoAnimal) => JavaCallVoid(this, "addAnimal", isoAnimal);
     public void AddCorpse(global::Zomboid.Java.Iso.Objects.IsoDeadBody isoDeadBody) => JavaCallVoid(this, "addCorpse", isoDeadBody);
     public void AddFoodOnGround(global::Zomboid.Java.Iso.Objects.IsoWorldInventoryObject isoWorldInventoryObject) => JavaCallVoid(this, "addFoodOnGround", isoWorldInventoryObject);
-    public void CreateSurroundingFence() => JavaCallVoid(this, "createSurroundingFence");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.Animals.IsoAnimal> GetAnimalsConnected() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Characters.Animals.IsoAnimal>>(this, "getAnimalsConnected");
     public global::Wrench.GameObject GetAnimalsInZone() => JavaCall<global::Wrench.GameObject>(this, "getAnimalsInZone");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Objects.IsoDeadBody> GetCorpses() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Iso.Objects.IsoDeadBody>>(this, "getCorpses");
@@ -153,9 +153,11 @@ public partial class IsoBuilding : global::Zomboid.Java.JavaObject
     public bool IsEntirelyEmptyOutside() => JavaCall<bool>(this, "isEntirelyEmptyOutside");
     public bool IsResidential() => JavaCall<bool>(this, "isResidential");
     public bool IsToxic() => JavaCall<bool>(this, "isToxic");
+    public void RemoveZombies() => JavaCallVoid(this, "removeZombies");
     public void SetAllExplored(bool b) => JavaCallVoid(this, "setAllExplored", b);
     public void SetAllExplored(bool flag, global::Zomboid.Java.Iso.Areas.IsoRoom isoRoom) => JavaCallVoid(this, "setAllExplored", flag, isoRoom);
     public void SetToxic(bool isToxic) => JavaCallVoid(this, "setToxic", isToxic);
+    public void TurnOffLightsAndUnplug() => JavaCallVoid(this, "turnOffLightsAndUnplug");
     public void Update() => JavaCallVoid(this, "update");
     public static IsoBuilding New() => JavaStatic<IsoBuilding>("IsoBuilding", "new");
     public IsoBuilding() : this(JavaNew("IsoBuilding"))
@@ -192,6 +194,7 @@ public partial class IsoRoom : global::Zomboid.Java.JavaObject
     public void Clear(bool flag) => JavaCallVoid(this, "clear", flag);
     public void CreateLights(bool active) => JavaCallVoid(this, "createLights", active);
     public global::Wrench.GameObject FindRoomLightByID(int value) => JavaCall<global::Wrench.GameObject>(this, "findRoomLightByID", value);
+    public void ForceAlarm() => JavaCallVoid(this, "forceAlarm");
     public global::Zomboid.Java.Iso.Areas.IsoBuilding GetBuilding() => JavaCall<global::Zomboid.Java.Iso.Areas.IsoBuilding>(this, "getBuilding");
     public global::Zomboid.Java.JavaList<global::Zomboid.Java.Inventory.ItemContainer> GetContainer() => JavaCall<global::Zomboid.Java.JavaList<global::Zomboid.Java.Inventory.ItemContainer>>(this, "getContainer");
     public global::Zomboid.Java.Iso.IsoGridSquare GetFreeTile() => JavaCall<global::Zomboid.Java.Iso.IsoGridSquare>(this, "getFreeTile");
