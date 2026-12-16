@@ -130,10 +130,18 @@ languages:
             return: [{ type: boolean, nullable: true }]
       CGlobalObjectSystem:
         methods:
+          # Both restoration and newLuaObjectAt consume the returned mod-data table.
+          - name: newLuaObject
+            parameters: [{ name: globalObject, type: any }]
+            return: [{ type: CGlobalObject }]
           - name: isValidIsoObject
             return: [{ type: boolean }]
       SGlobalObjectSystem:
         methods:
+          # Both restoration and newLuaObjectAt consume the returned mod-data table.
+          - name: newLuaObject
+            parameters: [{ name: globalObject, type: any }]
+            return: [{ type: SGlobalObject }]
           - name: isValidIsoObject
             return: [{ type: boolean }]
       ISPickCharacterCursor:

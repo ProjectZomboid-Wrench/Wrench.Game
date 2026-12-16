@@ -73,6 +73,6 @@ public partial class CRainBarrelSystem : global::Zomboid.Lua.CGlobalObjectSystem
     public override bool IsValidIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => Invoke<bool>("CRainBarrelSystem", "isValidIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("CRainBarrelSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.CGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.CGlobalObject>("CRainBarrelSystem", "newLuaObject", globalObject);
 }
 

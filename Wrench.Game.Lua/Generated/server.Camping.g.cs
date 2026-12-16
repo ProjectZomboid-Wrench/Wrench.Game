@@ -247,7 +247,7 @@ public partial class SCampfireSystem : global::Zomboid.Lua.SGlobalObjectSystem
     public virtual void NearCamp(double delay) => InvokeVoid("SCampfireSystem", "nearCamp", delay);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("SCampfireSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.SGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.SGlobalObject>("SCampfireSystem", "newLuaObject", globalObject);
 
     [global::Zomboid.Lua.LuaMethod("putOut")]
     public virtual void PutOut(global::Zomboid.Lua.SCampfireGlobalObject luaObject) => InvokeVoid("SCampfireSystem", "putOut", luaObject);

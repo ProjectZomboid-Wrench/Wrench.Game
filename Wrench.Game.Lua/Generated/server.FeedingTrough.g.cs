@@ -148,7 +148,7 @@ public partial class SFeedingTroughSystem : global::Zomboid.Lua.SGlobalObjectSys
     public override bool IsValidIsoObject(global::Zomboid.Java.Iso.IsoObject isoObject) => Invoke<bool>("SFeedingTroughSystem", "isValidIsoObject", isoObject);
 
     [global::Zomboid.Lua.LuaMethod("newLuaObject")]
-    public override void NewLuaObject(object? globalObject) => InvokeVoid("SFeedingTroughSystem", "newLuaObject", globalObject);
+    public override global::Zomboid.Lua.SGlobalObject NewLuaObject(object? globalObject) => Invoke<global::Zomboid.Lua.SGlobalObject>("SFeedingTroughSystem", "newLuaObject", globalObject);
 }
 
 /// <summary>Lua class <c>SGlobalObject</c> (<c>server/FeedingTrough</c>).</summary>
