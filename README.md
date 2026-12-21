@@ -1,57 +1,53 @@
-# Wrench.Game.Java
+# Wrench.Game
 
-The `Wrench.Game.Java` package: typed C# wrappers for the Java classes Project Zomboid exposes to Lua. With it, a
-[Wrench](https://github.com/ProjectZomboid-Wrench/Wrench) mod can call `IsoPlayer`, `IsoGridSquare`,
-`InventoryItem` and the rest of the game the way a Lua mod does, but with types, IntelliSense and compile-time
-checks.
+Typed Project Zomboid bindings for [Wrench](https://github.com/ProjectZomboid-Wrench/Wrench) mods. Both assemblies ship with the loader. The NuGet packages give mods compile-time access to them.
 
-```csharp
-using Zomboid.Java;
-using Zomboid.Java.Characters;
+| Package | Use it for | Release notes |
+| --- | --- | --- |
+| [Wrench.Game.Java](Wrench.Game.Java/) | Java objects exposed to Lua, including players, items and world objects | [Java changelog](Wrench.Game.Java/CHANGELOG.md) |
+| [Wrench.Game.Lua](Wrench.Game.Lua/) | Vanilla Lua classes, UI, context menus, timed actions and mod options | [Lua changelog](Wrench.Game.Lua/CHANGELOG.md) |
 
-var player = Globals.GetPlayer();
-if (player is not null)
-    HaloTextHelper.AddGoodText(player, "Hello");
-```
+Lua depends on Java. Both depend on [Wrench.Api](https://github.com/ProjectZomboid-Wrench/Wrench.API).
 
-## What's in it
+## Build and pack
 
-- **`Generated/`**: one wrapper per exposed class, in namespaces under `Zomboid.Java` that follow the game's packages
-  (`Zomboid.Java.Iso`, `Zomboid.Java.Characters`, `Zomboid.Java.Inventory` and so on). `Globals` holds the Lua global
-  functions such as `getPlayer` and `getText`. Only what Lua can reach is wrapped, so a mod can't do anything here that
-  a Lua mod couldn't.
-- **`Runtime/`**: the base `JavaObject`, `JavaList`, and conversions between Java values and .NET types.
-
-Calls go through Wrench.Host's one-call lookups. Exact type matches and Lua numbers are converted without reflection
-or boxing.
-
-Reference the package with `ExcludeAssets="runtime"`. Wrench.Host provides it at runtime:
-
-```xml
-<PackageReference Include="Wrench.Game.Java" Version="0.1.1" ExcludeAssets="runtime" />
-```
-
-## Building
-
-You need the .NET SDK pinned in `global.json`, and `Wrench.Api` already packed into `../packages/` (see
-[Wrench.API](https://github.com/ProjectZomboid-Wrench/Wrench.API)).
+Use the .NET SDK specified in `global.json`. Run these commands from the repository root.
 
 ```sh
-dotnet pack
+dotnet build Wrench.Game.sln
+dotnet pack Wrench.Game.sln -c Release
 ```
 
-The package goes to `../packages/`. Set `WrenchPackages` to use a different folder and `WrenchApiVersion` to build
-against a different `Wrench.Api`.
+Packages go to `../packages/` by default. Set `-p:WrenchPackages=/path/to/packages` to change the output folder and additional restore source.
 
-## Regenerating after a game update
+## Update a single package
+
+Set the package's version in [Directory.Build.props](Directory.Build.props). The first two numbers identify the game line. Java and Lua can ship different binding revisions on that line.
+
+- Change `JavaVersion` for a Java release.
+- Change `LuaVersion` for a Lua release. Raise `WrenchGameJavaVersion` only when Lua needs a newer minimum Java version.
+- Set `WrenchApiVersion` for the shared API dependency.
+
+When Java's version matches Lua's minimum, the solution builds Lua against the Java project and packs a NuGet dependency on that version. When they differ, Lua restores its declared Java package. To check a Lua-only release against the package even when versions match, use `UsePublishedJava` and a clean package source.
 
 ```sh
-dotnet run tools/GenerateLuaApi.cs -- /path/to/projectzomboid.jar [/path/to/pz-rosetta-source]
+dotnet pack Wrench.Game.Java/Wrench.Game.Java.csproj -c Release
+dotnet pack Wrench.Game.Lua/Wrench.Game.Lua.csproj -c Release -p:UsePublishedJava=true
 ```
 
-This dumps the classes PZ exposes to Lua (`tools/luaapi/LuaApiDump.java`) and rewrites `Generated/`. The jar has no
-parameter names or documentation; if you pass a checkout of
-[pz-rosetta-source](https://github.com/PZ-Umbrella/pz-rosetta-source) (CC BY 4.0), they come from there.
+For a joint release requiring a new Java version, pack the solution together. Publish Java first so consumers can restore Lua's dependency.
 
-Regenerate [Wrench.Game.Lua](https://github.com/ProjectZomboid-Wrench/Wrench.Game.Lua) afterwards: it refers to these
-types.
+## Regenerate after a game update
+
+Run the Java generator first. The Lua generator reads the Java registry in this checkout. Both commands replace their project's `Generated/` directory.
+
+```sh
+dotnet run tools/GenerateLuaApi.cs -- /path/to/projectzomboid.jar /path/to/pz-rosetta-source
+dotnet run tools/GenerateLuaClasses.cs -- /path/to/pz-lua-stubdata /path/to/projectzomboid
+```
+
+The Java generator uses the game's exposed class list and `tools/luaapi/LuaApiDump.java`. The optional [pz-rosetta-source](https://github.com/PZ-Umbrella/pz-rosetta-source) checkout supplies parameter names and documentation.
+
+The Lua generator checks vanilla classes and methods against the game's `media/lua` directory. It reads type information from [pz-lua-stubdata](https://github.com/PZ-Umbrella/pz-lua-stubdata) and corrections from [overlay.yml](tools/luaclasses/overlay.yml).
+
+Both data sources are provided by PZ-Umbrella under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -3,6 +3,13 @@ name: Build NuGet package
 on:
   workflow_dispatch:
     inputs:
+      binding:
+        description: Package to build
+        type: choice
+        required: true
+        options:
+          - Java
+          - Lua
       publish:
         description: Publish to NuGet.org and GitHub Packages from main, with a GitHub Release for stable versions
         type: boolean
@@ -23,7 +30,12 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '11.0.x'
-      - run: dotnet pack Wrench.Game.Java/Wrench.Game.Java.csproj -c Release -p:ContinuousIntegrationBuild=true -o artifacts
+      - name: Pack selected binding
+        env:
+          BINDING: ${{ inputs.binding }}
+        run: |
+          dotnet pack "Wrench.Game.$BINDING/Wrench.Game.$BINDING.csproj" -c Release \
+            -p:UsePublishedJava=true -p:ContinuousIntegrationBuild=true -o artifacts
       - name: Read package version
         id: package
         shell: python
@@ -39,7 +51,8 @@ jobs:
               version = ElementTree.fromstring(archive.read(manifest)).findtext("{*}metadata/{*}version")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               if "-" not in version.split("+")[0]:
-                  print(f"tag=v{version}", file=output)
+                  binding = package.name.split(".")[2].lower()
+                  print(f"tag={binding}-v{version}", file=output)
       - uses: actions/upload-artifact@v4
         with:
           name: package

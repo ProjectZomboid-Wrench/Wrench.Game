@@ -1,10 +1,10 @@
 # Wrench.Game.Java changelog
 
-## 42.23.0-prerelease.1 (unreleased)
+## 42.23.0-prerelease.1
 
 **Targets Project Zomboid 42.23.0.** This release updates the bindings from 42.22.2. The first two package version numbers identify the game line. The third tracks binding revisions.
 
-**Rebuild mods that use the previous [0.1.1-prerelease.1 API](https://github.com/ProjectZomboid-Wrench/Wrench.Game.Java/tree/a3c2b616130da7b6cc9f1662d6c87f1638839114).** Removed members have no compatibility wrappers. An existing binary can fail when it calls a missing signature.
+**Rebuild mods that use the previous [0.1.1-prerelease.1 API](https://github.com/ProjectZomboid-Wrench/Wrench.Game/tree/a3c2b616130da7b6cc9f1662d6c87f1638839114).** Removed members have no compatibility wrappers. An existing binary can fail when it calls a missing signature.
 
 ### Breaking changes and migration
 

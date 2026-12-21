@@ -1,4 +1,4 @@
-// Regenerates Wrench.Game/Generated/ from the classes PZ exposes to Lua:
+// Regenerates Wrench.Game.Java/Generated/ from the classes PZ exposes to Lua:
 //   dotnet run tools/GenerateLuaApi.cs -- <projectzomboid.jar> [<pz-rosetta-source checkout>]
 // Rosetta (github.com/PZ-Umbrella/pz-rosetta-source, CC BY 4.0) supplies parameter names and docs the jar lacks.
 #:package YamlDotNet@16.3.0

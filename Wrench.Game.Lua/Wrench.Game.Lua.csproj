@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Version>$(LuaVersion)</Version>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>Zomboid.Lua</RootNamespace>
+        <NoWarn>$(NoWarn);CS0108;CS0114</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Wrench.Host" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Wrench.Api" Version="$(WrenchApiVersion)" />
+        <ProjectReference Include="../Wrench.Game.Java/Wrench.Game.Java.csproj"
+                          Condition="'$(UsePublishedJava)' != 'true' and '$(JavaVersion)' == '$(WrenchGameJavaVersion)'" />
+        <PackageReference Include="Wrench.Game.Java" Version="$(WrenchGameJavaVersion)"
+                          Condition="'$(UsePublishedJava)' == 'true' or '$(JavaVersion)' != '$(WrenchGameJavaVersion)'" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <PackageId>Wrench.Game.Lua</PackageId>
+        <Description>Typed .NET wrappers for Project Zomboid Lua classes, globals and UI controls.</Description>
+        <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Update="Package.md" Pack="true" PackagePath="README.md" />
+    </ItemGroup>
+
+</Project>
