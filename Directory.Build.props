@@ -2,8 +2,8 @@
 
     <PropertyGroup>
         <WrenchPackages Condition="'$(WrenchPackages)' == ''">$(MSBuildThisFileDirectory)../packages/</WrenchPackages>
-        <JavaVersion>42.23.0</JavaVersion>
-        <LuaVersion>42.23.0</LuaVersion>
+        <JavaVersion>42.23.1-prerelease.1</JavaVersion>
+        <LuaVersion>42.23.1-prerelease.1</LuaVersion>
         <Authors>LambdaSix</Authors>
         <RepositoryUrl>https://github.com/ProjectZomboid-Wrench/Wrench.Game</RepositoryUrl>
         <PackageOutputPath>$(WrenchPackages)</PackageOutputPath>
