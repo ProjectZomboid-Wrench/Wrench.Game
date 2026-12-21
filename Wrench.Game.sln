@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wrench.Game.Java", "Wrench.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wrench.Game.Lua", "Wrench.Game.Lua\Wrench.Game.Lua.csproj", "{E12915EE-92E7-4B4C-8F86-0CFD5308E0C6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wrench.Templates", "Wrench.Templates\Wrench.Templates.csproj", "{A191ABC4-7A2D-4C5E-875D-6350565A88C9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{E12915EE-92E7-4B4C-8F86-0CFD5308E0C6}.Release|x64.Build.0 = Release|Any CPU
 		{E12915EE-92E7-4B4C-8F86-0CFD5308E0C6}.Release|x86.ActiveCfg = Release|Any CPU
 		{E12915EE-92E7-4B4C-8F86-0CFD5308E0C6}.Release|x86.Build.0 = Release|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Debug|x64.Build.0 = Debug|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Debug|x86.Build.0 = Debug|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Release|x64.ActiveCfg = Release|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Release|x64.Build.0 = Release|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Release|x86.ActiveCfg = Release|Any CPU
+		{A191ABC4-7A2D-4C5E-875D-6350565A88C9}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

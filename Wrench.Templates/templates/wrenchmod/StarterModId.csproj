@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <PZModId>StarterModId</PZModId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The loader supplies these assemblies at runtime. -->
+    <PackageReference Include="Wrench.Api" Version="0.1.*" ExcludeAssets="runtime" />
+    <PackageReference Include="Wrench.Game.Java" Version="42.23.*" ExcludeAssets="runtime" />
+    <PackageReference Include="Wrench.Game.Lua" Version="42.23.*" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- The staging target copies files, so preserve common even before it has assets. -->
+  <Target Name="CreateCommonFolder" AfterTargets="StagePZMod">
+    <MakeDir Directories="$(OutDir)pzmod/$(PZModId)/common" />
+  </Target>
+</Project>
