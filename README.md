@@ -9,6 +9,25 @@ Typed Project Zomboid bindings for [Wrench](https://github.com/ProjectZomboid-Wr
 
 Lua depends on Java. Both depend on [Wrench.Api](https://github.com/ProjectZomboid-Wrench/Wrench.API).
 
+## Create a mod
+
+Use the .NET 11 SDK. From this checkout, pack and install the [C# template](Wrench.Templates/README.md) once.
+
+```sh
+dotnet pack Wrench.Templates -c Release
+dotnet new install ../packages/Wrench.Templates.1.0.0.nupkg
+```
+
+From your projects directory, run the following commands.
+
+```sh
+dotnet new wrenchmod -n MyFirstMod
+cd MyFirstMod
+dotnet build
+```
+
+Copy `bin/Debug/net11.0/pzmod/MyFirstMod` to `~/Zomboid/mods/`. See the generated README for loader setup and prerelease options.
+
 ## Build and pack
 
 Use the .NET SDK specified in `global.json`. Run these commands from the repository root.
@@ -25,6 +44,8 @@ Packages go to `../packages/` by default. Set `-p:WrenchPackages=/path/to/packag
 Use `main` for stable versions and `develop` for prereleases. Run **Build NuGet package** for each binding. The default run uploads a build artifact only. For a joint dry run before the dependencies are on NuGet.org, supply the Wrench.API commit in `api_commit`. The workflow packs that source at the configured API version and stages Java locally for the Lua build.
 
 For publication, leave `api_commit` empty and enable `publish`. Publish Wrench.Api first, then Java, then Lua. Wait for each dependency to become available on NuGet.org. Both branches publish to NuGet.org and GitHub Packages. Only stable packages get GitHub Releases.
+
+The **Templates** choice packs and tests the template independently. It publishes only from `main`. Set its version in `Wrench.Templates/Wrench.Templates.csproj`. Run `tools/test-template.sh ../packages/Wrench.Templates.1.0.0.nupkg` locally with a sibling Wrench checkout, or pass the path to `Wrench.Host/Security` as the second argument.
 
 ## Update a single package
 

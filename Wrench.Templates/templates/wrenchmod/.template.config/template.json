@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "LambdaSix",
+  "identity": "Wrench.Templates.Mod.CSharp",
+  "name": "Wrench mod for Project Zomboid",
+  "shortName": "wrenchmod",
+  "classifications": ["Games", "Project Zomboid", "Wrench"],
+  "tags": { "language": "C#", "type": "project" },
+  "preferNameDirectory": true,
+  "forms": {
+    "modId": { "identifier": "replace", "pattern": "[^A-Za-z0-9_]+", "replacement": "_" }
+  },
+  "symbols": {
+    "displayName": { "type": "derived", "valueSource": "name", "valueTransform": "identity", "replaces": "WrenchStarter" },
+    "id": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "modId",
+      "replaces": "StarterModId",
+      "fileRename": "StarterModId"
+    },
+    "mod-author": {
+      "type": "parameter",
+      "datatype": "string",
+      "description": "Author shown in the mod list.",
+      "defaultValue": "Unknown",
+      "replaces": "StarterAuthor"
+    },
+    "description": {
+      "type": "parameter",
+      "datatype": "string",
+      "description": "Description shown in the mod list.",
+      "defaultValue": "A Project Zomboid mod powered by Wrench.",
+      "replaces": "StarterDescription"
+    }
+  }
+}
