@@ -41,7 +41,7 @@ internal sealed class Options() : ModOptions("UI_MyMod_Title")
 Reference the package with `ExcludeAssets="runtime"`. Wrench.Host provides it at runtime:
 
 ```xml
-<PackageReference Include="Wrench.Game.Lua" Version="42.23.0-prerelease.1" ExcludeAssets="runtime" />
+<PackageReference Include="Wrench.Game.Lua" Version="42.23.0" ExcludeAssets="runtime" />
 ```
 
 [Build and regenerate both bindings](../README.md) · [Changelog](CHANGELOG.md)

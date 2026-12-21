@@ -10,8 +10,12 @@ on:
         options:
           - Java
           - Lua
+      api_commit:
+        description: Optional Wrench.API commit to pack locally for a dry run with unpublished dependencies
+        type: string
+        required: false
       publish:
-        description: Publish to NuGet.org and GitHub Packages from main, with a GitHub Release for stable versions
+        description: Publish stable packages from main or prereleases from develop
         type: boolean
         default: false
 
@@ -24,12 +28,34 @@ jobs:
     outputs:
       release_tag: ${{ steps.package.outputs.tag }}
     steps:
+      - name: Check publication settings
+        if: inputs.publish && (inputs.api_commit != '' || (github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop'))
+        run: |
+          echo "::error::Publish only from main or develop using released dependencies."
+          exit 1
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '11.0.x'
+      - uses: actions/checkout@v6
+        if: ${{ !inputs.publish && inputs.api_commit != '' }}
+        with:
+          repository: ProjectZomboid-Wrench/Wrench.API
+          ref: ${{ inputs.api_commit }}
+          path: .api
+          persist-credentials: false
+      - name: Stage dependencies for a joint dry run
+        if: ${{ !inputs.publish && inputs.api_commit != '' }}
+        env:
+          BINDING: ${{ inputs.binding }}
+        run: |
+          version=$(dotnet msbuild Wrench.Game.Java/Wrench.Game.Java.csproj -getProperty:WrenchApiVersion)
+          dotnet pack .api/Wrench.Api/Wrench.Api.csproj -c Release -p:Version="$version" -o ../packages
+          if [[ "$BINDING" == Lua ]]; then
+            dotnet pack Wrench.Game.Java/Wrench.Game.Java.csproj -c Release -o ../packages
+          fi
       - name: Pack selected binding
         env:
           BINDING: ${{ inputs.binding }}
@@ -48,9 +74,18 @@ jobs:
           package, = Path("artifacts").glob("*.nupkg")
           with ZipFile(package) as archive:
               manifest, = [name for name in archive.namelist() if name.endswith(".nuspec")]
-              version = ElementTree.fromstring(archive.read(manifest)).findtext("{*}metadata/{*}version")
+              metadata = ElementTree.fromstring(archive.read(manifest)).find("{*}metadata")
+              version = metadata.findtext("{*}version")
+          stable = "-" not in version.split("+")[0]
+          branch = os.environ["GITHUB_REF"]
+          if branch == "refs/heads/main" and not stable or branch == "refs/heads/develop" and stable:
+              raise SystemExit(f"Version {version} does not match {branch}")
+          for dep in metadata.iterfind(".//{*}dependency"):
+              print(dep.attrib["id"], dep.attrib["version"])
+              if stable and "-" in dep.attrib["version"]:
+                  raise SystemExit("Stable packages must have stable dependencies")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              if "-" not in version.split("+")[0]:
+              if stable:
                   binding = package.name.split(".")[2].lower()
                   print(f"tag={binding}-v{version}", file=output)
       - uses: actions/upload-artifact@v4
@@ -61,7 +96,7 @@ jobs:
 
   publish:
     needs: pack
-    if: inputs.publish && github.ref == 'refs/heads/main'
+    if: inputs.publish && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
     environment: publish
     permissions:

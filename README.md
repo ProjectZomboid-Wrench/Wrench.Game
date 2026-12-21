@@ -20,6 +20,12 @@ dotnet pack Wrench.Game.sln -c Release
 
 Packages go to `../packages/` by default. Set `-p:WrenchPackages=/path/to/packages` to change the output folder and additional restore source.
 
+## Release branches
+
+Use `main` for stable versions and `develop` for prereleases. Run **Build NuGet package** for each binding. The default run uploads a build artifact only. For a joint dry run before the dependencies are on NuGet.org, supply the Wrench.API commit in `api_commit`. The workflow packs that source at the configured API version and stages Java locally for the Lua build.
+
+For publication, leave `api_commit` empty and enable `publish`. Publish Wrench.Api first, then Java, then Lua. Wait for each dependency to become available on NuGet.org. Both branches publish to NuGet.org and GitHub Packages. Only stable packages get GitHub Releases.
+
 ## Update a single package
 
 Set the package's version in [Directory.Build.props](Directory.Build.props). The first two numbers identify the game line. Java and Lua can ship different binding revisions on that line.

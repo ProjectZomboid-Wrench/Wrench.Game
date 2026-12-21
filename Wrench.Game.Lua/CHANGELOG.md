@@ -1,6 +1,10 @@
 # Wrench.Game.Lua changelog
 
-## 42.23.0-prerelease.2 (unreleased)
+## 42.23.0
+
+Promotes 42.23.0-prerelease.2 to stable with a dependency on Wrench.Api 0.1.1 and Wrench.Game.Java 42.23.0. No binding changes since that prerelease.
+
+## 42.23.0-prerelease.2
 
 - Added `MainScreen.GetLabel` and `SetLabel` for named UI labels.
 - Annotated `LuaObject.Field<T>` so callers can detect possible null reference returns for missing fields.

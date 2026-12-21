@@ -1,5 +1,9 @@
 # Wrench.Game.Java changelog
 
+## 42.23.0
+
+Promotes 42.23.0-prerelease.1 to stable with a dependency on Wrench.Api 0.1.1. No binding changes since that prerelease.
+
 ## 42.23.0-prerelease.1
 
 **Targets Project Zomboid 42.23.0.** This release updates the bindings from 42.22.2. The first two package version numbers identify the game line. The third tracks binding revisions.
