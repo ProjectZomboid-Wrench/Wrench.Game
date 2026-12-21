@@ -1,0 +1,6 @@
+name=WrenchStarter
+id=StarterModId
+author=StarterAuthor
+description=StarterDescription
+require=\Wrench
+dotnet=dotnet/StarterModId.dll

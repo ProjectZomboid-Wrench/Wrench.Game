@@ -1,6 +1,12 @@
 name: Build NuGet package
 
 on:
+  pull_request:
+    paths:
+      - 'Wrench.Templates/**'
+      - 'tools/TemplateVetting/**'
+      - 'tools/test-template.sh'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
     inputs:
       binding:
@@ -10,12 +16,13 @@ on:
         options:
           - Java
           - Lua
+          - Templates
       api_commit:
         description: Optional Wrench.API commit to pack locally for a dry run with unpublished dependencies
         type: string
         required: false
       publish:
-        description: Publish stable packages from main or prereleases from develop
+        description: Publish stable packages from main or prerelease bindings from develop
         type: boolean
         default: false
 
@@ -25,9 +32,16 @@ permissions:
 jobs:
   pack:
     runs-on: ubuntu-latest
+    env:
+      PACKAGE: ${{ inputs.binding || 'Templates' }}
     outputs:
       release_tag: ${{ steps.package.outputs.tag }}
     steps:
+      - name: Check template settings
+        if: env.PACKAGE == 'Templates' && (inputs.api_commit != '' || (inputs.publish && github.ref != 'refs/heads/main'))
+        run: |
+          echo "::error::Templates use published dependencies and release only from main."
+          exit 1
       - name: Check publication settings
         if: inputs.publish && (inputs.api_commit != '' || (github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop'))
         run: |
@@ -48,20 +62,30 @@ jobs:
           persist-credentials: false
       - name: Stage dependencies for a joint dry run
         if: ${{ !inputs.publish && inputs.api_commit != '' }}
-        env:
-          BINDING: ${{ inputs.binding }}
         run: |
           version=$(dotnet msbuild Wrench.Game.Java/Wrench.Game.Java.csproj -getProperty:WrenchApiVersion)
           dotnet pack .api/Wrench.Api/Wrench.Api.csproj -c Release -p:Version="$version" -o ../packages
-          if [[ "$BINDING" == Lua ]]; then
+          if [[ "$PACKAGE" == Lua ]]; then
             dotnet pack Wrench.Game.Java/Wrench.Game.Java.csproj -c Release -o ../packages
           fi
       - name: Pack selected binding
-        env:
-          BINDING: ${{ inputs.binding }}
+        if: env.PACKAGE != 'Templates'
         run: |
-          dotnet pack "Wrench.Game.$BINDING/Wrench.Game.$BINDING.csproj" -c Release \
+          dotnet pack "Wrench.Game.$PACKAGE/Wrench.Game.$PACKAGE.csproj" -c Release \
             -p:UsePublishedJava=true -p:ContinuousIntegrationBuild=true -o artifacts
+      - uses: actions/checkout@v6
+        if: env.PACKAGE == 'Templates'
+        with:
+          repository: ProjectZomboid-Wrench/Wrench
+          ref: a90fc885c45919e7310c444b55624bf887921c77
+          sparse-checkout: Wrench.Host/Security
+          path: .host
+          persist-credentials: false
+      - name: Pack and test the mod template
+        if: env.PACKAGE == 'Templates'
+        run: |
+          dotnet pack Wrench.Templates -c Release -p:ContinuousIntegrationBuild=true -o artifacts
+          tools/test-template.sh artifacts/Wrench.Templates.*.nupkg .host/Wrench.Host/Security
       - name: Read package version
         id: package
         shell: python
@@ -75,10 +99,14 @@ jobs:
           with ZipFile(package) as archive:
               manifest, = [name for name in archive.namelist() if name.endswith(".nuspec")]
               metadata = ElementTree.fromstring(archive.read(manifest)).find("{*}metadata")
+              package_id = metadata.findtext("{*}id")
               version = metadata.findtext("{*}version")
           stable = "-" not in version.split("+")[0]
           branch = os.environ["GITHUB_REF"]
-          if branch == "refs/heads/main" and not stable or branch == "refs/heads/develop" and stable:
+          if package_id == "Wrench.Templates":
+              if not stable:
+                  raise SystemExit("The template requires a stable version")
+          elif branch == "refs/heads/main" and not stable or branch == "refs/heads/develop" and stable:
               raise SystemExit(f"Version {version} does not match {branch}")
           for dep in metadata.iterfind(".//{*}dependency"):
               print(dep.attrib["id"], dep.attrib["version"])
@@ -86,8 +114,8 @@ jobs:
                   raise SystemExit("Stable packages must have stable dependencies")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               if stable:
-                  binding = package.name.split(".")[2].lower()
-                  print(f"tag={binding}-v{version}", file=output)
+                  name = package_id.split(".")[-1].lower()
+                  print(f"tag={name}-v{version}", file=output)
       - uses: actions/upload-artifact@v4
         with:
           name: package
